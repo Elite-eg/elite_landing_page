@@ -14,7 +14,7 @@ const TONE_CLASSES: Record<AppTileTone, string> = {
   secondaryDark: "bg-secondary-dark",
 };
 
-/** A mini app in the super app grid: colored icon tile, name and today's detail. */
+/** A mini app in the super app grid. */
 export function AppTile({ tile: { key, icon: Icon, tone } }: AppTileProps) {
   const t = useTranslations(`albiruni.mockup.app.apps.${key}`);
 

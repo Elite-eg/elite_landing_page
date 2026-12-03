@@ -28,7 +28,7 @@ const TONE_CLASSES: Record<StoreBadgeTone, { badge: string; caption: string; lab
   },
 };
 
-/** External link badge with a logo, a caption and a label, as in the v4 footer store buttons. */
+/** External link badge with a logo, a caption and a label (app store and website buttons). */
 export function StoreBadge({ href, caption, label, logo, tone = "dark" }: StoreBadgeProps) {
   const styles = TONE_CLASSES[tone];
 

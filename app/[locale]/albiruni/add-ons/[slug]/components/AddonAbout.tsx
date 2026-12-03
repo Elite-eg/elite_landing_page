@@ -7,7 +7,7 @@ export interface AddonAboutProps {
   features: string[];
 }
 
-/** "About the add-on" (Figma "Section/عن الإضافة"): what it does, then what it gives you as a checked list. */
+/** Figma "Section/عن الإضافة". */
 export function AddonAbout({ description, features }: AddonAboutProps) {
   const t = useTranslations("addons.details");
 

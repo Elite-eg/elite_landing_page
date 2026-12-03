@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { intlLocale } from "@/lib/locale";
+import { useTranslations } from "next-intl";
 import { DEFAULT_TIME_SLOT, TIME_SLOTS, type TimeSlot } from "../data/bookingData";
 import { firstBookableDay, startOfTomorrow, toIsoDate, weekdayKeyOf } from "../utils/bookingDates";
+import { intlLocale } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
-/** Calendar month shown, selected day and time slot, plus their localized labels. */
 export function useBookingSchedule() {
   const t = useTranslations("booking");
-  const dateLocale = intlLocale(useLocale());
+  const dateLocale = intlLocale(useAppLocale());
 
   const [minDate] = useState(startOfTomorrow);
   const [view, setView] = useState(() => ({ year: minDate.getFullYear(), month: minDate.getMonth() }));

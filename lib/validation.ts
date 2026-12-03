@@ -2,10 +2,7 @@ import { z } from "zod";
 import { COUNTRY_CODES, type CountryCode } from "./countries";
 import { isMobileNumber } from "./phone";
 
-/**
- * Shared input patterns for Zod schemas. Error texts live in the "validation" messages namespace.
- * Mobile numbers are checked per country from its `mobile` format (lib/countries.ts, lib/phone.ts).
- */
+/** Shared Zod helpers. Error messages are keys in the `validation` namespace. */
 export const PATTERNS = {
   /** 13–19 digits, optionally grouped with spaces or dashes. */
   cardNumber: /^(?:\d[ -]?){12,18}\d$/,
@@ -29,9 +26,8 @@ export const phoneFieldsSchema = (requiredMessage = "phoneRequired") => ({
 });
 
 /**
- * superRefine for those fields: the number must be a mobile number of the code in use (the picked one, else
- * `autoCode`, the code usePhoneField shows), per the country's `mobile` format in lib/countries.ts.
- * Error key: `validation.mobileInvalid`; usePhoneField fills in the country, digit count and example.
+ * superRefine for those fields: `phone` must be a mobile number of the picked country, else of `autoCode` (the one
+ * usePhoneField shows). Error key: `validation.mobileInvalid` (usePhoneField fills in its values).
  *
  * @example z.object({ ...phoneFieldsSchema() }).superRefine(mobileNumberCheck(country.code))
  */

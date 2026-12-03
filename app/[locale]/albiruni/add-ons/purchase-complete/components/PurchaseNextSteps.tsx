@@ -1,9 +1,8 @@
 import { useTranslations } from "next-intl";
 
-/** Message keys of the steps after buying, in order (`addons.purchaseComplete.nextSteps.items.<key>`). */
+/** Copy: `addons.purchaseComplete.nextSteps.items.<key>`. */
 const NEXT_STEPS = ["download", "install", "help"] as const;
 
-/** "Next steps" (Figma "Step"): numbered navy discs beside each step. */
 export function PurchaseNextSteps() {
   const t = useTranslations("addons.purchaseComplete.nextSteps");
 

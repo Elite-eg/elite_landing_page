@@ -5,10 +5,6 @@ import { COMPARE_GROUPS, PRICING_PLANS, isPricedPlan, type PricingPlan } from ".
 import { usePlanPrice } from "../hooks/usePlanPrice";
 import { CompareCell } from "./CompareCell";
 
-/**
- * Plans side by side (Figma "Table"): navy header row, a grey row per group, then one row per feature with the
- * feature on the start side. Prices follow the country and billing choices. Scrolls sideways on small screens.
- */
 export function CompareTable() {
   const t = useTranslations("albiruniPricing");
   const formatPrice = usePlanPrice();

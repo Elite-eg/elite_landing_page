@@ -2,10 +2,8 @@ import type { AddonFile, AddonPayment } from "@/lib/addons";
 import type { CountryCode } from "@/lib/countries";
 
 /**
- * DRAFT SAMPLE / TBD: the signed-in customer's bought add-ons until the backend (and sign-in) exist. Delete with the
- * rest of this folder. The first order is the Figma's purchase complete page (node 238:4040 in the v4 copy); the
- * other two are invented samples (one whose free updates have ended). Amounts come from the add-on's price in the
- * order's country plus that country's VAT.
+ * DRAFT SAMPLE / TBD: the signed-in customer's orders until the backend exists. Delete with this folder. The first
+ * matches the Figma purchase complete page; the last one's free updates have ended.
  */
 
 export interface MockPurchase {
@@ -21,7 +19,7 @@ export interface MockPurchase {
   licenseKey: string;
 }
 
-/** Months of free updates after buying (the add-on page's "Free updates for 12 months"). */
+/** Months of free updates after buying (matches the add-on page's "Free updates for 12 months"). */
 export const MOCK_FREE_UPDATE_MONTHS = 12;
 
 const MEGABYTE = 1024 * 1024;

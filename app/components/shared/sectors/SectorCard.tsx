@@ -10,10 +10,7 @@ export interface SectorCardProps {
   sector: Sector;
 }
 
-/**
- * A sector (Figma "Industry"): navy icon tile, name (opens the solutions page on the sector's workday), what it
- * covers, its key apps. Home sectors section, solutions page.
- */
+/** A sector card (Figma "Industry"); the name opens the solutions page on the sector's workday. */
 export function SectorCard({ sector: { key, icon: Icon } }: SectorCardProps) {
   const t = useTranslations("sectors.items");
   const tNav = useTranslations("nav.sectorsItems");

@@ -9,7 +9,7 @@ export interface PurchasePanelProps {
   className?: string;
 }
 
-/** One white card of the page (Figma "Download" / "Order"): 24px title, then its content. */
+/** Figma "Download" / "Order" card. */
 export function PurchasePanel({ id, title, children, className }: PurchasePanelProps) {
   return (
     <section

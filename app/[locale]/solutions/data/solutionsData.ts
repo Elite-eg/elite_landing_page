@@ -17,16 +17,14 @@ import type { SectorKey } from "@/lib/sectors";
 export interface DayStep {
   /** Copy: `solutions.day.<sector>.steps.<key>` (title, description). */
   key: string;
-  /** Time of day, 24-hour "HH:MM" (the same digits in both languages). */
+  /** 24-hour "HH:MM", the same digits in both languages. */
   time: string;
   icon: IconType;
 }
 
 /**
- * One workday per sector, morning → evening ("day in the life" flow under the hero; the hero's sector tabs pick one).
- * Distribution is the Figma's (icons are its Lucide glyphs: hexagon, map pin, credit card, check square, column chart).
- * TBD (owner to confirm): the field sales and car service center days (times, steps, copy) aren't in the Figma; they
- * were written from each sector's card ("what it covers", key apps).
+ * Distribution is the Figma's. TBD (owner to confirm): the field sales and car service days aren't in the Figma; they
+ * were written from each sector's card.
  */
 export const SECTOR_DAYS: Record<SectorKey, readonly DayStep[]> = {
   distribution: [

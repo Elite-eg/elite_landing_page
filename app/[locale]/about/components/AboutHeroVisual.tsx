@@ -8,7 +8,6 @@ interface AboutHeroVisualProps {
   alt: string;
 }
 
-/** Navy brand tile with the light logo mark floating over soft brand glows. */
 export function AboutHeroVisual({ alt }: AboutHeroVisualProps) {
   return (
     <div className="relative isolate grid aspect-[4/3] place-items-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-primary via-primary-dark to-primary-deep shadow-lift">

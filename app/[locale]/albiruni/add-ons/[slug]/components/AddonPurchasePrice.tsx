@@ -8,7 +8,6 @@ export interface AddonPurchasePriceProps {
   price: AddonPrice;
 }
 
-/** Price in the visitor's currency and how it is paid (one-time, before tax), or "Free" for free add-ons. */
 export function AddonPurchasePrice({ price }: AddonPurchasePriceProps) {
   const t = useTranslations("addons.details.purchase");
   const formatPrice = useAddonPrice();

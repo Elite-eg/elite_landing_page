@@ -2,14 +2,13 @@ import { useTranslations } from "next-intl";
 import { CARD_HOVER_CLASSES } from "@/app/components/shared/cardStyles";
 import { cn } from "@/lib/utils";
 import type { TutorialVideo } from "../data/videosData";
-import { formatDuration, isoDuration } from "@/lib/duration";
 import { VideoThumbnail } from "./VideoThumbnail";
+import { formatDuration, isoDuration } from "@/lib/format";
 
 export interface VideoCardProps {
   video: TutorialVideo;
 }
 
-/** One tutorial: code-drawn frame with its length, then topic and title. */
 export function VideoCard({ video: { key, topic, duration } }: VideoCardProps) {
   const t = useTranslations("learn");
 

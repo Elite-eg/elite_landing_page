@@ -2,8 +2,6 @@ import type { IconType } from "react-icons";
 import { FiBox, FiFlag, FiMapPin } from "react-icons/fi";
 import { LuChartColumn, LuReceipt, LuWallet } from "react-icons/lu";
 
-/* ── Topics ──────────────────────────────────────────────────────────────────────────────── */
-
 /** One taxonomy for the learning library (videos, knowledge base, articles), in display order. Names: `learn.topics.<key>`. */
 export const LEARN_TOPICS = ["gettingStarted", "fieldSales", "collections", "warehouse", "eInvoicing", "reports"] as const;
 
@@ -18,10 +16,7 @@ export const LEARN_TOPIC_ICONS: Record<LearnTopic, IconType> = {
   reports: LuChartColumn,
 };
 
-/** Value of a topic filter: one topic, or everything. */
 export type TopicFilterValue = LearnTopic | "all";
-
-/* ── Articles ────────────────────────────────────────────────────────────────────────────── */
 
 export interface Article {
   /** Copy in `learn.articles.items.<key>` (title, excerpt). */
@@ -29,7 +24,6 @@ export interface Article {
   topic: LearnTopic;
   /** Meta line in `learn.articles.types.<type>`. */
   type: "article" | "customerStory";
-  /** Reading time. */
   minutes: number;
   /** Also teased under "From the field" on the community page. */
   community?: boolean;

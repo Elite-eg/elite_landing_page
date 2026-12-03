@@ -6,6 +6,7 @@ import { Eyebrow } from "@/app/components/shared/Eyebrow";
 import { fadeInUp, heroStagger, heroTextReveal } from "@/lib/animations";
 import { AttendeesCard } from "./AttendeesCard";
 import { SessionOutcomes } from "./SessionOutcomes";
+import { hardBreak } from "@/app/components/shared/richText";
 
 export function HeroContent() {
   const t = useTranslations("booking");
@@ -22,7 +23,7 @@ export function HeroContent() {
       </motion.div>
 
       <motion.h1 variants={heroTextReveal} className="text-balance text-4xl font-bold leading-[1.28] text-white sm:text-5xl sm:leading-[1.28]">
-        {t.rich("title", { br: () => <br /> })}
+        {t.rich("title", { br: hardBreak })}
       </motion.h1>
 
       <motion.p variants={fadeInUp} className="max-w-[32.5rem] text-body-lg leading-[1.75] text-content-dark">

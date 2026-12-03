@@ -7,10 +7,6 @@ import { InputField } from "@/app/components/shared/form-handlers/InputField";
 import { SubmitButton } from "@/app/components/shared/form-handlers/SubmitButton";
 import { useAddonsQuery } from "../hooks/useAddonsQuery";
 
-/**
- * Search box on the navy hero (Figma "Search"): the shared field inside a white bar, with the orange search button at
- * its end. The × empties the box and, when a search is showing, brings every add-on back.
- */
 export function AddonsSearchForm() {
   const t = useTranslations("addons.search");
   const { query, setQuery } = useAddonsQuery();

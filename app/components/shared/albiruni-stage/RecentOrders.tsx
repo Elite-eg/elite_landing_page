@@ -8,7 +8,7 @@ const STATUS_BADGES: Record<OrderStatus, BadgeVariant> = {
   delivered: "accent",
 };
 
-/** "Latest orders" table (Figma "Table widget"): order and amount on the start side, status badge on the end side. */
+/** "Latest orders" table (Figma "Table widget"). */
 export function RecentOrders() {
   const t = useTranslations("albiruni.mockup.dashboard");
 

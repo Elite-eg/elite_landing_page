@@ -1,7 +1,4 @@
-/**
- * The one look of every dropdown panel (form selects, the header account menu): white, line border, `shadow-lift`,
- * above the header (`z-[130]`). Opens with a soft drop (ease-out), closes a little faster (ease-in).
- */
+/** Every dropdown panel (form selects, header account menu); `z-[130]` keeps it above the header. */
 export const MENU_PANEL_CLASSES =
   "z-[130] flex flex-col gap-1 rounded-2xl border border-edge bg-surface p-2 shadow-lift " +
   // Focus moves into the open panel: no global orange focus ring around it (the active row is tinted instead).

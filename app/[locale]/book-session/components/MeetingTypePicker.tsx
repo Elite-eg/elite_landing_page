@@ -10,7 +10,6 @@ export interface MeetingTypePickerProps {
   onChange: (type: MeetingType) => void;
 }
 
-/** Meeting channel chips (keyboard accessible radio group). */
 export function MeetingTypePicker({ value, onChange }: MeetingTypePickerProps) {
   const t = useTranslations("booking");
 

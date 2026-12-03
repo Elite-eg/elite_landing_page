@@ -11,9 +11,8 @@ import { ProductTypeOption } from "./ProductTypeOption";
 import { RequestStepCard } from "./RequestStepCard";
 
 /**
- * Step 1: one product type, as four tiles (two per row on phones). Arrow keys move the choice. Headless UI wires the
- * group's description itself (its Description), and replaces a passed aria-labelledby, so the group is named with
- * aria-label (the same text as the visible question).
+ * Named with aria-label (the visible question's text): Headless UI's RadioGroup replaces a passed aria-labelledby and
+ * wires its Description itself.
  */
 export function ProductTypeStep() {
   const t = useTranslations("projectRequest.productType");

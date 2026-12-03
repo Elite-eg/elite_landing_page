@@ -6,15 +6,14 @@ import { solutionsSectorHref, type SectorKey } from "@/lib/sectors";
 import { SolutionsSectorContext } from "../hooks/useSolutionsSector";
 
 export interface SolutionsSectorProviderProps {
-  /** The sector named in the URL (`?sector=`), read by the server; distribution when none. */
+  /** From the URL (`?sector=`), parsed on the server. */
   sector: SectorKey;
   children: ReactNode;
 }
 
 /**
- * The sector picked in the hero, for the sections below it. It lives in the URL, so a sector card (home or this
- * page) opens the page on its sector and a picked sector can be shared. A tab replaces the URL without scrolling and
- * shows the new sector at once (optimistic) while the page re-renders.
+ * The sector lives in the URL so sector cards can open the page on it and a pick can be shared. A tab replaces the
+ * URL without scrolling and shows the new sector at once (optimistic) while the page re-renders.
  */
 export function SolutionsSectorProvider({ sector, children }: SolutionsSectorProviderProps) {
   const router = useRouter();

@@ -8,10 +8,6 @@ import type { SentAgencyApplication } from "../data/agencySchema";
 import { AgencyForm } from "./AgencyForm";
 import { AgencySuccess } from "./AgencySuccess";
 
-/**
- * Application form ("Apply for agency" in the hero scrolls here). The form's card swaps in place for the
- * confirmation once the backend accepted the application (2xx).
- */
 export function AgencyFormSection() {
   const [sent, setSent] = useState<SentAgencyApplication | null>(null);
 

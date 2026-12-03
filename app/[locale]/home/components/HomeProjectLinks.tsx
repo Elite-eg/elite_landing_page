@@ -5,16 +5,14 @@ import { cn } from "@/lib/utils";
 
 export interface HomeProjectLinksProps {
   project: Project;
-  /** "public": the project's website and store listings (new tab); "page": the name of its page. */
   linkTo: "public" | "page";
 }
 
 const LABEL_CLASSES = "inline-flex items-center gap-1.5 font-heading text-caption font-semibold text-secondary-dark";
 
 /**
- * The card's bottom row (Figma: orange text with ↗). The card itself links to the project's page, so "page" is only
- * the visible cue of that link; "public" lists the project's public links, raised above the card's link so they keep
- * their own target.
+ * The card itself links to the project's page, so "page" is only a visual cue (aria-hidden); the public links sit
+ * above the card's link (z-10) so they keep their own target.
  */
 export function HomeProjectLinks({ project, linkTo }: HomeProjectLinksProps) {
   const t = useTranslations("home.projects.items");

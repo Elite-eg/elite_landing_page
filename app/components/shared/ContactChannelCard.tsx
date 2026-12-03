@@ -3,7 +3,7 @@ import type { IconType } from "react-icons";
 import { cn } from "@/lib/utils";
 import { CARD_HOVER_CLASSES } from "./cardStyles";
 
-/** Icon tile colours from the Figma: WhatsApp green, warm orange (Maher), navy tint for company data. */
+/** "warm" for Maher, "muted" for company data. */
 export type ContactChannelTone = "whatsapp" | "warm" | "muted";
 
 const TONE_CLASSES: Record<ContactChannelTone, string> = {
@@ -17,6 +17,9 @@ const CARD_CLASSES = cn(
   CARD_HOVER_CLASSES
 );
 
+/** What a channel card shows and where it leads. */
+export type ContactChannelContent = Pick<ContactChannelCardProps, "href" | "external"> & { value: ReactNode };
+
 export interface ContactChannelCardProps {
   icon: IconType;
   tone: ContactChannelTone;
@@ -29,7 +32,7 @@ export interface ContactChannelCardProps {
   external?: boolean;
 }
 
-/** Icon tile + title + value (contact page channels, knowledge base support). Hover changes the border colour only. */
+/** Icon tile + title + value card (contact page channels, knowledge base support). */
 export function ContactChannelCard({ icon: Icon, tone, title, children, href, external = false }: ContactChannelCardProps) {
   const content = (
     <>

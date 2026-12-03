@@ -9,9 +9,7 @@ import { DashboardMockup } from "./DashboardMockup";
 
 export interface ProjectCoverProps {
   cover: Project["cover"];
-  /** The project's photo (`images.photo`), faint under the tone. */
   photo?: string;
-  /** Its name on the cover (`ProjectWordmark`), in the visitor's language, on the start side. */
   projectKey: ProjectKey;
   priority?: boolean;
   className?: string;
@@ -25,9 +23,9 @@ const TONE_CLASSES: Record<ProjectTone, string> = {
   brand: "from-secondary from-15% to-secondary-dark to-85%",
 };
 
-/** Sizes follow the Figma screens (153 / 170 px phones, a 420 px dashboard) and shrink with the cover. */
+/** Max widths are the Figma's screens (153 / 170px phones, a 420px dashboard). */
 const MOCKUPS: Record<ProjectMockup, { layout: string; screens: (tone: ProjectTone) => ReactNode }> = {
-  /** Two app screens; the smaller one on the start side (as on the Bareeq X case study). */
+  /** The smaller screen on the start side, as on the Bareeq X case study. */
   phones: {
     layout: "items-end gap-2.5 pb-4 pt-8",
     screens: () => (
@@ -43,10 +41,6 @@ const MOCKUPS: Record<ProjectMockup, { layout: string; screens: (tone: ProjectTo
   },
 };
 
-/**
- * Decorative project cover: tone gradient over the project's photo (when it has one), the project's name,
- * and code-drawn screens that rise in after the card.
- */
 export function ProjectCover({ cover: { tone, mockup }, photo, projectKey, priority, className }: ProjectCoverProps) {
   const { layout, screens } = MOCKUPS[mockup];
 

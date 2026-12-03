@@ -42,7 +42,6 @@ const TONE_STYLES: Record<ExperienceTone, ToneStyles> = {
   },
 };
 
-/** One way into Albiruni (Figma "Experience"): icon tile + tag, title, description and a checked list. */
 export function ExperienceCard({ icon: Icon, tone, tag, title, description, points }: ExperienceCardProps) {
   const styles = TONE_STYLES[tone];
 

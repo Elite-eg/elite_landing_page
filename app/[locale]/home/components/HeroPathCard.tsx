@@ -8,10 +8,7 @@ export interface HeroPathCardProps {
   path: HeroPath;
 }
 
-/**
- * One "where do you start?" card (Figma "Path"): icon, title, who it's for, the action and a short note. The action
- * is the link and covers the whole card. The featured card is solid orange (the hero's main action).
- */
+/** Figma "Path". */
 export function HeroPathCard({ path: { key, icon: Icon, href, featured = false } }: HeroPathCardProps) {
   const t = useTranslations(`home.hero.paths.${key}`);
 

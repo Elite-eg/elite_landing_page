@@ -1,9 +1,9 @@
 import { cn } from "@/lib/utils";
 
 /**
- * - tile:     36px navy circle that turns orange while its `InfoTile` is hovered (agents, partners)
- * - formStep: 30px brand-navy pill that turns orange while its form step has focus (project request step cards)
- * - brand:    26px orange pill for a numbered list on navy (project request "what happens next")
+ * - tile:     inside an `InfoTile`; turns orange while the tile is hovered
+ * - formStep: on a form step card (`group/step`); turns orange while the step has focus
+ * - brand:    a numbered list on navy
  */
 export type StepNumberVariant = "tile" | "formStep" | "brand";
 
@@ -19,7 +19,7 @@ const VARIANT_CLASSES: Record<StepNumberVariant, string> = {
   brand: "size-[1.625rem] bg-secondary text-[0.8125rem] font-bold",
 };
 
-/** Numbered step marker (Figma "circle"); the variant sets its size, colour and what turns it orange. */
+/** Numbered step marker (Figma "circle"). */
 export function StepNumber({ step, variant = "tile" }: StepNumberProps) {
   return (
     <span

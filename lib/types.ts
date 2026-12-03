@@ -1,3 +1,4 @@
+/** Every backend reply: `statusCode` is the backend's own result code (under 400 = success). */
 export interface ApiResponse<T = unknown> {
   statusCode: number;
   message?: string;
@@ -5,7 +6,5 @@ export interface ApiResponse<T = unknown> {
   errors?: string[];
 }
 
-export interface LocalizedType {
-  en?: string;
-  ar?: string;
-}
+/** `status` of a request error when no reply arrived (axiosBaseQuery). */
+export const NETWORK_ERROR = "NETWORK_ERROR";

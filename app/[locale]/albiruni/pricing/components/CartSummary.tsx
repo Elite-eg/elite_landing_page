@@ -8,10 +8,6 @@ import { usePlanPrice } from "../hooks/usePlanPrice";
 import { usePricingConfig } from "../hooks/usePricingConfig";
 import { trialQuery } from "../utils/trialQuery";
 
-/**
- * Navy summary beside the apps title (Figma "Cart summary"): the chosen plan, its price, the apps it covers
- * (all, or "2 of 3") and the free-trial button carrying every choice. Changes are announced politely.
- */
 export function CartSummary() {
   const t = useTranslations("albiruniPricing");
   const config = usePricingConfig();

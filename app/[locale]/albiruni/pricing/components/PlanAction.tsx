@@ -14,10 +14,6 @@ export interface PlanActionProps {
   plan: PricingPlan;
 }
 
-/**
- * A plan card's button: enterprise → request a quote (contact page); the featured plan → free trial with the
- * visitor's choices; any other plan → choose it and scroll to the apps step (then it reads "Plan chosen").
- */
 export function PlanAction({ plan }: PlanActionProps) {
   const t = useTranslations("albiruniPricing.plans");
   const config = usePricingConfig();

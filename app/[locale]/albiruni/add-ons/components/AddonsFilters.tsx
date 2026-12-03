@@ -13,11 +13,10 @@ import { useAddonsQuery } from "../hooks/useAddonsQuery";
 import { FilterMenu } from "./FilterMenu";
 
 export interface AddonsFiltersProps {
-  /** Developer menu options. */
   developers: AddonDeveloper[];
 }
 
-/** Price, sector, compatibility, developer and rating filters, then the sort menu (Figma toolbar order). */
+/** Menus in the Figma toolbar's order. */
 export function AddonsFilters({ developers }: AddonsFiltersProps) {
   const t = useTranslations("addons.filters");
   const tSectors = useTranslations("nav.sectorsItems");

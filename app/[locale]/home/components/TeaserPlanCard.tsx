@@ -1,36 +1,32 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useTrialHref } from "@/app/components/shared/auth/useTrialHref";
 import { Badge } from "@/app/components/shared/Badge";
 import { Button } from "@/app/components/shared/Button";
 import { CARD_HOVER_CLASSES } from "@/app/components/shared/cardStyles";
 import { PlanFeatureList } from "@/app/components/shared/PlanFeatureList";
 import { useCountry } from "@/app/store/useCountry";
-import { type AppLocale } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
-import { intlLocale } from "@/lib/locale";
+import { useAppLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 import { isPricedPlan, planMonthlyPrice, type PricingPlan, type SectorKey } from "../../albiruni/pricing/data/pricingData";
 import { trialQuery } from "../../albiruni/pricing/utils/trialQuery";
 import { TEASER_PLAN_FEATURES } from "../data/homeData";
+import { formatNumber } from "@/lib/format";
 
 export interface TeaserPlanCardProps {
   plan: PricingPlan;
-  /** The sector picked above the cards: the free trial starts with it. */
+  /** The free trial starts with this sector. */
   sector: SectorKey;
 }
 
-/**
- * A plan on the home pricing teaser (Figma "Plan", same look as the pricing page cards): name, monthly price in
- * the visitor's currency (billed yearly, as listed), who it's for, what it includes and its button: Basic → the
- * pricing page to pick apps, Business → free trial for the chosen sector, Enterprise → request a quote.
- */
+/** Action: Basic → pricing page, Business (featured) → free trial, Enterprise (unpriced) → contact. */
 export function TeaserPlanCard({ plan, sector }: TeaserPlanCardProps) {
   const t = useTranslations("home.pricing.plans");
   const tPlans = useTranslations("albiruniPricing.plans");
   const tPricing = useTranslations("albiruniPricing");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
   const { country } = useCountry();
   const { key, featured = false } = plan;
   const trialHref = useTrialHref(
@@ -65,7 +61,7 @@ export function TeaserPlanCard({ plan, sector }: TeaserPlanCardProps) {
         <span className={cn("font-heading text-h2", featured ? "text-white" : "text-body")}>
           {isPricedPlan(key)
             ? tPricing("money", {
-                amount: new Intl.NumberFormat(intlLocale(locale)).format(planMonthlyPrice(country.code, key, "yearly")),
+                amount: formatNumber(planMonthlyPrice(country.code, key, "yearly"), locale),
                 symbol: country.currencySymbol[locale],
               })
             : tPlans("onRequest")}

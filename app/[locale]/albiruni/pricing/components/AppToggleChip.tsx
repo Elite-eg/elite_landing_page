@@ -6,7 +6,7 @@ export interface AppToggleChipProps {
   added: boolean;
 }
 
-/** "Add +" / "Added ✓" pill on an app card. Visual only: the card itself is the checkbox. */
+/** Visual only: the app card itself is the checkbox. */
 export function AppToggleChip({ added }: AppToggleChipProps) {
   const t = useTranslations("albiruniPricing.apps");
   const Icon = added ? FiCheck : FiPlus;

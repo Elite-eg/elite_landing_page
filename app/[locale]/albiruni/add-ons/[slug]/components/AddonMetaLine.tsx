@@ -1,7 +1,8 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { AddonRating } from "@/app/components/shared/addons/AddonRating";
 import type { AlbiruniVersion } from "@/lib/addons";
-import { intlLocale } from "@/lib/locale";
+import { formatNumber, formatList } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 export interface AddonMetaLineProps {
   rating: number;
@@ -11,16 +12,15 @@ export interface AddonMetaLineProps {
   versions: AlbiruniVersion[];
 }
 
-/** Rating · installs · version · compatibility under the add-on's name (Figma "Meta"). */
 export function AddonMetaLine({ rating, reviewCount, installs, version, versions }: AddonMetaLineProps) {
   const t = useTranslations("addons.details.meta");
-  const locale = useLocale();
+  const locale = useAppLocale();
 
   const items = [
     <AddonRating key="rating" rating={rating} reviewCount={reviewCount} withCountLabel />,
-    t("installs", { count: installs, formatted: new Intl.NumberFormat(intlLocale(locale)).format(installs) }),
+    t("installs", { count: installs, formatted: formatNumber(installs, locale) }),
     t("version", { version }),
-    t("compatibility", { versions: new Intl.ListFormat(intlLocale(locale), { type: "conjunction" }).format(versions) }),
+    t("compatibility", { versions: formatList(versions, locale) }),
   ];
 
   return (

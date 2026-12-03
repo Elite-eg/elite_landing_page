@@ -13,8 +13,7 @@ export interface JobOpeningCardProps {
 }
 
 /**
- * One opening (Figma "Role"): title and meta on the start side, "Apply now" on the end side.
- * The button's ::after stretches over the card, so the whole row is one click target with a single tab stop
+ * Figma "Role". The button's ::after covers the card, so the whole row is one click target with a single tab stop
  * (the focus ring is drawn around the card).
  */
 export function JobOpeningCard({ job, onApply }: JobOpeningCardProps) {
@@ -28,7 +27,6 @@ export function JobOpeningCard({ job, onApply }: JobOpeningCardProps) {
         CARD_HOVER_CLASSES
       )}
     >
-      {/* Accent bar that grows from the middle of the start edge on hover / keyboard focus. */}
       <span
         className="pointer-events-none absolute inset-y-4 start-0 w-1 scale-y-0 rounded-e-full bg-secondary transition-transform duration-300 ease-out-brand group-hover:scale-y-100 group-has-[:focus-visible]:scale-y-100 motion-reduce:transition-none"
         aria-hidden="true"
@@ -43,7 +41,7 @@ export function JobOpeningCard({ job, onApply }: JobOpeningCardProps) {
         <JobMeta job={job} />
       </div>
 
-      {/* aria-describedby: ten "Apply now" buttons stay distinguishable for screen readers. */}
+      {/* aria-describedby tells the "Apply now" buttons apart for screen readers. */}
       <Button
         variant="text"
         icon={<FiArrowRight />}

@@ -8,10 +8,6 @@ import { HOME_SERVICES, SERVICES_FIRST_ROW } from "../data/homeData";
 import { SECTION_TITLE_LEADING } from "@/app/components/shared/sectionTitleClasses";
 import { ServiceTile } from "./ServiceTile";
 
-/**
- * "Our services" (Figma "Services"): title with its subtitle under it on the start side, then seven tiles, four on
- * the first row and three on the second from lg.
- */
 export function ServicesSection() {
   const t = useTranslations("home.services");
 

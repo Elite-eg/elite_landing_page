@@ -6,7 +6,6 @@ export interface PurchaseListProps {
   purchases: AddonPurchase[];
 }
 
-/** One card per bought add-on, newest first; the cards rise in one after another. */
 export function PurchaseList({ purchases }: PurchaseListProps) {
   return (
     <ul className="flex flex-col gap-6">

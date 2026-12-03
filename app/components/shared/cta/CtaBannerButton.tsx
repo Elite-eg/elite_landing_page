@@ -21,7 +21,6 @@ interface CtaBannerButtonProps {
 /** Tweaks the base variants for the orange banner background. */
 const VARIANT_OVERRIDES: Partial<Record<CtaBannerButtonVariant, string>> = {
   outline: "border-transparent",
-  /** White outline on orange (Figma "Ghost on dark"). */
   glass: "border-white/60 bg-transparent backdrop-blur-none hover:border-white hover:bg-white/10",
 };
 

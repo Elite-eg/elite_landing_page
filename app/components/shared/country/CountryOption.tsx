@@ -3,10 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ListboxOption } from "@headlessui/react";
-import { useLocale } from "next-intl";
 import { FiCheck } from "react-icons/fi";
-import type { AppLocale } from "@/lib/constants";
 import type { Country, CountryCode } from "@/lib/countries";
+import { useAppLocale } from "@/lib/locale";
 
 /** Countries whose flag failed to load, so reopening the menu shows their code at once (no retry). */
 const brokenFlags = new Set<CountryCode>();
@@ -15,12 +14,9 @@ export interface CountryOptionProps {
   country: Country;
 }
 
-/**
- * One row of CountrySwitcher: flag (or the country code when its line has no flag, or the image fails) and name;
- * the chosen one is tinted and checked.
- */
+/** One row of CountrySwitcher: flag (the country code when there is none or it fails to load) and name. */
 export function CountryOption({ country }: CountryOptionProps) {
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
   const [flagLoads, setFlagLoads] = useState(() => !brokenFlags.has(country.code));
 
   return (

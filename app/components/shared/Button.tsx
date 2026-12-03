@@ -27,11 +27,10 @@ export interface ButtonStyleOptions {
   className?: string;
 }
 
-/** Subtle lift for boxed variants only (text/ghost stay flat). */
 const LIFT = "hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none";
 const LIFTING_VARIANTS: ReadonlySet<ButtonVariant> = new Set(["primary", "secondary", "outline", "glass"]);
 
-/** Disabled look from the design: faded white box with a light border. Covers <button disabled> and aria-disabled links. */
+/** Covers both <button disabled> and aria-disabled links. */
 const BOXED_DISABLED =
   "disabled:border-edge disabled:bg-surface/60 disabled:text-content/40 disabled:shadow-none disabled:backdrop-blur-none " +
   "aria-disabled:border-edge aria-disabled:bg-surface/60 aria-disabled:text-content/40 aria-disabled:shadow-none aria-disabled:backdrop-blur-none";

@@ -1,21 +1,20 @@
-import { hasLocale } from "next-intl";
+import { hasLocale, useLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
-import type { AppLocale } from "./constants";
 
-/** Narrows a route param to a supported locale. Anything else falls back to the default (Arabic). */
+export type AppLocale = (typeof routing.locales)[number];
+
+export type LocalizedText = Record<AppLocale, string>;
+
+const RTL_LOCALES: readonly AppLocale[] = ["ar"];
+
+export const isRtlLocale = (locale: string) => RTL_LOCALES.includes(locale as AppLocale);
+
+/** A route param as a supported locale; anything else falls back to the default. */
 export function toAppLocale(value: string | undefined): AppLocale {
   return hasLocale(routing.locales, value) ? value : routing.defaultLocale;
 }
 
-/**
- * Intl locale for numbers, money and dates. Digits stay Latin in both languages,
- * so the server and the browser render exactly the same string.
- */
-export function intlLocale(locale: string): string {
-  return locale === "ar" ? "ar-EG-u-nu-latn" : "en-US";
-}
+/** Works in server and client components. */
+export const useAppLocale = () => useLocale() as AppLocale;
 
-/** Localized name of an ISO 4217 currency ("EGP" → "جنيه مصري" / "Egyptian Pound"), so countries need no extra text. */
-export function currencyName(currency: string, locale: string): string {
-  return new Intl.DisplayNames([intlLocale(locale)], { type: "currency" }).of(currency) ?? currency;
-}
+export const useIsRtl = () => isRtlLocale(useLocale());

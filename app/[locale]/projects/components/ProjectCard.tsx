@@ -1,6 +1,6 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { CARD_HOVER_CLASSES } from "@/app/components/shared/cardStyles";
-import { COMPANY_INFO, type AppLocale } from "@/lib/constants";
+import { COMPANY_INFO } from "@/lib/constants";
 import type { Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import { ProjectCover } from "./ProjectCover";
@@ -8,20 +8,18 @@ import { ProjectFeatureList } from "./ProjectFeatureList";
 import { ProjectLinks } from "./ProjectLinks";
 import { ProjectTags } from "./ProjectTags";
 import { ProjectTechList } from "./ProjectTechList";
+import { useAppLocale } from "@/lib/locale";
 
 export interface ProjectCardProps {
   project: Project;
-  /** Loads the cover photo eagerly: set for the first card, which sits above the fold. */
+  /** Loads the cover photo eagerly (the first card is above the fold). */
   priority?: boolean;
 }
 
-/**
- * One project (Figma "Case"): details on the start side, cover on the end side from lg; cover on top below.
- * Rests on a small shadow; hover: the border darkens and the shadow grows.
- */
+/** Figma "Case". */
 export function ProjectCard({ project: { key, href, cover, images, links }, priority }: ProjectCardProps) {
   const t = useTranslations(`projects.list.${key}`);
-  const brand = COMPANY_INFO.brandName[useLocale() as AppLocale];
+  const brand = COMPANY_INFO.brandName[useAppLocale()];
   const titleId = `project-${key}-title`;
 
   return (

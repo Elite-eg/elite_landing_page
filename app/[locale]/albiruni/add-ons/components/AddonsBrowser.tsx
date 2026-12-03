@@ -13,7 +13,6 @@ export interface AddonsBrowserProps {
   filterKey: string;
 }
 
-/** Category pills, then the results: count + filters, the cards (or the empty state) and the pages. */
 export function AddonsBrowser({ result, filterKey }: AddonsBrowserProps) {
   return (
     <section className="pb-16 pt-8 sm:pb-20">

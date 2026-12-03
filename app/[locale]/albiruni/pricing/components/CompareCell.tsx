@@ -8,7 +8,6 @@ export interface CompareCellProps {
   text?: string;
 }
 
-/** One plan's value in the comparison table: its text, a green check, or a light dash (both named for screen readers). */
 export function CompareCell({ kind, text }: CompareCellProps) {
   const t = useTranslations("albiruniPricing.compare");
 

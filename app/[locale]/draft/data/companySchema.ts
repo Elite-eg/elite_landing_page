@@ -3,8 +3,8 @@ import type { CountryCode } from "@/lib/countries";
 import { mobileNumberCheck, phoneFieldsSchema } from "@/lib/validation";
 
 /**
- * Error messages are message keys inside the "validation" namespace. Built per country: the phone number is checked
- * against the automatic code (the company country) until the visitor picks one.
+ * Error messages are keys in the "validation" namespace. Built per company country: the phone number is checked
+ * against its code until the visitor picks one.
  */
 export const companySchema = (country: CountryCode) =>
   z

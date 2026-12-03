@@ -1,12 +1,13 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Button } from "@/app/components/shared/Button";
-import { COMPANY_INFO, type AppLocale } from "@/lib/constants";
+import { COMPANY_INFO } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
+import { useAppLocale } from "@/lib/locale";
 
-/** Warm note under the apps (Figma "Add-ons link"): a missing feature → browse the add-ons store. */
+/** Figma "Add-ons link". */
 export function AddonsStoreNote() {
   const t = useTranslations("albiruniPricing.apps.store");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
 
   return (
     <div className="flex flex-col gap-4 rounded-2xl bg-surface-warm px-6 py-5 sm:flex-row sm:items-center sm:justify-between">

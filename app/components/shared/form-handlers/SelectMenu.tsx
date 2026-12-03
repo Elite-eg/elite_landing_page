@@ -20,9 +20,8 @@ export interface SelectMenuProps {
 }
 
 /**
- * Open list of a form Listbox: white panel, one row per option; the selected one is tinted and checked.
- * Modal (Headless UI default): like a native select, the page can't scroll while it's open and a click outside
- * closes it, so the list never drifts away from its field.
+ * Open list of a form Listbox. Modal (Headless UI default): like a native select, the page can't scroll while it's
+ * open and a click outside closes it, so the list never drifts away from its field.
  */
 export function SelectMenu({ options, anchor = "bottom", className }: SelectMenuProps) {
   return (

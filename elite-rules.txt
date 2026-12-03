@@ -104,16 +104,14 @@ Do not upgrade major versions or add libraries without asking.
 | HTTP | Axios | `^1.12.2` |
 | Forms | React Hook Form + Zod + @hookform/resolvers | `^7.68.0` / `^4.1.11` / `^5.2.2` |
 | i18n | next-intl | `^4.5.8` |
-| UI primitives | @headlessui/react, @radix-ui/react-accordion | `^2.2.9` / `^1.2.12` |
-| Icons | Lucide React (primary) | `^0.555.0` |
-| Maps | Leaflet + React Leaflet | `^1.9.4` / `^5.0.0` |
-| Charts | Recharts | `^3.5.1` |
+| UI primitives | @headlessui/react | `^2.2.9` |
+| Icons | react-icons (Feather `fi`, brand marks `fa6`, Lucide glyphs `lu`) | `^5.5.0` |
 | Toasts | React Hot Toast | `^2.6.0` |
 | Cookies | cookies-next | `^6.1.1` |
 | Lint | ESLint 9 flat config + eslint-config-next | `^9` / `^15.5.7` |
 
-**Icons:** Lucide only. Do not add React Icons or Heroicons in the new project unless a needed icon is missing from Lucide.
-**Dropped from Imdad unless needed:** `react-time-picker`, `leaflet-draw`, `react-leaflet-draw`, `uuid`, `redux-logger` (dev only if kept).
+**Icons:** `react-icons` only: Feather (`fi`) by default, `fa6` for brand marks, Lucide glyphs through `lu` (the icon set decision is open item 8 in elite-design-rules.txt). Don't add another icon package.
+**Removed 2026-12-03 (never imported):** `react-time-picker`, `leaflet-draw`, `react-leaflet-draw`, `uuid`, `redux-logger`, `@heroicons/react`, `@radix-ui/react-accordion`, `leaflet`, `react-leaflet`, `recharts`, `lucide-react`. Add one back (asking first) when a feature needs it, e.g. Leaflet for a map or Recharts for a chart.
 
 ### Scripts
 
@@ -132,9 +130,8 @@ Do not upgrade major versions or add libraries without asking.
 elite-tech/
 ├── app/
 │   ├── globals.css                 # Design tokens as CSS custom properties
-│   ├── config/environment.ts       # Runtime env (API URL, isDev, logLevel)
-│   ├── lib/                        # API types + helpers (ExtractValidationErrors.ts)
-│   ├── services/                   # ApiService.ts, axiosBaseQuery.ts, logger.ts
+│   ├── services/                   # ApiService.ts (+ postRequest), axiosBaseQuery.ts (RTK Query), endpoints.ts, logger.ts,
+│   │                               # auth/ and addons/ (one service per domain, mock/ until the API exists)
 │   ├── store/index.ts              # Redux store
 │   └── [locale]/
 │       ├── layout.tsx              # Root layout: fonts, dir, metadata, SEO, Providers
@@ -221,10 +218,11 @@ Page and section names above are proposals based on the current nav. Confirm bef
 ### 5.6 State and API
 - Redux store via `configureStore`. Only keep truly global state there (UI preferences, auth if added). Local UI state stays in components.
 - All HTTP goes through the singleton `ApiService.ts` (Axios). No ad-hoc `fetch` or new Axios instances in components.
-- `axiosBaseQuery.ts` is the adapter if RTK Query is used.
 - Interceptors inject the auth token and `lang` header. Any `localStorage` access MUST be guarded with `typeof window !== "undefined"` (SSR safety).
-- API base URL comes from `app/config/environment.ts`, which reads env vars. Never hardcode URLs.
-- Errors from the API are normalized by `ExtractValidationErrors.ts` and shown in the form, not swallowed.
+- `axiosBaseQuery.ts` is the RTK Query base query (on `ApiService`). Every backend reply is an `ApiResponse` (`lib/types.ts`): its `statusCode` decides success (under 400); the backend's 408 means the session expired (the session cookie is cleared and the localized sign-in page opens).
+- Errors from the API are read with `ExtractValidationErrors.ts` (the backend's message and `errors`, or `isNetworkError`) and shown in the form, never swallowed; without a backend message the form shows its own translated text.
+- Every endpoint lives in `app/services/endpoints.ts` (`API_ENDPOINTS`). The API base URL comes from the `NEXT_PUBLIC_API_URL` env var (see `.env.example`). Never hardcode URLs.
+- Forms submit with `postRequest(endpoint, body)` (true on 2xx; refusals and network errors are logged) and show the error toast otherwise, never swallowing it. Data reads go through their domain service (`services/addons`, `services/auth`), which returns the shapes the pages use.
 
 ### 5.7 Forms
 - React Hook Form + Zod schema + `@hookform/resolvers/zod`. The schema is the single source of validation.
@@ -249,14 +247,14 @@ Page and section names above are proposals based on the current nav. Confirm bef
 - Visible keyboard focus on every interactive element.
 - Color contrast meets WCAG AA for both languages.
 - Semantic HTML: one `h1` per page, ordered headings, `nav`, `main`, `footer` landmarks.
-- Menus, modals, and accordions use Headless UI / Radix so keyboard and screen-reader behavior is correct.
+- Menus, modals, and accordions use Headless UI so keyboard and screen-reader behavior is correct.
 - Icon-only buttons have `aria-label`.
 
 ### Performance and SEO
 - Metadata per page via `generateMetadata`, localized (title, description, Open Graph, `alternates.languages`).
 - Hero video: compressed, `muted playsInline`, with a poster image and a mobile fallback.
-- Leaflet maps load with `next/dynamic` and `ssr: false`.
-- Lazy-load below-the-fold sections and heavy libraries (Recharts, Leaflet).
+- If a map or chart library is added later (Leaflet, Recharts), load it with `next/dynamic` (`ssr: false` for maps).
+- Lazy-load below-the-fold sections and heavy libraries.
 
 ---
 
@@ -266,7 +264,7 @@ Page and section names above are proposals based on the current nav. Confirm bef
 |---|---|
 | `Header` / `MobileMenu` | Driven by `NAV_LINKS` in `lib/routes.ts`. Locale switcher included. "Contact Us" is the primary CTA |
 | `Footer` | Contact info and socials from `lib/constants.ts`, nav from `lib/routes.ts` |
-| `PageHeader` | Reusable page hero banner with localized title + breadcrumb |
+| `PageHero` | Reusable page hero band (eyebrow, title, subtitle, actions); `NavyHero` is its navy preset |
 | `SectionHeading` | The only way to render section titles |
 | `buttons.tsx` | `Button` variants (primary, secondary, outline, ghost). No one-off button styles |
 | `WhatsAppButton` | Floating button, uses the phone number from constants, positioned with `end-*` |

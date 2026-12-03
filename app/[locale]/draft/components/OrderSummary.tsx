@@ -1,10 +1,10 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { FiPackage } from "react-icons/fi";
-import type { AppLocale } from "@/lib/constants";
 import type { CountryCode } from "@/lib/countries";
 import { SAMPLE_ORDER, getOrderTotals } from "../data/checkoutData";
-import { formatMoney } from "../utils/formatMoney";
 import { DetailList } from "./DetailList";
+import { formatMoney } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 interface OrderSummaryProps {
   country: CountryCode;
@@ -12,7 +12,7 @@ interface OrderSummaryProps {
 
 export function OrderSummary({ country }: OrderSummaryProps) {
   const t = useTranslations("checkout.summary");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
   const { currency, subtotal, vat, vatRate, total } = getOrderTotals(country);
   const money = (amount: number) => formatMoney(amount, currency, locale);
 

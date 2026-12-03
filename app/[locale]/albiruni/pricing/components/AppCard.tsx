@@ -12,10 +12,7 @@ export interface AppCardProps {
   app: AlbiruniAppKey;
 }
 
-/**
- * One Albiruni app (Figma "Addon"): the whole card is a checkbox. Added = warm card with an orange border.
- * Once the chosen plan's app limit is reached, the apps not added yet are disabled.
- */
+/** Figma "Addon": the whole card is the checkbox. */
 export function AppCard({ app }: AppCardProps) {
   const t = useTranslations("albiruniPricing.apps");
   const { apps, appLimit, toggleApp } = usePricingConfig();

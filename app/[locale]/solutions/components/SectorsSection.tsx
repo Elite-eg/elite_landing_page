@@ -1,16 +1,10 @@
 import { useTranslations } from "next-intl";
 import { Container } from "@/app/components/shared/Container";
 import { Reveal } from "@/app/components/shared/Reveal";
-import { RevealGroup } from "@/app/components/shared/RevealGroup";
 import { SectionHeadingWithAside } from "@/app/components/shared/SectionHeadingWithAside";
-import { SectorCard } from "@/app/components/shared/sectors/SectorCard";
-import { SECTORS } from "@/app/components/shared/sectors/sectorsData";
+import { SectorGrid } from "@/app/components/shared/sectors/SectorGrid";
 
-/**
- * "Sectors ready today" (Figma "Industries · الحلول"): title with its note under it (owner request; the Figma puts the
- * note on the end side), then one card per sector (the same cards as the home page), each showing its workday at the
- * top of this page.
- */
+/** Figma "Industries · الحلول". The note sits under the title at the owner's request (beside it in the Figma). */
 export function SectorsSection() {
   const t = useTranslations("solutions.sectors");
 
@@ -28,13 +22,7 @@ export function SectorsSection() {
           }
         />
 
-        <RevealGroup className="grid gap-5 md:grid-cols-3">
-          {SECTORS.map((sector) => (
-            <Reveal key={sector.key} inGroup className="h-full">
-              <SectorCard sector={sector} />
-            </Reveal>
-          ))}
-        </RevealGroup>
+        <SectorGrid />
       </Container>
     </section>
   );

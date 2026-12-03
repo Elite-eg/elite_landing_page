@@ -8,10 +8,7 @@ export interface PainCardProps {
   pain: PainPoint;
 }
 
-/**
- * A problem and its solution (Figma "Pair"): the customer's words on a pale red band, then how Albiruni solves it,
- * where it runs (mobile app / web dashboard) and the area it belongs to.
- */
+/** Figma "Pair". */
 export function PainCard({ pain: { key, icon: Icon, surfaces } }: PainCardProps) {
   const t = useTranslations("home.pains");
 

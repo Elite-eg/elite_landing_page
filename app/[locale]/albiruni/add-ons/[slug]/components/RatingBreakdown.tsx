@@ -1,15 +1,15 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import type { AddonRatingBreakdown } from "@/lib/addons";
-import { intlLocale } from "@/lib/locale";
+import { formatNumber } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 export interface RatingBreakdownProps {
   breakdown: AddonRatingBreakdown;
 }
 
-/** One bar per star rating, 5 → 1, filled from the start side by its share of the ratings (Figma "Bars"). */
 export function RatingBreakdown({ breakdown }: RatingBreakdownProps) {
   const t = useTranslations("addons.details.reviews");
-  const locale = useLocale();
+  const locale = useAppLocale();
   const total = breakdown.reduce((sum, count) => sum + count, 0);
 
   return (
@@ -21,7 +21,7 @@ export function RatingBreakdown({ breakdown }: RatingBreakdownProps) {
         return (
           <li key={stars} className="flex items-center gap-2.5">
             <span className="sr-only">
-              {t("bar", { stars, count, formatted: new Intl.NumberFormat(intlLocale(locale)).format(count) })}
+              {t("bar", { stars, count, formatted: formatNumber(count, locale) })}
             </span>
             <span aria-hidden="true" className="w-2 shrink-0 text-center text-xs font-medium text-ink-700">
               {stars}

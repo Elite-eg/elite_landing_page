@@ -14,11 +14,7 @@ export interface AgentCardProps {
   agent: AlbiruniAgent;
 }
 
-/**
- * Authorized agent (Figma "Agent"): logo tile, approval badge, name, services and contacts, and a link to the
- * agent's site. One row from md; stacked below, with the button full width.
- * Rests on a small shadow; hover: the border darkens and the shadow grows.
- */
+/** Authorized agent card (Figma "Agent"). */
 export function AgentCard({ agent: { key, logo, services } }: AgentCardProps) {
   const t = useTranslations("agents.ourAgent");
   const { website, email, phone } = AGENT_CONTACTS[key];

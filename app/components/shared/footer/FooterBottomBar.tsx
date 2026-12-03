@@ -1,12 +1,13 @@
-import { useLocale, useTranslations } from "next-intl";
-import { COMPANY_INFO, type AppLocale } from "@/lib/constants";
+import { useTranslations } from "next-intl";
+import { COMPANY_INFO } from "@/lib/constants";
 import { LEGAL_NAV_ITEMS } from "@/lib/routes";
 import { FooterLink } from "./FooterLink";
+import { useAppLocale } from "@/lib/locale";
 
 export function FooterBottomBar() {
   const t = useTranslations("footer");
   const tNav = useTranslations("nav");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
 
   return (
     <div className="flex flex-col gap-4 border-t border-surface/10 pt-6 text-xs text-content-dark/80 md:flex-row md:items-center md:justify-between">

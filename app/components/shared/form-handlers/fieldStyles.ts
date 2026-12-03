@@ -1,11 +1,7 @@
 import { cn } from "@/lib/utils";
 
-/**
- * Shared look of every form control (Figma v4 fields: white box, thin line border, 52px tall, orange outline on
- * focus), so a field never gets restyled per page.
- */
+/** Shared look of every form control, so a field never gets restyled per page. */
 
-/** Visible label above a control. */
 export const FIELD_LABEL_CLASSES = "mb-2 block text-caption font-medium text-body";
 
 /** Height of single-line controls (input, select, phone). */
@@ -43,7 +39,7 @@ export interface FieldBoxOptions {
   focus?: FieldFocusMode;
 }
 
-/** Box of a control: border, background, radius, padding and its focus / error / disabled states. */
+/** Box of a control with its focus / error / disabled states. */
 export function fieldBoxClasses({ hasError = false, focus = "self" }: FieldBoxOptions = {}): string {
   const states = FOCUS_CLASSES[focus];
 
@@ -62,6 +58,3 @@ export const FIELD_INNER_CONTROL_CLASSES = cn(
   FOCUS_RESET,
   "ring-0 focus:ring-0 focus-visible:ring-0"
 );
-
-/** A link inside a form's note under the submit button (privacy policy, program terms). */
-export const FORM_NOTE_LINK_CLASSES = "underline underline-offset-2 transition-colors hover:text-primary";

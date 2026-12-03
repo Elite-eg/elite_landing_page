@@ -6,12 +6,11 @@ import { SetupTaskItem, type SetupTaskState } from "./SetupTaskItem";
 interface SetupTaskListProps {
   /** Tasks finished so far; the next one is running. */
   doneCount: number;
-  /** Named in the first task ("Creating the Al Nour Distribution account"). */
+  /** Named in the first task. */
   companyName: string;
   className?: string;
 }
 
-/** The account setup's tasks in order, each done, running or waiting. */
 export function SetupTaskList({ doneCount, companyName, className }: SetupTaskListProps) {
   const t = useTranslations("trial.setup.tasks");
 

@@ -24,7 +24,6 @@ export interface FilterPillsProps<T extends string> {
    * "glass" = translucent bordered pills on navy with an orange indicator (solutions hero sector tabs).
    */
   size?: FilterPillsSize;
-  /** E.g. while the form holding the question is sending. */
   disabled?: boolean;
 }
 
@@ -42,7 +41,6 @@ const SIZE_CLASSES: Record<FilterPillsSize, { group: string; pill: string; indic
     pill: "flex-1 rounded-lg bg-transparent px-2 py-2 text-center leading-snug hover:bg-surface-muted sm:flex-none sm:whitespace-nowrap sm:px-3.5",
     indicator: "inset-0 rounded-lg",
   },
-  /** On navy: white labels on a faint white fill; the chosen pill turns orange (covers the border too). */
   glass: {
     group: "flex flex-wrap gap-2",
     pill: "border border-white/15 bg-white/[0.07] px-[1.125rem] py-2.5 text-surface hover:bg-white/[0.12] hover:text-surface",
@@ -51,9 +49,8 @@ const SIZE_CLASSES: Record<FilterPillsSize, { group: string; pill: string; indic
 };
 
 /**
- * Filter pills (keyboard accessible radio group: arrow keys move the selection).
- * The navy indicator (orange in "glass") glides to the selected pill (shared layout animation) with the labels above
- * it. The new label turns white 100ms in, as the indicator arrives, so it never shows white on the grey pill.
+ * Filter pills as an accessible radio group (arrow keys move the selection). The indicator glides to the selected
+ * pill (shared layout animation); the new label turns white 100ms in, as it arrives, so it never shows white on grey.
  */
 export function FilterPills<T extends string>({
   options,

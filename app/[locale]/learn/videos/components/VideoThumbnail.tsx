@@ -5,10 +5,7 @@ export interface VideoThumbnailProps {
   topic: LearnTopic;
 }
 
-/**
- * Code-drawn video frame (navy gradient + dot grid + soft glow, like the guide cover): the topic's icon large and
- * faint, a play mark in the middle. Decorative: the card title names the video.
- */
+/** Decorative: the card title names the video. */
 export function VideoThumbnail({ topic }: VideoThumbnailProps) {
   const TopicIcon = LEARN_TOPIC_ICONS[topic];
 

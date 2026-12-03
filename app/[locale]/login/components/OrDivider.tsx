@@ -1,9 +1,8 @@
 interface OrDividerProps {
-  /** Already-translated word between the lines ("or"). */
   label: string;
 }
 
-/** Figma "or": a word between two hairlines, separating two ways to do the same thing. */
+/** Figma "or" divider. */
 export function OrDivider({ label }: OrDividerProps) {
   return (
     <div className="flex items-center gap-3 text-caption text-ink-400">

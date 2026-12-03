@@ -9,7 +9,7 @@ export interface LearnLibraryCardProps {
   item: NavItem;
 }
 
-/** One learning library resource: icon tile (turns navy on hover), name (links to it, covers the card) and one line. */
+/** One learning library resource; the name's link covers the card. */
 export function LearnLibraryCard({ item: { labelKey, descriptionKey, href, icon: Icon } }: LearnLibraryCardProps) {
   const t = useTranslations("nav");
 

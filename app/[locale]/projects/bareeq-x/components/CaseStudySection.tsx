@@ -4,11 +4,9 @@ import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { cn } from "@/lib/utils";
 
 interface CaseStudySectionProps {
-  /** Chapter label: challenge / solution / result. */
   eyebrow: string;
   title: string;
   children: ReactNode;
-  /** "alt" = light grey band, used for the middle chapter. */
   tone?: "surface" | "alt";
   className?: string;
 }
@@ -18,7 +16,6 @@ const TONE_CLASSES: Record<NonNullable<CaseStudySectionProps["tone"]>, string> =
   alt: "bg-surface-alt",
 };
 
-/** One chapter of the case study: title column on the start side, content on the end side. */
 export function CaseStudySection({ eyebrow, title, children, tone = "surface", className }: CaseStudySectionProps) {
   return (
     <section className={cn("py-20 sm:py-24", TONE_CLASSES[tone], className)}>

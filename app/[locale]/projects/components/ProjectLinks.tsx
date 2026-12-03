@@ -5,20 +5,15 @@ import { Button } from "@/app/components/shared/Button";
 import type { AppLink } from "@/lib/projects";
 
 export interface ProjectLinksProps {
-  /** The project's own page, linked as "Project details". */
   detailsHref: string;
-  /** The live site and store listings the project has, opened in a new tab. */
   links: readonly AppLink[];
   /** Shown on the website badge ("View {name}"). */
   siteName: string;
-  /** Id of the project title: "Project details" ×N stay distinguishable for screen readers. */
+  /** Id of the project title, so the "Project details" buttons are told apart by screen readers. */
   describedBy: string;
 }
 
-/**
- * A badge for each public link the project has (as on the Bareeq X case study), then "Project details" (navy button)
- * closing the card. Two rows: the button and three badges don't fit one row of the card.
- */
+/** Two rows: the button and three badges don't fit one row of the card. */
 export function ProjectLinks({ detailsHref, links, siteName, describedBy }: ProjectLinksProps) {
   const t = useTranslations("projects.card.links");
 

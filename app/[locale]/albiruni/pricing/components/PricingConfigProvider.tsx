@@ -18,7 +18,6 @@ export interface PricingConfigProviderProps {
   children: ReactNode;
 }
 
-/** Holds the visitor's choices for every pricing section below it (hero, sectors, plans, apps, comparison). */
 export function PricingConfigProvider({ children }: PricingConfigProviderProps) {
   const [sector, setSector] = useState<SectorKey>(PRICING_SECTORS[0].key);
   const [billing, setBilling] = useState<BillingCycle>(BILLING_CYCLES[0]);

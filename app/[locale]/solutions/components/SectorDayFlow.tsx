@@ -10,10 +10,7 @@ export interface SectorDayFlowProps {
   sector: SectorKey;
 }
 
-/**
- * The sector's workday as connected steps (Figma "Flow (connected)"): one row from lg, a column below that.
- * Once in view, the steps rise one after another while the orange line draws from each to the next.
- */
+/** Figma "Flow (connected)". Children animate from this list's variants once it is in view. */
 export function SectorDayFlow({ sector }: SectorDayFlowProps) {
   const steps = SECTOR_DAYS[sector];
 

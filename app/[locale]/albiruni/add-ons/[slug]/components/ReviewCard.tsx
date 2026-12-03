@@ -6,7 +6,6 @@ export interface ReviewCardProps {
   review: AddonReview;
 }
 
-/** One buyer's review (Figma "Review"): who wrote it and their stars, then what they wrote. */
 export function ReviewCard({ review }: ReviewCardProps) {
   const t = useTranslations("addons.details.reviews");
 

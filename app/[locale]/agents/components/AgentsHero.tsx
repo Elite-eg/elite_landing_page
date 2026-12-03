@@ -3,7 +3,7 @@ import { Button } from "@/app/components/shared/Button";
 import { NavyHero } from "@/app/components/shared/NavyHero";
 import { AGENCY_FORM_HREF, OUR_AGENT_HREF } from "../data/agentsData";
 
-/** Navy hero (Figma v4 "Agents"): apply → the application form, meet our agent → the agent card. */
+/** Figma v4 "Agents" hero. */
 export function AgentsHero() {
   const t = useTranslations("agents.hero");
 

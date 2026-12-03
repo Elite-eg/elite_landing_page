@@ -6,7 +6,6 @@ import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { COMMUNITY_CHANNELS } from "../data/communityData";
 import { CommunityTile } from "./CommunityTile";
 
-/** "Join via the channel that suits you": three linked tiles (WhatsApp group, monthly meetup, knowledge base). */
 export function ChannelsSection() {
   const t = useTranslations("community.channels");
 

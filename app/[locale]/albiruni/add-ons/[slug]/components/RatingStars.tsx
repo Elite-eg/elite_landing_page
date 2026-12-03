@@ -9,7 +9,7 @@ export interface RatingStarsProps {
 
 const STARS = [1, 2, 3, 4, 5] as const;
 
-/** Five stars, filled orange up to the rating (Figma "stars"). Decorative: callers give the rating as text. */
+/** Decorative: callers give the rating as text. */
 export function RatingStars({ rating, size = "md" }: RatingStarsProps) {
   const filled = Math.round(rating);
 

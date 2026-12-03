@@ -3,18 +3,19 @@
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RadioGroup } from "@headlessui/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { FiArrowLeft } from "react-icons/fi";
 import { Button } from "@/app/components/shared/Button";
 import { SubmitButton } from "@/app/components/shared/form-handlers/SubmitButton";
-import type { AppLocale } from "@/lib/constants";
-import { countryByCode, type CountryCode, type PaymentMethodKey } from "@/lib/countries";
-import { PAYMENT_METHOD_ICONS, getOrderTotals } from "../data/checkoutData";
+import { countryByCode, type CountryCode } from "@/lib/countries";
+import { getOrderTotals } from "../data/checkoutData";
 import { paymentSchema, type PaymentValues } from "../data/paymentSchema";
-import { formatMoney } from "../utils/formatMoney";
 import { CardFields } from "./CardFields";
 import { CheckoutPanel } from "./CheckoutPanel";
 import { PaymentMethodOption } from "./PaymentMethodOption";
+import { formatMoney } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
+import { PAYMENT_METHODS, type PaymentMethodKey } from "@/lib/payments";
 
 /** DRAFT: no payment gateway yet, so payment is simulated with a short delay. */
 const SIMULATED_PAYMENT_MS = 900;
@@ -25,10 +26,10 @@ interface PaymentStepProps {
   onComplete: (method: PaymentMethodKey) => void;
 }
 
-/** P-02a (Egypt) / P-02b (Saudi Arabia) · Payment method: the country's `paymentMethods` (lib/countries.ts). */
+/** P-02a (Egypt) / P-02b (Saudi Arabia) · Payment method. */
 export function PaymentStep({ country, onBack, onComplete }: PaymentStepProps) {
   const t = useTranslations("checkout.payment");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
   const { total, currency } = getOrderTotals(country);
   const {
     control,
@@ -65,7 +66,7 @@ export function PaymentStep({ country, onBack, onComplete }: PaymentStepProps) {
                 <PaymentMethodOption
                   key={key}
                   value={key}
-                  icon={PAYMENT_METHOD_ICONS[key]}
+                  icon={PAYMENT_METHODS[key]}
                   label={t(`methods.${key}.label`)}
                   description={t(`methods.${key}.description`, { country })}
                   isSelected={field.value === key}

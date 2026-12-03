@@ -1,18 +1,12 @@
 import { useTranslations } from "next-intl";
 import { Container } from "@/app/components/shared/Container";
-import { Reveal } from "@/app/components/shared/Reveal";
-import { RevealGroup } from "@/app/components/shared/RevealGroup";
 import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { SECTION_TITLE_LEADING } from "@/app/components/shared/sectionTitleClasses";
-import { SectorCard } from "@/app/components/shared/sectors/SectorCard";
-import { SECTORS } from "@/app/components/shared/sectors/sectorsData";
+import { SectorGrid } from "@/app/components/shared/sectors/SectorGrid";
 import { cn } from "@/lib/utils";
-import { lineBreak } from "../utils/richText";
+import { lineBreak } from "@/app/components/shared/richText";
 
-/**
- * "Designed around how you work" (Figma "Industries"): title with its subtitle under it on the start side, then one
- * card per sector, each opening the solutions page on its workday.
- */
+/** Figma "Industries". */
 export function SectorsSection() {
   const t = useTranslations("home.sectors");
 
@@ -28,13 +22,7 @@ export function SectorsSection() {
           className="mb-10 max-w-4xl sm:mb-11"
         />
 
-        <RevealGroup className="grid gap-5 md:grid-cols-3">
-          {SECTORS.map((sector) => (
-            <Reveal key={sector.key} inGroup className="h-full">
-              <SectorCard sector={sector} />
-            </Reveal>
-          ))}
-        </RevealGroup>
+        <SectorGrid />
       </Container>
     </section>
   );

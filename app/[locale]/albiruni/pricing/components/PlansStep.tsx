@@ -9,7 +9,6 @@ import { usePricingConfig } from "../hooks/usePricingConfig";
 import { PlanCard } from "./PlanCard";
 import { StepLabel } from "./StepLabel";
 
-/** Step 2: "Choose your plan · <sector>" with the "preliminary prices" chip, then the three plan cards. */
 export function PlansStep() {
   const t = useTranslations("albiruniPricing.plans");
   const tSectors = useTranslations("nav.sectorsItems");

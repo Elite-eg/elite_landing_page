@@ -9,7 +9,6 @@ export interface ProductTypeOptionProps {
   type: (typeof PRODUCT_TYPES)[number];
 }
 
-/** One product type tile (Figma step 1): icon tile, name and a short line. Chosen = warm tile, orange border and icon. */
 export function ProductTypeOption({ type: { key, icon: Icon } }: ProductTypeOptionProps) {
   const t = useTranslations("projectRequest.productType.options");
 

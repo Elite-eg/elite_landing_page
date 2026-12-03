@@ -9,7 +9,6 @@ export interface TeamPointProps {
   tone: TeamPanelTone;
 }
 
-/** One area of expertise in a team panel: icon tile, title and what it covers. */
 export function TeamPoint({ icon: Icon, title, description, tone }: TeamPointProps) {
   const isDark = tone === "dark";
 

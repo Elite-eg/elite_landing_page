@@ -8,10 +8,7 @@ export interface HowWeWorkCardProps {
   text: string;
 }
 
-/**
- * Grey perk card (Figma "Perks"). Hover keeps the grey fill: a soft border appears, the icon tile turns navy and
- * the icon grows slightly (color + a small transform, no lift).
- */
+/** Figma "Perks". */
 export function HowWeWorkCard({ icon: Icon, title, text }: HowWeWorkCardProps) {
   return (
     <article className={cn("group flex h-full flex-col items-start gap-3 rounded-3xl border border-transparent bg-surface-alt px-6 py-7 hover:border-edge", CARD_HOVER_CLASSES)}>

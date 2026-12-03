@@ -1,14 +1,14 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { FiCalendar, FiCheck } from "react-icons/fi";
 import { Button } from "@/app/components/shared/Button";
-import { type AppLocale } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
 import type { CountryCode } from "@/lib/countries";
 import { SAMPLE_ORDER, getOrderTotals } from "../data/checkoutData";
-import { formatMoney } from "../utils/formatMoney";
 import { DetailList } from "./DetailList";
 import { ResultCard } from "./ResultCard";
 import { ResultHomeLink } from "./ResultHomeLink";
+import { formatMoney } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 const NEXT_STEPS = ["setup", "team", "onboarding"] as const;
 
@@ -21,7 +21,7 @@ interface ActivationSuccessProps {
 export function ActivationSuccess({ country, email }: ActivationSuccessProps) {
   const t = useTranslations("checkout.success");
   const tSummary = useTranslations("checkout.summary");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
   const { total, currency } = getOrderTotals(country);
 
   return (

@@ -1,10 +1,7 @@
 import { PlatformHeroCopy } from "./PlatformHeroCopy";
 import { PlatformHeroVisual } from "./PlatformHeroVisual";
 
-/**
- * Navy hero (Figma v4 "Albiruni · المنصة"): centred copy over vertical hairlines, then the product (web dashboard,
- * super app and live cards) rising out of it and fading into the white section below.
- */
+/** Figma v4 "Albiruni · المنصة" hero. */
 export function PlatformHero() {
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-b from-primary-deep to-primary pt-20 sm:pt-24">

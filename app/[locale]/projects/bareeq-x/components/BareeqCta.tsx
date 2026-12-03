@@ -5,7 +5,6 @@ import { CtaBanner } from "@/app/components/shared/cta/CtaBanner";
 import { WHATSAPP_URL } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
 
-/** Closing banner: book a free session (main action) or chat on WhatsApp. */
 export function BareeqCta() {
   const t = useTranslations("caseStudies.bareeqX.cta");
 

@@ -12,7 +12,7 @@ export interface AddonCardProps {
   addon: AddonSummary;
 }
 
-/** Store card (Figma "Add-on/…"): icon + price, name, developer, summary, then rating and category. The whole card opens the add-on. */
+/** Figma "Add-on/…". */
 export function AddonCard({ addon }: AddonCardProps) {
   const t = useTranslations("addons.categories");
 

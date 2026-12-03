@@ -1,18 +1,14 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { FiExternalLink, FiLock } from "react-icons/fi";
-import type { AppLocale } from "@/lib/constants";
 import { PROJECTS } from "@/lib/projects";
+import { useAppLocale } from "@/lib/locale";
 
-/** Shown in the address bar ("bareeqx.com"). */
 const SITE_HOST = new URL(PROJECTS.bareeq.preview.en).host;
 
-/**
- * The live bareeqx.com in a browser frame, in the visitor's language. Lazy (below the fold) and sandboxed:
- * the site runs its own scripts but cannot navigate this page. The address bar opens the site in a new tab.
- */
+/** Sandboxed: the site runs its own scripts but cannot navigate this page. */
 export function SitePreview() {
   const t = useTranslations("caseStudies.bareeqX.result.preview");
-  const src = PROJECTS.bareeq.preview[useLocale() as AppLocale];
+  const src = PROJECTS.bareeq.preview[useAppLocale()];
 
   return (
     <div className="overflow-hidden rounded-2xl border border-edge bg-surface shadow-card">

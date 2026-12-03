@@ -8,7 +8,6 @@ import { ProjectCategoryFilter } from "./ProjectCategoryFilter";
 import { ProjectList } from "./ProjectList";
 import { ProjectsHero } from "./ProjectsHero";
 
-/** Hero with the category filter, and the project cards it filters. */
 export function ProjectsShowcase() {
   const t = useTranslations("projects.filter");
   const [category, setCategory] = useState<ProjectFilterValue>("all");

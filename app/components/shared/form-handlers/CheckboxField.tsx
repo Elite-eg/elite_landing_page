@@ -24,11 +24,7 @@ export interface CheckboxFieldProps {
   className?: string;
 }
 
-/**
- * - inline: navy box with the label beside it
- * - tile:   grey tile, label on the start side and an orange box at the end (Figma project request "who will use
- *           it?"); the label covers the tile, so the whole tile toggles
- */
+/** In "tile" the label's ::after covers the tile, so the whole tile toggles. */
 export type CheckboxVariant = "inline" | "tile";
 
 const VARIANT_CLASSES: Record<CheckboxVariant, { row: string; box: string; label: string; checked: string }> = {
@@ -48,10 +44,7 @@ const VARIANT_CLASSES: Record<CheckboxVariant, { row: string; box: string; label
   },
 };
 
-/**
- * Checkbox with its label (Figma "Checkbox": 20px box with a white check when ticked). Controlled, so with
- * react-hook-form use a Controller.
- */
+/** Checkbox with its label (Figma "Checkbox"). Controlled, so with react-hook-form use a Controller. */
 export const CheckboxField = forwardRef<HTMLElement, CheckboxFieldProps>(function CheckboxField(
   { label, checked, onChange, onBlur, name, error, disabled, variant = "inline", className },
   ref
@@ -70,7 +63,6 @@ export const CheckboxField = forwardRef<HTMLElement, CheckboxFieldProps>(functio
           name={name}
           aria-invalid={error ? true : undefined}
           className={cn(
-            // The fill fades in, the box dips slightly while pressed, the check pops (checkPop).
             "relative z-10 grid size-5 shrink-0 cursor-pointer place-items-center rounded-md border transition duration-200",
             "active:scale-90 motion-reduce:transform-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-60",
             styles.box,

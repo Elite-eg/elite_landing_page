@@ -12,10 +12,6 @@ export interface PurchaseDownloadCardProps {
   purchase: AddonPurchase;
 }
 
-/**
- * "Download your add-on" (Figma "Download"): the file, the download button (the page's one orange action), the
- * license key, the next steps, then the install guide and the developer.
- */
 export function PurchaseDownloadCard({ purchase }: PurchaseDownloadCardProps) {
   const t = useTranslations("addons.purchaseComplete.download");
   const { addon, file, licenseKey } = purchase;

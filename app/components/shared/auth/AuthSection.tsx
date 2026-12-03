@@ -5,7 +5,7 @@ export interface AuthSectionProps {
   children: ReactNode;
 }
 
-/** Grey page band of the account pages (sign-in, free trial): the cards sit centred in it. */
+/** Page band of the account pages (sign-in, free trial). */
 export function AuthSection({ children }: AuthSectionProps) {
   return (
     <section className="min-h-[70vh] bg-surface-alt pb-16 pt-8 sm:pb-24 sm:pt-10">

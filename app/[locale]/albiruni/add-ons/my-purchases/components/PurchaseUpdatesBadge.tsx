@@ -1,7 +1,8 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { FiClock, FiRefreshCw } from "react-icons/fi";
 import { Badge } from "@/app/components/shared/Badge";
-import { formatLongDate } from "@/lib/dates";
+import { formatLongDate } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 export interface PurchaseUpdatesBadgeProps {
   /** ISO date of the last day of free updates. */
@@ -9,10 +10,9 @@ export interface PurchaseUpdatesBadgeProps {
   active: boolean;
 }
 
-/** "Free updates until …" (green) while they run, "Free updates ended on …" (grey) after. */
 export function PurchaseUpdatesBadge({ until, active }: PurchaseUpdatesBadgeProps) {
   const t = useTranslations("addons.myPurchases.updates");
-  const locale = useLocale();
+  const locale = useAppLocale();
   const date = formatLongDate(until, locale);
 
   return active ? (

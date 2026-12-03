@@ -12,10 +12,7 @@ import { AfterSubmitStep } from "./AfterSubmitStep";
 
 const NOTE_LINK_CLASSES = "underline underline-offset-2 transition-colors hover:text-white";
 
-/**
- * Navy panel beside the questions (Figma "After submit", the page's bold moment): what happens next, a proof line
- * (Bareeq X case study), the form's submit, a shortcut to a free diagnostic session and the privacy note.
- */
+/** Navy panel with the form's submit (Figma "After submit"). */
 export function AfterSubmitPanel() {
   const t = useTranslations("projectRequest.afterSubmit");
   const tForm = useTranslations("projectRequest.form");

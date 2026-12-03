@@ -6,7 +6,6 @@ import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { COMMUNITY_EVENTS_ID, SAMPLE_COMMUNITY_EVENTS } from "../data/communityData";
 import { EventRow } from "./EventRow";
 
-/** "Upcoming events" on the grey band: one white row per event. Target of the monthly meetup tile. */
 export function EventsSection() {
   const t = useTranslations("community.events");
 

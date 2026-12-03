@@ -5,7 +5,6 @@ export interface StatementCardProps {
   label: string;
   title: string;
   text: string;
-  /** "dark" = navy card (used once, as the section anchor), "light" = white card. */
   tone: "dark" | "light";
 }
 
@@ -24,7 +23,6 @@ const TONE_CLASSES = {
   },
 } as const;
 
-/** Mission / vision statement. */
 export function StatementCard({ label, title, text, tone }: StatementCardProps) {
   const styles = TONE_CLASSES[tone];
 

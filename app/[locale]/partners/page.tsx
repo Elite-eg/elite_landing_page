@@ -1,38 +1,25 @@
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { COMPANY_INFO } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
-import { toAppLocale } from "@/lib/locale";
-import { buildPageMetadata } from "@/lib/metadata";
-import { BenefitsSection } from "./components/BenefitsSection";
+import { pageMetadata } from "@/lib/metadata";
 import { CommissionSection } from "./components/CommissionSection";
 import { PartnerFormSection } from "./components/PartnerFormSection";
 import { PartnersHero } from "./components/PartnersHero";
-import { StepsSection } from "./components/StepsSection";
+import { TileGridSection } from "@/app/components/shared/tiles/TileGridSection";
+import { PARTNER_BENEFITS, PARTNER_COMMISSION_MONTHS, PARTNER_COMMISSION_PERCENT, PARTNER_STEPS } from "./data/partnersData";
 
-interface PartnersPageProps {
-  params: Promise<{ locale: string }>;
-}
+export const generateMetadata = pageMetadata({ namespace: "partners.meta", path: ROUTES.partners });
 
-export async function generateMetadata({ params }: PartnersPageProps): Promise<Metadata> {
-  const locale = toAppLocale((await params).locale);
-  const t = await getTranslations({ locale, namespace: "partners.meta" });
-
-  return buildPageMetadata({
-    locale,
-    path: ROUTES.partners,
-    title: t("title"),
-    description: t("description", { brand: COMPANY_INFO.brandName[locale] }),
-  });
-}
-
-/** Partner program for accounting and audit offices (Figma v4 "برنامج الشركاء · Partners", node 161:2418 in the copy). */
+/** Partner program for accounting and audit offices (Figma v4 "Partners"). */
 export default function PartnersPage() {
   return (
     <>
       <PartnersHero />
-      <BenefitsSection />
-      <StepsSection />
+      <TileGridSection
+        namespace="partners.benefits"
+        keys={PARTNER_BENEFITS}
+        tileTone="muted"
+        textValues={{ rate: PARTNER_COMMISSION_PERCENT, months: PARTNER_COMMISSION_MONTHS }}
+      />
+      <TileGridSection namespace="partners.steps" keys={PARTNER_STEPS} band="muted" numbered />
       <CommissionSection />
       <PartnerFormSection />
     </>

@@ -6,7 +6,7 @@ import { growY, withDelay } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 import { WEEKLY_SALES, WEEKLY_SALES_PEAK } from "./stageData";
 
-/** Weekly sales bars (Figma "Chart widget"): teal days, the best one in orange. Bars grow one after another. */
+/** Weekly sales bars (Figma "Chart widget"). */
 export function WeeklySalesChart() {
   const t = useTranslations("albiruni.mockup.dashboard");
 

@@ -9,7 +9,6 @@ export interface ArticleCardProps {
   article: Article;
 }
 
-/** One article (the community "Tile", with more room): topic, title, excerpt, then type and reading time. */
 export function ArticleCard({ article: { key, topic, type, minutes } }: ArticleCardProps) {
   const t = useTranslations("learn");
 

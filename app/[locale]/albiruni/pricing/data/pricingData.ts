@@ -8,14 +8,14 @@ import type { SectorKey } from "@/lib/sectors";
 export type { SectorKey };
 
 export interface PricingSector {
-  /** Name: `nav.sectorsItems.<key>` (the sectors in lib/sectors.ts). */
+  /** Name: `nav.sectorsItems.<key>`. */
   key: SectorKey;
   icon: IconType;
   /** Apps tuned for the sector (Figma). */
   appCount: number;
 }
 
-/** Sector cards, start → end. The first one is chosen when the page opens. */
+/** The first sector is chosen when the page opens. */
 export const PRICING_SECTORS: readonly PricingSector[] = [
   { key: "distribution", icon: FiTruck, appCount: 12 },
   { key: "fieldSales", icon: FiShoppingBag, appCount: 9 },
@@ -26,7 +26,7 @@ export const PRICING_SECTORS: readonly PricingSector[] = [
 
 export type BillingCycle = "yearly" | "monthly";
 
-/** Billing toggle options, start → end. The first one is chosen when the page opens. */
+/** The first cycle is chosen when the page opens. */
 export const BILLING_CYCLES: readonly BillingCycle[] = ["yearly", "monthly"];
 
 /** Yearly billing saves this share of the monthly price (the "Save 20%" chip). */
@@ -52,11 +52,10 @@ export interface PricingPlan {
   users: number;
   /** Apps the plan includes. No limit = every app. */
   appLimit?: number;
-  /** Navy "most popular" card. Its description and features change with the sector (`plans.<key>.sectors.<sector>`). */
+  /** "Most popular" plan: its description and features change with the sector (`plans.<key>.sectors.<sector>`). */
   featured?: boolean;
 }
 
-/** Plan cards, start → end. */
 export const PRICING_PLANS: readonly PricingPlan[] = [
   { key: "basic", users: 5, appLimit: 3 },
   { key: "business", users: 25, featured: true },
@@ -74,7 +73,7 @@ export const planByKey = (key: PlanKey): PricingPlan =>
  * Monthly price per plan when billed yearly, before VAT, in the country's currency.
  * EG = the Figma's preliminary prices; SA = placeholder at the draft checkout's EG:SA ratio (5:1).
  */
-export const SAMPLE_PLAN_PRICES: Record<CountryCode, Record<PricedPlanKey, number>> = {
+const SAMPLE_PLAN_PRICES: Record<CountryCode, Record<PricedPlanKey, number>> = {
   EG: { basic: 1500, business: 4500 },
   SA: { basic: 300, business: 900 },
 };
@@ -97,7 +96,7 @@ export type AlbiruniAppKey =
   | "outlets"
   | "training";
 
-/** App cards, start → end. Copy: `albiruniPricing.apps.items.<key>`. */
+/** Copy: `albiruniPricing.apps.items.<key>`. */
 export const ALBIRUNI_APPS: readonly AlbiruniAppKey[] = [
   "attendance",
   "maintenance",
@@ -120,13 +119,13 @@ export const PRICING_APPS_ID = "apps";
 /** "text" = `compare.rows.<row>.<plan>`, "check" = included, "none" = not included. */
 export type CompareCellKind = "text" | "check" | "none";
 
-export interface CompareRow {
+interface CompareRow {
   /** Label: `albiruniPricing.compare.rows.<key>.label`. */
   key: "users" | "price" | "appCount" | "mobileWeb" | "customReports" | "support" | "privateHosting" | "api";
   cells: Record<PlanKey, CompareCellKind>;
 }
 
-export interface CompareGroup {
+interface CompareGroup {
   /** Group header row: `albiruniPricing.compare.groups.<title>`. The first group has none. */
   title?: "apps" | "reports" | "support";
   rows: readonly CompareRow[];
@@ -135,7 +134,7 @@ export interface CompareGroup {
 const ALL_TEXT = { basic: "text", business: "text", enterprise: "text" } as const;
 const ALL_CHECK = { basic: "check", business: "check", enterprise: "check" } as const;
 
-/** Comparison table, top → bottom. Columns follow PRICING_PLANS. */
+/** Columns follow PRICING_PLANS. */
 export const COMPARE_GROUPS: readonly CompareGroup[] = [
   {
     rows: [
@@ -166,5 +165,5 @@ export const COMPARE_GROUPS: readonly CompareGroup[] = [
 
 /* ── FAQ ────────────────────────────────────────────────────────────────────── */
 
-/** Questions, top → bottom. Copy: `albiruniPricing.faq.items.<key>`. The first one opens with the page. */
+/** Copy: `albiruniPricing.faq.items.<key>`. The first one opens with the page. */
 export const PRICING_FAQ = ["currency", "trial", "onboarding", "security", "addApps"] as const;

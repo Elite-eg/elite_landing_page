@@ -1,20 +1,21 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
 import { Button } from "@/app/components/shared/Button";
 import { Container } from "@/app/components/shared/Container";
 import { Eyebrow } from "@/app/components/shared/Eyebrow";
 import { fadeInUp, heroStagger, heroTextReveal } from "@/lib/animations";
-import { COMPANY_INFO, type AppLocale } from "@/lib/constants";
+import { COMPANY_INFO } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
 import { PLATFORM_TOUR_HREF } from "../data/albiruniData";
+import { useAppLocale } from "@/lib/locale";
+import { hardBreak } from "@/app/components/shared/richText";
 
-/** The page's one orchestrated motion moment: eyebrow → title → paragraph → buttons rise one after another. */
 export function PlatformHeroCopy() {
   const t = useTranslations("albiruni.hero");
-  const brand = COMPANY_INFO.brandName[useLocale() as AppLocale];
+  const brand = COMPANY_INFO.brandName[useAppLocale()];
 
   return (
     <Container>
@@ -29,7 +30,7 @@ export function PlatformHeroCopy() {
         </motion.div>
 
         <motion.h1 variants={heroTextReveal} className="text-balance text-display text-white">
-          {t.rich("title", { br: () => <br /> })}
+          {t.rich("title", { br: hardBreak })}
         </motion.h1>
 
         <motion.p variants={fadeInUp} className="max-w-[45rem] text-body-lg text-content-dark">
@@ -40,7 +41,7 @@ export function PlatformHeroCopy() {
           <Button href={ROUTES.bookSession} variant="secondary" size="lg" icon={<FiArrowRight />} flipIconInRtl>
             {t("book")}
           </Button>
-          {/* Figma "Ghost on dark": the glass button without its fill. */}
+          {/* Figma "Ghost on dark": glass without its fill. */}
           <Button href={PLATFORM_TOUR_HREF} variant="glass" size="lg" className="border-white/35 bg-transparent">
             {t("tour")}
           </Button>

@@ -7,10 +7,7 @@ import type { SentProjectRequest } from "../data/projectRequestSchema";
 import { ProjectRequestForm } from "./ProjectRequestForm";
 import { ProjectRequestSuccess } from "./ProjectRequestSuccess";
 
-/**
- * The questionnaire, swapped for its confirmation once the backend accepted the request (2xx). The form is long, so
- * the page then scrolls back up to the confirmation.
- */
+/** The form is long, so once it is swapped for the confirmation the page scrolls back up to it. */
 export function ProjectRequestSection() {
   const [sent, setSent] = useState<SentProjectRequest | null>(null);
   const sectionRef = useRef<HTMLElement>(null);

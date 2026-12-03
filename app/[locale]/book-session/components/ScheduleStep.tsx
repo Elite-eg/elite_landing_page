@@ -19,7 +19,6 @@ export interface ScheduleStepProps {
   onNext: () => void;
 }
 
-/** Step 1: meeting channel, day and time slot. */
 export function ScheduleStep({ schedule, meetingType, onMeetingTypeChange, onNext }: ScheduleStepProps) {
   const t = useTranslations("booking");
 

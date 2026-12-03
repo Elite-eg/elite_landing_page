@@ -12,7 +12,6 @@ import { CodeSignInForm } from "./CodeSignInForm";
 import { PasswordSignInForm } from "./PasswordSignInForm";
 import { SignInAlternatives } from "./SignInAlternatives";
 
-/** password: P-04 as designed · code: the account's mobile number · verify: the code sent to it. */
 type SignInMode = "password" | "code" | "verify";
 
 interface SignInCardProps {
@@ -20,10 +19,7 @@ interface SignInCardProps {
   next?: string;
 }
 
-/**
- * The sign-in card (Figma P-04): password sign-in, or a one-time code on the phone. The card's content swaps (fadeInUp
- * out, then in); changing the number from the code step keeps it typed. Either way ends in `next` or the account.
- */
+/** Figma P-04 sign-in card. Changing the number from the verify step keeps it typed. */
 export function SignInCard({ next }: SignInCardProps) {
   const t = useTranslations("login");
   const completeSignIn = useCompleteSignIn(next);

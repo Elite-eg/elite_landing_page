@@ -6,7 +6,6 @@ import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { HOW_WE_WORK } from "../data/jobsData";
 import { HowWeWorkCard } from "./HowWeWorkCard";
 
-/** How the team works: the hiring path (remote evaluation → office) and what you work on. */
 export function HowWeWorkSection() {
   const t = useTranslations("jobs.howWeWork");
 

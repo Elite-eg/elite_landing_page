@@ -12,10 +12,7 @@ export interface AddonLicenseKeyProps {
 /** How long the copy button shows its check mark. */
 const COPIED_MS = 2000;
 
-/**
- * A bought add-on's license key (Figma "License"): key icon, label, the key, and a copy button (check mark + toast).
- * The key also selects in one click, for copying by hand.
- */
+/** A bought add-on's license key (Figma "License") with a copy button; the key also selects in one click. */
 export function AddonLicenseKey({ licenseKey }: AddonLicenseKeyProps) {
   const t = useTranslations("addons.license");
   const [copied, setCopied] = useState(false);
@@ -36,7 +33,7 @@ export function AddonLicenseKey({ licenseKey }: AddonLicenseKeyProps) {
     }
   };
 
-  // One row; on narrow cards the key and its button move under the label (end side) instead of squeezing.
+  // On narrow cards the key and its button wrap under the label instead of squeezing.
   return (
     <div className="flex flex-wrap items-center gap-x-2.5 rounded-xl bg-surface-alt py-2 pe-2 ps-3.5 text-caption">
       <span className="flex min-h-8 flex-1 items-center gap-2.5 whitespace-nowrap text-content">

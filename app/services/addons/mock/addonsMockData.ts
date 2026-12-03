@@ -1,19 +1,20 @@
-import { COMPANY_INFO, type LocalizedText } from "@/lib/constants";
-import type {
-  AddonCategory,
-  AddonIconStyle,
-  AddonPrice,
-  AddonRatingBreakdown,
-  AddonSector,
-  AlbiruniVersion,
+import { COMPANY_INFO } from "@/lib/constants";
+import {
+  ALBIRUNI_VERSIONS,
+  type AddonCategory,
+  type AddonIconStyle,
+  type AddonPrice,
+  type AddonRatingBreakdown,
+  type AddonSector,
+  type AlbiruniVersion,
 } from "@/lib/addons";
+import type { LocalizedText } from "@/lib/locale";
+import { SECTOR_KEYS } from "@/lib/sectors";
 
 /**
- * DRAFT SAMPLE / TBD: the add-ons store catalog until the backend exists. Delete this folder once
- * `addonsService.ts` calls the API. The first add-on is the Figma's add-on page (node 234:3620 in the v4 copy);
- * names, developers, prices and ratings of the first nine come from the Figma's store page (node 233:3482); English
- * names of the first add-on and its developer from the English purchase complete page (node 247:3245).
- * Developers, reviews, install counts and the extra three add-ons are invented samples.
+ * DRAFT SAMPLE / TBD: the add-ons store catalog until the backend exists. Delete this folder once `addonsService.ts`
+ * calls the API. The first nine add-ons' names, developers, prices and ratings come from the Figma store page;
+ * developer details, reviews, installs and the last three add-ons are invented.
  */
 
 export type MockDeveloperId = "eliteTech" | "horizon" | "nawat" | "codePlus";
@@ -73,7 +74,7 @@ export const MOCK_INSTALL_STEPS = {
   ],
 } satisfies Record<string, LocalizedText | readonly LocalizedText[]>;
 
-/** What buying a paid add-on includes (Figma), and what a free one comes with. */
+/** What a paid add-on includes, and what a free one comes with. */
 export const MOCK_INCLUDES: Record<"paid" | "free", readonly LocalizedText[]> = {
   paid: [
     { ar: "السورس كود الكامل للإضافة (ملف ZIP)", en: "The add-on's full source code (ZIP file)" },
@@ -91,8 +92,8 @@ export const MOCK_INCLUDES: Record<"paid" | "free", readonly LocalizedText[]> = 
 /** Screenshots shown after the intro video in every gallery (placeholders until there are files). */
 export const MOCK_SCREENSHOT_COUNT = 3;
 
-const ALL_SECTORS: readonly AddonSector[] = ["distribution", "fieldSales", "carService"];
-const ALL_VERSIONS: readonly AlbiruniVersion[] = ["2.4", "2.3"];
+const ALL_SECTORS: readonly AddonSector[] = SECTOR_KEYS;
+const ALL_VERSIONS: readonly AlbiruniVersion[] = ALBIRUNI_VERSIONS;
 
 export const MOCK_ADDONS: readonly MockAddon[] = [
   {

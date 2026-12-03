@@ -5,28 +5,26 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { VerifyCodeForm } from "@/app/components/shared/auth/VerifyCodeForm";
 import { FormCard } from "@/app/components/shared/form-handlers/FormCard";
+import { Stepper } from "@/app/components/shared/Stepper";
 import { useCountry } from "@/app/store/useCountry";
 import { useSession } from "@/app/store/useSession";
 import { fadeIn } from "@/lib/animations";
 import type { CodeVerification } from "@/lib/auth";
 import { parseSector, type SectorKey } from "@/lib/sectors";
-import type { TrialStep } from "../data/trialData";
+import { TRIAL_STEPS, type TrialStep } from "../data/trialData";
 import { emptyTrialSignupValues, type TrialSignupValues } from "../data/trialSignupSchema";
 import { AccountStep } from "./AccountStep";
 import { SetupStep } from "./SetupStep";
-import { TrialStepper } from "./TrialStepper";
 
 interface TrialFlowProps {
   /** Sector picked on the pricing page (`?sector=`), or "" to let the visitor choose. */
   initialSector: SectorKey | "";
 }
 
-/**
- * Free trial sign-up: create account (T-01) → confirm the mobile with a code (T-02) → account setup (T-03). Going
- * back to change the number keeps everything typed. Each step fades in (its form rises with fadeInUp) at the top.
- */
+/** Free trial sign-up (T-01 → T-03). Going back to change the number keeps everything typed. */
 export function TrialFlow({ initialSector }: TrialFlowProps) {
   const t = useTranslations("trial.verify");
+  const tSteps = useTranslations("trial.steps");
   const { country } = useCountry();
   const { markSignedIn } = useSession();
   const reduceMotion = useReducedMotion();
@@ -41,7 +39,12 @@ export function TrialFlow({ initialSector }: TrialFlowProps) {
 
   return (
     <>
-      <TrialStepper current={step} />
+      <Stepper
+        steps={TRIAL_STEPS.map((key) => tSteps(key))}
+        current={TRIAL_STEPS.indexOf(step)}
+        label={tSteps("label")}
+        doneLabel={tSteps("done")}
+      />
 
       <motion.div key={step} variants={fadeIn} initial="hidden" animate="visible" className="mt-8">
         {step === "account" && (

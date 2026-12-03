@@ -9,19 +9,16 @@ import { cn } from "@/lib/utils";
 export type SetupTaskState = "done" | "running" | "waiting";
 
 interface SetupTaskItemProps {
-  /** Already-translated task line. */
   label: string;
   state: SetupTaskState;
 }
 
-/** Done = green disc with a check (pops in), running = orange ring, waiting = light ring and faded text. */
 const MARKER_CLASSES: Record<SetupTaskState, string> = {
   done: "bg-success text-surface",
   running: "border-[3px] border-secondary bg-surface",
   waiting: "border border-edge bg-surface",
 };
 
-/** One line of the account setup (Figma T-03 "Item"). Its state is also spelled out for screen readers. */
 export function SetupTaskItem({ label, state }: SetupTaskItemProps) {
   const t = useTranslations("trial.setup.taskStates");
 

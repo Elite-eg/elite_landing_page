@@ -11,7 +11,6 @@ export interface MonthNavProps {
 const ARROW_CLASS =
   "flex size-7 cursor-pointer items-center justify-center rounded-lg text-content transition-colors hover:bg-surface-alt hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent";
 
-/** Month title on the start side, previous / next arrows on the end side (mirrored in RTL). */
 export function MonthNav({ label, canGoPrev, onPrev, onNext }: MonthNavProps) {
   const t = useTranslations("booking");
 

@@ -7,16 +7,13 @@ import { useRequestForm } from "../hooks/useRequestForm";
 
 export interface LaunchChoiceProps<T extends string> {
   name: "launchMarket" | "launchTiming";
-  /** Already-translated question; also the group's accessible name. */
+  /** Also the group's accessible name. */
   label: string;
   options: readonly T[];
   getLabel: (option: T) => string;
 }
 
-/**
- * One launch question of step 4: its label over a segmented track (always answered: it starts at a default). Full
- * width on phones; from sm it takes its content's width and grows into the room left on its row.
- */
+/** Always answered (it starts at a default), so it shows no error. */
 export function LaunchChoice<T extends string>({ name, label, options, getLabel }: LaunchChoiceProps<T>) {
   const { form, disabled } = useRequestForm();
 

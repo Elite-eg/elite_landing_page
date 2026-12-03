@@ -11,7 +11,7 @@ export interface LearnLibrarySectionProps {
   current: string;
 }
 
-/** "More from the learning library" on the grey band: the other resources of the footer's learn group. */
+/** "More from the learning library": the other learn resources. */
 export function LearnLibrarySection({ current }: LearnLibrarySectionProps) {
   const t = useTranslations("learn.library");
   const items = LEARN_NAV_ITEMS.filter((item) => item.href !== current);

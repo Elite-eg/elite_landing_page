@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import { FiCheck } from "react-icons/fi";
 import { fadeInUp, heroStagger, heroTextReveal, popIn } from "@/lib/animations";
 
-/** Green check (pops in), the page title and what happens next (Figma "ok" + title + text). */
 export function PurchaseCompleteHeader() {
   const t = useTranslations("addons.purchaseComplete");
 

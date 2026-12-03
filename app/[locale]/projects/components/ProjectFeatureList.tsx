@@ -5,7 +5,6 @@ export interface ProjectFeatureListProps {
   features: string[];
 }
 
-/** What was delivered, one green check per line. */
 export function ProjectFeatureList({ features }: ProjectFeatureListProps) {
   const t = useTranslations("projects.card");
 

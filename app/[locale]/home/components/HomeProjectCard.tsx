@@ -1,27 +1,23 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { CARD_HOVER_CLASSES } from "@/app/components/shared/cardStyles";
 import { StretchedLink } from "@/app/components/shared/StretchedLink";
-import { COMPANY_INFO, type AppLocale } from "@/lib/constants";
+import { COMPANY_INFO } from "@/lib/constants";
 import type { Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import { HomeProjectCover } from "./HomeProjectCover";
 import { HomeProjectLinks } from "./HomeProjectLinks";
+import { useAppLocale } from "@/lib/locale";
 
 export interface HomeProjectCardProps {
   project: Project;
-  /** The card's bottom row: "public" lists the project's public links, "page" names its page. */
+  /** Bottom row: "public" lists the project's public links, "page" names its page. */
   linkTo: "public" | "page";
 }
 
-/**
- * One project (Figma "Project"): cover, name, what it is, who it was built for, tags and links. The whole card links
- * to the project's page (its title is the link); the public links in the bottom row stay their own links.
- * Name and wordmark are the project's own (`projects.list.<key>`); the rest is home copy (`home.projects.items.<key>`).
- */
 export function HomeProjectCard({ project, linkTo }: HomeProjectCardProps) {
   const t = useTranslations(`home.projects.items.${project.key}`);
   const tProject = useTranslations(`projects.list.${project.key}`);
-  const brand = COMPANY_INFO.brandName[useLocale() as AppLocale];
+  const brand = COMPANY_INFO.brandName[useAppLocale()];
   const tags = t.raw("tags") as string[];
 
   return (

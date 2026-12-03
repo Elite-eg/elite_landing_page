@@ -5,10 +5,7 @@ import { motion } from "framer-motion";
 import { growX, withDelay } from "@/lib/animations";
 import { SHIFT_PROGRESS } from "./stageData";
 
-/**
- * Teal attendance card of the super app: checked-in time, time on shift, a shift progress bar that fills once the
- * phone is in place, and the check-out button. The Figma's cyan highlight has no token, so the highlights are white.
- */
+/** Attendance card of the super app. The Figma's cyan highlight has no token, so the highlights are white. */
 export function AttendanceCard() {
   const t = useTranslations("albiruni.mockup.app.attendance");
 

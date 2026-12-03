@@ -9,7 +9,6 @@ import { ROUTES } from "@/lib/routes";
 import { HOME_PROJECTS, PROJECTS } from "@/lib/projects";
 import { HomeProjectCard } from "./HomeProjectCard";
 
-/** "Our projects" (Figma "Projects"): project cards, two per row from tablets, and a link to the projects page. */
 export function ProjectsSection() {
   const t = useTranslations("home.projects");
 

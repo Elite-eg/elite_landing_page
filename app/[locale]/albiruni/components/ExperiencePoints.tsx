@@ -7,13 +7,11 @@ export interface ExperiencePointsProps {
   tone: ExperienceTone;
 }
 
-/** Orange checks on the navy card, green checks on the grey one. */
 const TONE_CLASSES: Record<ExperienceTone, { text: string; check: string }> = {
   dark: { text: "text-navy-100", check: "text-secondary" },
   light: { text: "text-ink-700", check: "text-success" },
 };
 
-/** What an experience includes, one check per line. */
 export function ExperiencePoints({ points, tone }: ExperiencePointsProps) {
   const styles = TONE_CLASSES[tone];
 

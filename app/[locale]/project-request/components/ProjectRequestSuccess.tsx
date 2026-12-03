@@ -1,18 +1,15 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { FiHome } from "react-icons/fi";
-import { Button } from "@/app/components/shared/Button";
+import { BackHomeButton } from "@/app/components/shared/BackHomeButton";
 import { FormCard } from "@/app/components/shared/form-handlers/FormCard";
 import { SuccessPanel } from "@/app/components/shared/SuccessPanel";
-import { ROUTES } from "@/lib/routes";
 import type { SentProjectRequest } from "../data/projectRequestSchema";
 
 export interface ProjectRequestSuccessProps {
   request: SentProjectRequest;
 }
 
-/** Replaces the form once the request was accepted: what we received in the shared form card, then back home. */
 export function ProjectRequestSuccess({ request }: ProjectRequestSuccessProps) {
   const t = useTranslations("projectRequest");
 
@@ -38,15 +35,7 @@ export function ProjectRequestSuccess({ request }: ProjectRequestSuccessProps) {
           { label: t("contact.email"), value: request.email, ltr: true },
         ]}
       >
-        <Button
-          href={ROUTES.home}
-          variant="primary"
-          icon={<FiHome />}
-          iconPosition="start"
-          className="mx-auto bg-primary-deep shadow-md hover:bg-primary-dark"
-        >
-          {t("success.backHome")}
-        </Button>
+        <BackHomeButton>{t("success.backHome")}</BackHomeButton>
       </SuccessPanel>
     </FormCard>
   );

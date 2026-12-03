@@ -7,7 +7,7 @@ export interface FormCardProps {
   className?: string;
 }
 
-/** The card every page form sits in (the contact form's card): white, line border, small shadow, `rounded-3xl`. */
+/** The card every page form sits in. */
 export function FormCard({ children, className }: FormCardProps) {
   return <div className={cn("rounded-3xl border border-edge bg-surface p-6 shadow-card sm:p-9", className)}>{children}</div>;
 }

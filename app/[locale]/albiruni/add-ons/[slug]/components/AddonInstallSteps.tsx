@@ -5,7 +5,7 @@ export interface AddonInstallStepsProps {
   steps: string[];
 }
 
-/** "How to install" (Figma "Section/طريقة التركيب"): numbered steps, then where to get help. */
+/** Figma "Section/طريقة التركيب". */
 export function AddonInstallSteps({ steps }: AddonInstallStepsProps) {
   const t = useTranslations("addons.details.installation");
 

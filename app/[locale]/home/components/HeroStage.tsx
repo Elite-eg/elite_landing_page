@@ -2,11 +2,8 @@ import { AlbiruniStage } from "@/app/components/shared/albiruni-stage/AlbiruniSt
 import { cn } from "@/lib/utils";
 
 /**
- * The Albiruni product beside the hero copy (Figma "Hero/Product": the 936×850px stage at about 0.77). Below xl it
- * sits under the copy, centred and scaled to the width (each wrapper height = 850px × its scale). From xl it is
- * pinned to the end side 16px after the 560px copy and runs into the page margin; from 1440px (the Figma's width)
- * the copy is 640px and the stage tucks 24px under its paths, like the Figma. Offsets count from the Container's
- * padding box: 32px padding + copy width ± the gap.
+ * Figma "Hero/Product". Each wrapper size = the 936×850px stage × its scale. The xl start offset counts from the
+ * Container's padding box: 32px + the 560px copy + a 16px gap; from 1440px, 32px + the 640px copy − 24px.
  */
 export function HeroStage() {
   return (

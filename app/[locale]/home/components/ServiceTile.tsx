@@ -7,7 +7,6 @@ export interface ServiceTileProps {
   service: HomeService;
 }
 
-/** One service (Figma "Card"): outlined icon tile (turns navy on hover), title and what we do. */
 export function ServiceTile({ service: { key, icon: Icon } }: ServiceTileProps) {
   const t = useTranslations(`home.services.items.${key}`);
 

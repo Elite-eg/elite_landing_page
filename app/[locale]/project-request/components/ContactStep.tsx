@@ -6,7 +6,6 @@ import { usePhoneField } from "@/app/components/shared/form-handlers/usePhoneFie
 import { useRequestForm } from "../hooks/useRequestForm";
 import { RequestStepCard } from "./RequestStepCard";
 
-/** Step 6: who we reply to. Two columns from sm; the WhatsApp code follows the visitor's country until picked. */
 export function ContactStep() {
   const t = useTranslations("projectRequest.contact");
   const { form, errors, disabled, errorText } = useRequestForm();

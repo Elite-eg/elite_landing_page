@@ -8,11 +8,7 @@ import { useRequestForm } from "../hooks/useRequestForm";
 import { LaunchChoice } from "./LaunchChoice";
 import { RequestStepCard } from "./RequestStepCard";
 
-/**
- * Step 4: launch market and timing, side by side when both fit (they wrap otherwise, e.g. longer English labels
- * beside the questions panel). The market follows the visitor's country (detected after load, or changed in the
- * header) until the visitor picks another one.
- */
+/** The market follows the visitor's country (detected after load, or switched in the header) until picked. */
 export function LaunchStep() {
   const t = useTranslations("projectRequest.launch");
   const { form } = useRequestForm();

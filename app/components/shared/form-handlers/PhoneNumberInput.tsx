@@ -17,21 +17,21 @@ export interface PhoneNumberInputProps extends Omit<InputHTMLAttributes<HTMLInpu
   countryCode: PhoneCountryCode;
 }
 
+/** Edits that put in a whole number at once: paste, drag and drop, browser autofill (no inputType). */
+const WHOLE_NUMBER_INPUTS = new Set(["insertFromPaste", "insertFromDrop", "insertReplacementText", undefined]);
+
 /**
  * National number part of `<InputField as="phone">`. Every edit is cleaned and formatted for the selected country
  * (digits only, Arabic digits converted, grouped, cut at the country's length), keeping the caret on the same digit.
  * Once the number is complete, typing more digits does nothing. A pasted number loses its leading 0
  * ("01122999933" → "11 2299 9933"; a typed 0 stays, so the check flags it), and a pasted international number
- * ("+966 …", "0020 …") moves the code picker to its country. Used by InputField only.
+ * ("+966 …", "0020 …") moves the code picker to its country.
  */
 export const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(function PhoneNumberInput(
   { countryCode, onChange, onFocus, placeholder, ...inputProps },
   ref
 ) {
-  /** Edits that put in a whole number at once: paste, drag and drop, browser autofill (no inputType). */
-const WHOLE_NUMBER_INPUTS = new Set(["insertFromPaste", "insertFromDrop", "insertReplacementText", undefined]);
-
-/** Last formatted value, to tell a deleted space (no digit removed) from a deleted digit. */
+  /** Last formatted value, to tell a deleted space (no digit removed) from a deleted digit. */
   const lastValue = useRef("");
 
   const handleFocus = (event: FocusEvent<HTMLInputElement>) => {

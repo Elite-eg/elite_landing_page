@@ -6,7 +6,6 @@ import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { PLATFORM_EXPERIENCES, PLATFORM_EXPERIENCES_ID } from "../data/albiruniData";
 import { ExperienceCard } from "./ExperienceCard";
 
-/** "Two experiences, one set of data": the mobile app (navy) and the web dashboard (grey), side by side from lg. */
 export function ExperiencesSection() {
   const t = useTranslations("albiruni.experiences");
 

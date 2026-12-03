@@ -13,9 +13,9 @@ interface ProvidersProps {
   children: ReactNode;
   locale: string;
   messages: AbstractIntlMessages;
-  /** Visitor country found by the root layout; later changes go through the store (useCountry). */
+  /** Initial value; later changes go through useCountry. */
   country: CountryCode;
-  /** The request carried the session cookie; later sign-ins go through the store (useSession). */
+  /** Initial value; later changes go through useSession. */
   signedIn: boolean;
 }
 

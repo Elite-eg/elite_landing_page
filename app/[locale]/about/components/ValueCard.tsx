@@ -2,7 +2,6 @@ import { CARD_HOVER_CLASSES } from "@/app/components/shared/cardStyles";
 import { cn } from "@/lib/utils";
 
 export interface ValueCardProps {
-  /** Position in the list, rendered as 01, 02, ... */
   index: number;
   title: string;
   text: string;

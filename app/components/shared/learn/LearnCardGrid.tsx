@@ -20,9 +20,9 @@ export interface LearnCardGridProps<T> {
 }
 
 /**
- * Filterable card grid of a learn page (videos, articles), like the home apps grid: a filter change fades the grid
- * out and brings the matching cards in, and the height follows so the sections below glide. The bottom padding
- * (cancelled by the negative margin) keeps the last row's hover shadow inside AnimatedHeight's clip.
+ * Filterable card grid of a learn page (videos, articles): a filter change fades the grid out and brings the matching
+ * cards in, and the height follows so the sections below glide. The bottom padding (cancelled by the negative
+ * margin) keeps the last row's hover shadow inside AnimatedHeight's clip.
  */
 export function LearnCardGrid<T>({ items, filterKey, getKey, renderItem, className }: LearnCardGridProps<T>) {
   return (

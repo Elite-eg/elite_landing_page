@@ -21,9 +21,9 @@ export interface OtpInputProps {
 }
 
 /**
- * One-time code as six boxes (Figma "OTP": 56×64px, navy outline on the box being filled). One real input lies over
- * the boxes, so paste, SMS / WhatsApp autofill (`one-time-code`), Arabic digits and backspace all work as in a plain
- * field. Digits run left to right in both languages. Controlled, so with react-hook-form use a Controller.
+ * One-time code as six boxes (Figma "OTP"). One real input lies over the boxes, so paste, SMS / WhatsApp autofill
+ * (`one-time-code`), Arabic digits and backspace all work as in a plain field. Digits run left to right in both
+ * languages. Controlled, so with react-hook-form use a Controller.
  */
 export const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function OtpInput(
   { label, value, onChange, onBlur, name, error, disabled, className },

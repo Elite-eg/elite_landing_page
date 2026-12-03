@@ -12,10 +12,7 @@ export interface PurchaseCardActionsProps {
   fileUrl: string;
 }
 
-/**
- * Download (navy: orange stays for a screen's one main action, and this page repeats it per card), the install guide
- * and the developer. Full width and stacked on phones.
- */
+/** Download is navy, not orange: orange is a screen's one main action, and this page repeats it per card. */
 export function PurchaseCardActions({ titleId, addon, fileUrl }: PurchaseCardActionsProps) {
   const t = useTranslations("addons.myPurchases.actions");
 

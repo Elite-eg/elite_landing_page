@@ -1,7 +1,7 @@
-import { useLocale, useTranslations } from "next-intl";
-import type { AppLocale } from "@/lib/constants";
+import { useTranslations } from "next-intl";
 import { countryByCode, type CountryCode } from "@/lib/countries";
-import { intlLocale } from "@/lib/locale";
+import { useAppLocale } from "@/lib/locale";
+import { formatNumber } from "@/lib/format";
 
 /**
  * Formats an amount in a given country's currency ("1,368 ج.م" / "EGP 1,368"): order amounts, which stay in the
@@ -9,9 +9,8 @@ import { intlLocale } from "@/lib/locale";
  */
 export function useAddonAmount() {
   const t = useTranslations("addons.price");
-  const locale = useLocale() as AppLocale;
-  const formatNumber = new Intl.NumberFormat(intlLocale(locale)).format;
+  const locale = useAppLocale();
 
   return (amount: number, country: CountryCode) =>
-    t("amount", { amount: formatNumber(amount), symbol: countryByCode(country).currencySymbol[locale] });
+    t("amount", { amount: formatNumber(amount, locale), symbol: countryByCode(country).currencySymbol[locale] });
 }

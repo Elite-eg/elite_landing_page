@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { PROJECTS } from "@/lib/projects";
 
-/** Key numbers under the hero tagline. The value shows above its label (dd before dt visually). */
+/** flex-col-reverse shows each value above its label while dt stays first in the markup. */
 export function HeroFacts() {
   const t = useTranslations("caseStudies.bareeqX.hero.facts");
 

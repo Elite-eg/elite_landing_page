@@ -18,7 +18,6 @@ const STEPS: { id: BookingStep; labelKey: "steps.date" | "steps.details" | "step
 
 const PILL_CLASS = "block rounded-full px-3 py-[0.3125rem] text-[0.78125rem] font-medium transition-colors";
 
-/** Compact step indicator. Only the first step can be revisited. */
 export function StepPills({ step, onSelectStep }: StepPillsProps) {
   const t = useTranslations("booking");
 

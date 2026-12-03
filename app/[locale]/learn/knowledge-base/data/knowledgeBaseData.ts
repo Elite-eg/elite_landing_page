@@ -4,7 +4,7 @@ import { FiMail, FiPhone } from "react-icons/fi";
 import type { ContactChannelTone } from "@/app/components/shared/ContactChannelCard";
 import type { LearnTopic } from "@/app/components/shared/learn/learnData";
 
-export interface KnowledgeTopic {
+interface KnowledgeTopic {
   /** Name in `learn.topics.<key>`, description in `learn.knowledgeBase.topics.items.<key>.description`. */
   key: LearnTopic;
   /** Article titles in `learn.knowledgeBase.topics.items.<key>.articles.<article>`, in display order. */
@@ -24,7 +24,7 @@ export const SAMPLE_KNOWLEDGE_TOPICS: readonly KnowledgeTopic[] = [
   { key: "reports", articles: ["dailyDashboard", "repPerformance", "customerBalances", "exportExcel"] },
 ];
 
-/** Support channels under "Didn't find your answer?" (the SLA's channels). Copy: `learn.knowledgeBase.help.channels.<key>`. */
+/** Copy: `learn.knowledgeBase.help.channels.<key>`. */
 export interface SupportChannel {
   key: "whatsapp" | "phone" | "email";
   icon: IconType;

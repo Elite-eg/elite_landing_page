@@ -1,14 +1,15 @@
 "use client";
 
 import { useId } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
 import { fadeIn } from "@/lib/animations";
-import { intlLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 import { PageNumberLink } from "./PageNumberLink";
 import { PageStepLink } from "./PageStepLink";
 import { paginationItems } from "./paginationItems";
+import { formatNumber } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 export interface PaginationProps {
   /** Current page (1-based), on the navy pill. Pass the page just picked to move the pill before the new items load. */
@@ -32,9 +33,8 @@ export interface PaginationProps {
 }
 
 /**
- * Shared pagination: one white track with Previous / Next at its ends (dimmed on the first / last page) and the page
- * numbers between them (first, last, the current one and its neighbours, "…" for the rest). The navy pill glides to
- * the chosen page. On phones the numbers give way to "Page 2 of 5", so the track always fits. Renders nothing for a
+ * Shared pagination: Previous / Next around the page numbers (first, last, the current one and its neighbours, "…"
+ * for the rest). On phones the numbers give way to "Page 2 of 5", so the track always fits. Renders nothing for a
  * single page.
  *
  * @example
@@ -52,13 +52,13 @@ export function Pagination({
   className,
 }: PaginationProps) {
   const t = useTranslations("pagination");
-  const locale = useLocale();
+  const locale = useAppLocale();
   const reduceMotion = useReducedMotion();
   const indicatorId = useId();
 
   if (pageCount <= 1) return null;
 
-  const format = new Intl.NumberFormat(intlLocale(locale)).format;
+  const format = (value: number) => formatNumber(value, locale);
   const current = Math.min(Math.max(page, 1), pageCount);
   const selectHandler = (target: number) =>
     onPageChange &&

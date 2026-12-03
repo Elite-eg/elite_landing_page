@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export interface DetailItem {
+interface DetailItem {
   label: string;
   value: ReactNode;
-  /** Highlights the row (e.g. a total). */
   emphasis?: boolean;
-  /** Render the value left-to-right (IBANs, references, emails). */
+  /** Left-to-right value (IBANs, references, emails). */
   ltr?: boolean;
 }
 
@@ -15,7 +14,6 @@ interface DetailListProps {
   className?: string;
 }
 
-/** Label / value rows used by the order summary and result screens. */
 export function DetailList({ items, className }: DetailListProps) {
   return (
     <dl className={cn("divide-y divide-edge", className)}>

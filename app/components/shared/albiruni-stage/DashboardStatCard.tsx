@@ -15,7 +15,7 @@ const TONE_CLASSES: Record<SparklineTone, string> = {
   albiruni: "text-albiruni",
 };
 
-/** Dashboard stat tile (Figma "Stat widget"): label, value, trend, and a sparkline along the bottom edge. */
+/** Dashboard stat tile (Figma "Stat widget"). */
 export function DashboardStatCard({ stat: { key, tone, points }, index }: DashboardStatCardProps) {
   const t = useTranslations(`albiruni.mockup.dashboard.stats.${key}`);
 

@@ -12,10 +12,6 @@ import { HeroBreadcrumb } from "./HeroBreadcrumb";
 import { HeroFacts } from "./HeroFacts";
 import { LiveDot } from "./LiveDot";
 
-/**
- * The page's one bold moment, in the client's teal identity: the client's team photo under a teal overlay.
- * Copy staggers in (breadcrumb → tags → name → tagline → facts), then the app screens rise.
- */
 export function BareeqHero() {
   const t = useTranslations("caseStudies.bareeqX.hero");
 

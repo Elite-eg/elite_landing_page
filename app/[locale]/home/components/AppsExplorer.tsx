@@ -14,11 +14,7 @@ import { ScrollablePills } from "./ScrollablePills";
 /** Tiles after this many share the last delay, so a full grid never takes long to appear. */
 const APPS_STAGGER_CAP = 6;
 
-/**
- * Team filter (segmented pills) over the Albiruni apps grid. A filter change fades the grid out, brings the matching
- * apps in, and the height follows so the line below glides. The grid's bottom padding (cancelled by the negative
- * margin) keeps the hover shadow of the last row inside AnimatedHeight's clip.
- */
+/** Bottom padding (cancelled by the negative margin) keeps the last row's hover shadow inside AnimatedHeight's clip. */
 export function AppsExplorer() {
   const t = useTranslations("home.apps");
   const [filter, setFilter] = useState<AppFilter>("all");

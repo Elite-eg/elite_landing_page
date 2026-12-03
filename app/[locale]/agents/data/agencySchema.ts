@@ -3,7 +3,7 @@ import { COUNTRY_CODES, type CountryCode } from "@/lib/countries";
 import { choiceOf, mobileNumberCheck, phoneFieldsSchema } from "@/lib/validation";
 import { BUSINESS_ACTIVITIES, ERP_EXPERIENCE, SALES_TEAM_SIZES } from "./agentsData";
 
-/** Error messages are message keys inside the "validation" namespace. The automatic phone code follows the country. */
+/** Error messages are keys in the "validation" namespace. The automatic phone code follows the country. */
 export const agencySchema = z
   .object({
     companyName: z.string().trim().min(1, "companyNameRequired"),
@@ -25,7 +25,7 @@ export type AgencyValues = z.infer<typeof agencySchema>;
 /** What is sent, and what the confirmation repeats: the values, with the phone in international form. */
 export type SentAgencyApplication = Omit<AgencyValues, "phoneCountry">;
 
-/** Empty form: the country starts at the visitor's country, the phone code is automatic (""). */
+/** `phoneCountry: ""` = automatic code. */
 export const emptyAgencyValues = (country: CountryCode): AgencyValues => ({
   companyName: "",
   contactName: "",

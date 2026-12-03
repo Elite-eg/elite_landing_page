@@ -9,10 +9,6 @@ export interface PurchaseCardProps {
   purchase: AddonPurchase;
 }
 
-/**
- * One bought add-on: name, developer and free updates; the order's details beside the file and license key (stacked
- * below lg); then download, install guide and contact the developer.
- */
 export function PurchaseCard({ purchase }: PurchaseCardProps) {
   const titleId = `purchase-${purchase.orderNumber}`;
 

@@ -15,10 +15,7 @@ export interface JobApplyModalProps {
   onClose: () => void;
 }
 
-/**
- * Application dialog for one opening, above the fixed header (z-index scale in elite-design-rules.txt).
- * Pinned header (role title + meta) and footer (actions); the role details and fields scroll in between.
- */
+/** z-[130]: above the fixed header (z-index scale in elite-design-rules.txt). */
 export function JobApplyModal({ job, isOpen, onClose }: JobApplyModalProps) {
   const t = useTranslations("jobs");
   const jobTitle = t(`positions.${job.id}.title`);

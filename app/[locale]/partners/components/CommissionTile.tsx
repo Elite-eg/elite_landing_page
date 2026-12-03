@@ -1,33 +1,29 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { InfoTile } from "@/app/components/shared/tiles/InfoTile";
 import { useCountry } from "@/app/store/useCountry";
-import type { AppLocale } from "@/lib/constants";
 import { COUNTRIES, type Country } from "@/lib/countries";
-import { intlLocale } from "@/lib/locale";
+import { useAppLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 import { isPricedPlan, type PlanKey, type PricedPlanKey } from "../../albiruni/pricing/data/pricingData";
 import { monthlyCommission, PARTNER_COMMISSION_PERCENT } from "../data/partnersData";
+import { formatNumber } from "@/lib/format";
 
 export interface CommissionTileProps {
   plan: PlanKey;
 }
 
-/**
- * A plan's commission (Figma "Commission" tile): the rate in orange (or "by agreement" in navy for enterprise),
- * the plan, then the amount per client a month: the visitor's currency first, then the other countries'
- * ("300 ج.م شهرياً عن كل عميل · أو 60 ر.س"). Follows the header country switcher.
- */
+/** Figma "Commission" tile. Amounts follow the header country switcher, the visitor's currency first. */
 export function CommissionTile({ plan }: CommissionTileProps) {
   const t = useTranslations("partners.commission");
   const tPricing = useTranslations("albiruniPricing");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
   const { country } = useCountry();
 
   const money = (inCountry: Country, pricedPlan: PricedPlanKey) =>
     tPricing("money", {
-      amount: new Intl.NumberFormat(intlLocale(locale)).format(monthlyCommission(inCountry.code, pricedPlan)),
+      amount: formatNumber(monthlyCommission(inCountry.code, pricedPlan), locale),
       symbol: inCountry.currencySymbol[locale],
     });
 

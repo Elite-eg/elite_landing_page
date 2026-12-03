@@ -9,7 +9,6 @@ export interface PurchaseCardHeaderProps extends Pick<AddonPurchase, "addon" | "
   titleId: string;
 }
 
-/** Add-on icon, name (links to its page) and developer, with the free updates badge on the end side. */
 export function PurchaseCardHeader({ titleId, addon, updatesUntil, updatesActive }: PurchaseCardHeaderProps) {
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">

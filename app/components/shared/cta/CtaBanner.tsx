@@ -49,7 +49,6 @@ export function CtaBanner({
   );
 }
 
-/** Soft concentric rings on the end side, mirrored automatically in RTL. */
 function CtaBannerRings() {
   return (
     <div className="pointer-events-none absolute -end-24 -top-24 -z-10 size-80" aria-hidden="true">

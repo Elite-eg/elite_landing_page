@@ -1,6 +1,6 @@
 /**
- * DRAFT SAMPLE: demo customer accounts for trying the sign-in until the backend exists. Delete with this folder.
- * Sign in with an email (or mobile number) and its password, or with a code sent to the mobile number.
+ * DRAFT SAMPLE: demo accounts for trying sign-in until the backend exists. Delete with this folder.
+ * Sign in with the email (or mobile number) and password, or with MOCK_CODE sent to the mobile number.
  */
 export interface MockAccount {
   id: string;
@@ -16,8 +16,8 @@ export const MOCK_ACCOUNTS: readonly MockAccount[] = [
   { id: "demo-omar", email: "omar@test.com", phone: "+20 1100000003", password: "123456" },
 ];
 
-/** The one-time code every demo verification accepts (sign-in with a code, free-trial sign-up). */
+/** The one-time code every demo verification accepts. */
 export const MOCK_CODE = "123456";
 
-/** Simulated network delay, so the forms show their sending state as they will with the backend. */
+/** Simulated network delay, so forms show their sending state. */
 export const MOCK_LATENCY_MS = 600;

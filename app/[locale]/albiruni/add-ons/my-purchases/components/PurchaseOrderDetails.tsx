@@ -1,18 +1,18 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { AddonDetailList } from "@/app/components/shared/addons/AddonDetailList";
 import { useAddonAmount } from "@/app/components/shared/addons/useAddonAmount";
 import { usePaymentLabel } from "@/app/components/shared/addons/usePaymentLabel";
 import type { AddonPurchase } from "@/lib/addons";
-import { formatLongDate } from "@/lib/dates";
+import { formatLongDate } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 export interface PurchaseOrderDetailsProps {
   purchase: AddonPurchase;
 }
 
-/** The order behind a bought add-on: number, date, version in the file, amount paid (with VAT) and payment method. */
 export function PurchaseOrderDetails({ purchase }: PurchaseOrderDetailsProps) {
   const t = useTranslations("addons.order");
-  const locale = useLocale();
+  const locale = useAppLocale();
   const formatAmount = useAddonAmount();
   const paymentLabel = usePaymentLabel();
 

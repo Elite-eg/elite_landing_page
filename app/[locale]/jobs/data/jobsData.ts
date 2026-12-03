@@ -1,21 +1,21 @@
 import type { IconType } from "react-icons";
 import { LuDollarSign, LuGraduationCap, LuHeart, LuHouse } from "react-icons/lu";
 
-/** Keys map to `jobs.openPositions.categories.<key>` (filter pills + the first meta item of each opening). */
-export const JOB_CATEGORIES = ["engineering", "product", "design", "sales", "qa"] as const;
+/** Copy: `jobs.openPositions.categories.<key>`. */
+const JOB_CATEGORIES = ["engineering", "product", "design", "sales", "qa"] as const;
 export type JobCategory = (typeof JOB_CATEGORIES)[number];
 
 export interface JobOpening {
-  /** Copy lives in messages: `jobs.positions.<id>.{title,summary,requirements}`. */
+  /** Copy: `jobs.positions.<id>.{title,summary,requirements}`. */
   id: string;
   category: JobCategory;
-  /** Meta keys: `jobs.openPositions.locations.<location>`, `.workModes.<workMode>`, `.employmentTypes.<employmentType>`. */
+  /** Copy: `jobs.openPositions.{locations,workModes,employmentTypes}.<value>`. */
   location: "cairo";
   workMode: "remoteThenOnsite" | "onsite";
   employmentType: "fullTime";
 }
 
-/** Open positions in display order. The hero badge counts this list. */
+/** The hero badge counts this list. */
 export const OPEN_JOB_POSITIONS: JobOpening[] = [
   { id: "senior-backend-engineer", category: "engineering", location: "cairo", workMode: "remoteThenOnsite", employmentType: "fullTime" },
   { id: "senior-frontend-engineer", category: "engineering", location: "cairo", workMode: "remoteThenOnsite", employmentType: "fullTime" },
@@ -34,12 +34,12 @@ export const OPEN_JOB_CATEGORIES: JobCategory[] = JOB_CATEGORIES.filter((categor
   OPEN_JOB_POSITIONS.some((job) => job.category === category)
 );
 
-/** Keys map to `jobs.howWeWork.<key>.{title,text}`. Order = reading order (start → end). */
-export type HowWeWorkKey = "remoteEvaluation" | "fullTimeOffice" | "realProducts" | "modernStack";
+/** Copy: `jobs.howWeWork.<key>.{title,text}`. */
+type HowWeWorkKey = "remoteEvaluation" | "fullTimeOffice" | "realProducts" | "modernStack";
 
-export interface HowWeWorkItem {
+interface HowWeWorkItem {
   key: HowWeWorkKey;
-  /** Lucide glyphs, the Figma's icon set (Feather has no graduation cap). */
+  /** Lucide, the Figma's icon set (Feather has no graduation cap). */
   icon: IconType;
 }
 

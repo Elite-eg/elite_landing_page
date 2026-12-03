@@ -1,20 +1,18 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { AppLinkBadge } from "@/app/components/shared/AppLinkBadge";
 import { Reveal } from "@/app/components/shared/Reveal";
 import { RevealGroup } from "@/app/components/shared/RevealGroup";
-import { COMPANY_INFO, type AppLocale } from "@/lib/constants";
+import { COMPANY_INFO } from "@/lib/constants";
 import { PROJECTS } from "@/lib/projects";
 import { CaseStudySection } from "./CaseStudySection";
 import { SitePreview } from "./SitePreview";
 import { TimelineItem } from "./TimelineItem";
+import { useAppLocale } from "@/lib/locale";
 
-/**
- * Last chapter: timeline, the live website, then the project links.
- * No bottom padding: the CTA banner below brings its own top spacing.
- */
+/** No bottom padding: the CTA banner below brings its own top spacing. */
 export function ResultSection() {
   const t = useTranslations("caseStudies");
-  const brand = COMPANY_INFO.brandName[useLocale() as AppLocale];
+  const brand = COMPANY_INFO.brandName[useAppLocale()];
 
   return (
     <CaseStudySection eyebrow={t("sections.result")} title={t("bareeqX.result.title")} className="pb-0 sm:pb-0">

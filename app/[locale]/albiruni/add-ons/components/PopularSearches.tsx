@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import { POPULAR_SEARCHES } from "../data/addonsStoreData";
 import { useAddonsQuery } from "../hooks/useAddonsQuery";
 
-/** "Most searched:" chips under the search box (Figma "Popular"); a chip runs that search in every category. */
 export function PopularSearches() {
   const t = useTranslations("addons.popular");
   const { setQuery } = useAddonsQuery();

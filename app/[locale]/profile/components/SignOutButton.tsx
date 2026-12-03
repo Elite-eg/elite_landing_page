@@ -5,7 +5,6 @@ import { FiLogOut } from "react-icons/fi";
 import { useSignOut } from "@/app/components/shared/auth/useSignOut";
 import { Button } from "@/app/components/shared/Button";
 
-/** The profile page's sign-out (same action as the header account menu): opens the home page afterwards. */
 export function SignOutButton() {
   const t = useTranslations("auth");
   const { signOut, isSigningOut } = useSignOut();

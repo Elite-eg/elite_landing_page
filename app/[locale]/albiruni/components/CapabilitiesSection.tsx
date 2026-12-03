@@ -6,7 +6,6 @@ import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { PLATFORM_CAPABILITIES } from "../data/albiruniData";
 import { CapabilityCard } from "./CapabilityCard";
 
-/** "Built for businesses in our region": six white tiles on the grey band (one row from lg). */
 export function CapabilitiesSection() {
   const t = useTranslations("albiruni.capabilities");
 

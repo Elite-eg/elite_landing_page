@@ -2,11 +2,8 @@ import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
 /**
- * tailwind-merge, taught the custom theme keys from tailwind.config.js. Without this it reads
- * `text-caption` / `text-h3` as text *colors* (so the size was dropped next to a color class),
- * and it doesn't know `max-w-container`, `shadow-card` or `ease-out-brand`, so overrides
- * passed through `className` (e.g. <Container className="max-w-5xl">) didn't win.
- * Keep these lists in sync when a token is added to tailwind.config.js or globals.css.
+ * tailwind-merge taught the custom theme keys, so it doesn't read `text-h3` as a color and resolves conflicts with
+ * `max-w-container`, `shadow-card`, etc. Keep in sync with tailwind.config.js / globals.css.
  */
 const twMerge = extendTailwindMerge({
   extend: {

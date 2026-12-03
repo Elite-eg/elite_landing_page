@@ -1,19 +1,17 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import type { AddonRelease } from "@/lib/addons";
-import { formatLongDate } from "@/lib/dates";
 import { AddonDetailsSection } from "./AddonDetailsSection";
+import { formatLongDate } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 export interface AddonChangelogProps {
   releases: AddonRelease[];
 }
 
-/**
- * "Version history": one row per release, newest first. The Figma has the tab but no section; this follows the
- * page's review cards (bordered rows) and the policy pages' orange dots.
- */
+/** The Figma has the tab but no section: styled after the review cards and the policy pages' orange dots. */
 export function AddonChangelog({ releases }: AddonChangelogProps) {
   const t = useTranslations("addons.details.changelog");
-  const locale = useLocale();
+  const locale = useAppLocale();
 
   return (
     <AddonDetailsSection id="changelog" title={t("title")}>

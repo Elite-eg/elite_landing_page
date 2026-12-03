@@ -1,15 +1,14 @@
 "use client";
 
-import { useLocale } from "next-intl";
 import { motion } from "framer-motion";
 import { Container } from "@/app/components/shared/Container";
 import { slideInFromEnd, withDelay } from "@/lib/animations";
 import { BookingWidget } from "./BookingWidget";
 import { HeroContent } from "./HeroContent";
+import { useIsRtl } from "@/lib/locale";
 
-/** Navy hero: copy on the start side, the booking widget on the end side. */
 export function BookingHero() {
-  const isRtl = useLocale() === "ar";
+  const isRtl = useIsRtl();
 
   return (
     <section className="bg-gradient-to-tr from-primary-deep from-[14%] to-primary to-[86%] pb-16 pt-12 lg:pb-[5.625rem] lg:pt-20">

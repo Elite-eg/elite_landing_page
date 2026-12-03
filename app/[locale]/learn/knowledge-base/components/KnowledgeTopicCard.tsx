@@ -9,7 +9,6 @@ export interface KnowledgeTopicCardProps {
   topic: SearchableTopic;
 }
 
-/** A topic: icon tile (turns navy on hover) and article count, name, what it covers, then its articles. */
 export function KnowledgeTopicCard({ topic: { key, name, articles } }: KnowledgeTopicCardProps) {
   const t = useTranslations("learn.knowledgeBase.topics");
   const Icon = LEARN_TOPIC_ICONS[key];

@@ -16,15 +16,14 @@ export interface PricingConfig extends PricingSelection {
   appLimit?: number;
   setSector: (sector: SectorKey) => void;
   setBilling: (billing: BillingCycle) => void;
-  /** Picks a plan. A plan with an app limit keeps only the first apps picked that fit. */
+  /** A plan with an app limit keeps only the first apps picked that fit. */
   choosePlan: (plan: PricedPlanKey) => void;
-  /** Adds or removes an app (adding does nothing once the plan's limit is reached). */
+  /** Adding does nothing once the plan's app limit is reached. */
   toggleApp: (app: AlbiruniAppKey) => void;
 }
 
 export const PricingConfigContext = createContext<PricingConfig | null>(null);
 
-/** The pricing page's shared choices (sector, billing, plan, apps), set by <PricingConfigProvider>. */
 export function usePricingConfig(): PricingConfig {
   const config = useContext(PricingConfigContext);
   if (!config) throw new Error("usePricingConfig must be used inside <PricingConfigProvider>");

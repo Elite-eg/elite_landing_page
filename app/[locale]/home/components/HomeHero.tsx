@@ -2,10 +2,6 @@ import { Container } from "@/app/components/shared/Container";
 import { HeroCopy } from "./HeroCopy";
 import { HeroStage } from "./HeroStage";
 
-/**
- * Navy hero (Figma "Hero"): copy and the two "where do you start?" paths on the start side, the Albiruni product on
- * the end side from xl (below the copy on smaller screens), over an 80px grid and two soft glows.
- */
 export function HomeHero() {
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-tr from-primary-deep via-primary-dark to-primary">

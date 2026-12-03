@@ -1,31 +1,29 @@
 "use client";
 
 import { useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { CountrySwitcher } from "@/app/components/shared/country/CountrySwitcher";
 import { FilterPills } from "@/app/components/shared/FilterPills";
 import { Reveal } from "@/app/components/shared/Reveal";
 import { RevealGroup } from "@/app/components/shared/RevealGroup";
-import type { AppLocale } from "@/lib/constants";
 import { COUNTRIES } from "@/lib/countries";
-import { intlLocale } from "@/lib/locale";
+import { useAppLocale } from "@/lib/locale";
 import { PRICING_PLANS, PRICING_SECTORS, type SectorKey } from "../../albiruni/pricing/data/pricingData";
 import { ScrollablePills } from "./ScrollablePills";
 import { TeaserPlanCard } from "./TeaserPlanCard";
+import { formatList } from "@/lib/format";
 
 const SECTOR_KEYS = PRICING_SECTORS.map((sector) => sector.key);
 
-/**
- * Sector pills, the visitor's country (detected, changeable), the three plans and the footnote. Prices follow the
- * country at once; the chosen sector goes with the free-trial link.
- */
 export function PricingTeaser() {
   const t = useTranslations("home.pricing");
   const tSectors = useTranslations("nav.sectorsItems");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
   const [sector, setSector] = useState<SectorKey>(SECTOR_KEYS[0]);
-  const countries = new Intl.ListFormat(intlLocale(locale), { type: "disjunction" }).format(
-    COUNTRIES.map((country) => `${country.name[locale]} (${country.currencySymbol[locale]})`)
+  const countries = formatList(
+    COUNTRIES.map((country) => `${country.name[locale]} (${country.currencySymbol[locale]})`),
+    locale,
+    "disjunction"
   );
 
   return (

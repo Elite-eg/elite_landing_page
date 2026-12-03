@@ -4,11 +4,9 @@ import type { AppSurface } from "../data/homeData";
 export interface SurfaceChipProps {
   surface: AppSurface;
   label: string;
-  /** "md" in the section legend, "sm" on the cards. */
   size?: "sm" | "md";
 }
 
-/** Albiruni's mobile app chips in the app's teal, the web dashboard in brand navy (Figma legend and card chips). */
 const SURFACE_CLASSES: Record<AppSurface, string> = {
   mobile: "bg-albiruni/10 text-albiruni",
   web: "bg-surface-muted text-primary",

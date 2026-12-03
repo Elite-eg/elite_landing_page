@@ -5,10 +5,7 @@ import { ROUTES } from "@/lib/routes";
 import { TrialBenefitsCard } from "./TrialBenefitsCard";
 import { TrialSignupForm, type TrialSignupFormProps } from "./TrialSignupForm";
 
-/**
- * T-01 · Create account: the form card on the start side (with the way to sign in under it), what the trial includes
- * on the end side from lg (under the form below lg).
- */
+/** T-01 · Create account. */
 export function AccountStep(props: TrialSignupFormProps) {
   const t = useTranslations("trial.form");
 

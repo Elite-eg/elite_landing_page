@@ -5,12 +5,12 @@ import type { AddonSectionId } from "../data/addonPageData";
 export interface AddonDetailsSectionProps {
   id: AddonSectionId;
   title: string;
-  /** Keep the title for screen readers only (the media section has no visible title in the Figma). */
+  /** Screen-reader-only title (the media section has no visible title in the Figma). */
   hideTitle?: boolean;
   children: ReactNode;
 }
 
-/** One section of the add-on page: its tab's anchor and a 24px document heading (Figma "Section/…"). */
+/** Figma "Section/…"; its id is the matching tab's anchor. */
 export function AddonDetailsSection({ id, title, hideTitle = false, children }: AddonDetailsSectionProps) {
   const titleId = `${id}-title`;
 

@@ -8,11 +8,6 @@ interface InterfaceCardProps {
   text: string;
 }
 
-/**
- * One of the system's interfaces (website, apps, dashboard).
- * Hover (colour only, no lift): teal wash + border, an accent bar grows from the start edge,
- * the icon tile deepens and the title turns teal.
- */
 export function InterfaceCard({ icon: Icon, title, text }: InterfaceCardProps) {
   return (
     <article className={cn("group relative h-full overflow-hidden rounded-2xl border border-edge bg-surface p-5 hover:border-bareeq/40 hover:bg-bareeq-50/40", CARD_HOVER_CLASSES)}>

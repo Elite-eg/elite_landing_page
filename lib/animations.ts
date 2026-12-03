@@ -1,11 +1,8 @@
 import type { Transition, Variants } from "framer-motion";
 
-/**
- * Shared Framer Motion presets. Optimized for hardware acceleration (60fps/120fps smooth).
- * Reduced motion is handled globally by <MotionConfig reducedMotion="user"> in Providers.
- */
+/** Shared Framer Motion presets. Reduced motion is handled globally by <MotionConfig reducedMotion="user">. */
 
-/** Mirrors the --motion-* tokens in app/globals.css (identity v4). Seconds / px. */
+/** Mirrors the --motion-* tokens in app/globals.css. Seconds / px. */
 export const MOTION = {
   enter: 0.7,
   rise: 28,
@@ -15,7 +12,6 @@ export const MOTION = {
   popScale: 0.88,
   float: 6,
   floatPeriod: 2.4,
-  botDelay: 2.4,
 } as const;
 
 const EASE_SMOOTH: Transition["ease"] = [0.16, 1, 0.3, 1];
@@ -36,19 +32,16 @@ export const scaleIn: Variants = {
   visible: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.55, ease: EASE_SMOOTH } },
 };
 
-/** Image reveal: starts slightly zoomed and settles smoothly. */
 export const imageReveal: Variants = {
   hidden: { opacity: 0, scale: 1.05 },
   visible: { opacity: 1, scale: 1, transition: { duration: 0.85, ease: EASE_SMOOTH } },
 };
 
-/** Slide in from Left (hardware accelerated). */
 export const slideInLeft: Variants = {
   hidden: { opacity: 0, x: -44, scale: 0.98 },
   visible: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.65, ease: EASE_SMOOTH } },
 };
 
-/** Slide in from Right (hardware accelerated). */
 export const slideInRight: Variants = {
   hidden: { opacity: 0, x: 44, scale: 0.98 },
   visible: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.65, ease: EASE_SMOOTH } },
@@ -59,7 +52,6 @@ export const staggerContainer: Variants = {
   visible: { transition: { staggerChildren: MOTION.staggerCard, delayChildren: 0.04 } },
 };
 
-/** Orchestrated hero entrance: children reveal one after another. */
 export const heroStagger: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: MOTION.staggerHero, delayChildren: 0.15 } },
@@ -74,23 +66,12 @@ export const heroTextReveal: Variants = {
   },
 };
 
-/** Floating cards / dots: pop from 0.88 with a back-ease. */
 export const popIn: Variants = {
   hidden: { opacity: 0, scale: MOTION.popScale },
   visible: { opacity: 1, scale: 1, transition: { duration: MOTION.enter, ease: EASE_BACK } },
 };
 
-/** Maher bot: pops in after 2.4s. */
-export const botEnter: Variants = {
-  hidden: { opacity: 0, scale: MOTION.popScale },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: MOTION.enter, ease: EASE_BACK, delay: MOTION.botDelay },
-  },
-};
-
-/** Connected lines / chart lines: path-trim. Apply to <motion.path>. */
+/** Apply to <motion.path>. */
 export const drawPath: Variants = {
   hidden: { pathLength: 0, opacity: 0 },
   visible: {
@@ -100,31 +81,27 @@ export const drawPath: Variants = {
   },
 };
 
-/** Dashboard bars grow from the bottom. */
 export const growY: Variants = {
   hidden: { scaleY: 0, originY: 1 },
   visible: { scaleY: 1, originY: 1, transition: { duration: MOTION.enter, ease: EASE_SMOOTH } },
 };
 
-/** Progress bars fill from the left of their track (give the track dir="ltr" so both locales fill the same way). */
+/** Fills from the left: give the track dir="ltr" so both locales fill the same way. */
 export const growX: Variants = {
   hidden: { scaleX: 0, originX: 0 },
   visible: { scaleX: 1, originX: 0, transition: { duration: MOTION.enter, ease: EASE_SMOOTH } },
 };
 
-/** Timeline connectors: the line draws downward from the marker above it. */
 export const growYFromTop: Variants = {
   hidden: { scaleY: 0, originY: 0 },
   visible: { scaleY: 1, originY: 0, transition: { duration: MOTION.enter, ease: EASE_SMOOTH } },
 };
 
-/** Horizontal slide that mirrors in RTL (Start side). */
 export const slideInFromStart = (isRtl: boolean): Variants => ({
   hidden: { opacity: 0, x: isRtl ? 44 : -44, scale: 0.98 },
   visible: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.65, ease: EASE_SMOOTH } },
 });
 
-/** Horizontal slide that mirrors in RTL (End side). */
 export const slideInFromEnd = (isRtl: boolean): Variants => ({
   hidden: { opacity: 0, x: isRtl ? -44 : 44, scale: 0.98 },
   visible: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.65, ease: EASE_SMOOTH } },
@@ -136,9 +113,8 @@ const LIST_STAGGER_CAP = 5;
 const LIST_STAGGER = 0.05;
 
 /**
- * Rows of a filterable list: slide 30px in from the end side and fade in (Figma "Role" motion), one after another.
- * Each row animates itself (pass its index as `custom`): variant propagation from a parent only reaches children
- * present on its first run, so rows mounted by a filter change would otherwise appear without motion.
+ * Rows of a filterable list. Each row animates itself (pass its index as `custom`): variant propagation from a parent
+ * only reaches children present on its first run, so rows mounted by a filter change would otherwise not animate.
  */
 export const listItemFromEnd = (isRtl: boolean): Variants => ({
   hidden: { opacity: 0, x: isRtl ? -30 : 30 },
@@ -149,16 +125,12 @@ export const listItemFromEnd = (isRtl: boolean): Variants => ({
   }),
 });
 
-/** Time between two steps of a sequence drawn along a line (solutions "day in the life": Figma 0.36s). */
+/** Seconds between two steps of a sequence drawn along a line. */
 const SEQUENCE_STEP = 0.36;
-/** Ease of a sequence marker's pop (Figma: overshoots, then settles). */
 const EASE_MARKER_POP: Transition["ease"] = [0.45, 1.45, 0.8, 1];
 const sequenceDelay = (index: number) => 0.15 + index * SEQUENCE_STEP;
 
-/**
- * A step of a sequence along a line (solutions "day in the life"): rises 18px into place as the line reaches it.
- * Each step animates itself: pass its index as `custom` (like `listItemFromEnd`), so a swapped-in sequence replays.
- */
+/** A step of a sequence along a line. Pass its index as `custom`, so a swapped-in sequence replays. */
 export const sequenceStep: Variants = {
   hidden: { opacity: 0, y: 18 },
   visible: (index: number = 0) => ({
@@ -168,7 +140,7 @@ export const sequenceStep: Variants = {
   }),
 };
 
-/** The step's marker (icon circle) pops from 0.6 with an overshoot as its step rises (`custom` = the step's index). */
+/** The step's marker; `custom` = the step's index. */
 export const sequenceMarker: Variants = {
   hidden: { scale: 0.6 },
   visible: (index: number = 0) => ({
@@ -178,9 +150,8 @@ export const sequenceMarker: Variants = {
 };
 
 /**
- * The line from a step to the next one: draws from the step's marker (start side across a row, mirrored in RTL;
- * downward when the steps stack) and reaches the next marker as that step rises. Scales both axes from the
- * start / top corner, so one element serves both orientations (its thickness is only 2px).
+ * The line from a step to the next one. Scales both axes from the start / top corner, so one thin element serves
+ * both a row and a stacked column.
  */
 export const sequenceConnector = (isRtl: boolean): Variants => ({
   hidden: { scale: 0, originX: isRtl ? 1 : 0, originY: 0 },
@@ -198,9 +169,8 @@ export const listSwap: Variants = {
 };
 
 /**
- * Accordion-style expand / collapse (height "auto"), e.g. the requirements in the jobs apply modal.
- * Timing lives in `expandTransition` (not in the variants), so reduced motion can swap it for `{ duration: 0 }`:
- * MotionConfig only stops transforms, and a variant's own transition would win over the prop.
+ * Expand / collapse to height "auto". Timing lives in `expandTransition`, not the variants, so reduced motion can swap
+ * it for `{ duration: 0 }`: MotionConfig only stops transforms, and a variant's own transition would win over the prop.
  */
 export const expandCollapse: Variants = {
   collapsed: { height: 0, opacity: 0 },
@@ -212,16 +182,10 @@ export const expandTransition: Transition = { duration: 0.35, ease: EASE_SMOOTH 
 /** Container height following its content (AnimatedHeight), so what sits below glides instead of jumping. */
 export const heightTransition: Transition = { duration: 0.4, ease: EASE_SMOOTH };
 
-/**
- * Layout animations (`layoutId`): a selection indicator gliding between options. Framer Motion runs them as
- * transforms, so the layout itself never animates.
- */
+/** Layout animations (`layoutId`), e.g. a selection indicator gliding between options. */
 export const layoutTransition: Transition = { layout: { duration: 0.4, ease: EASE_SMOOTH } };
 
-/**
- * Rows of an opening dropdown menu (header account menu): each drops in a moment after the one above it.
- * Use with `custom={index}`, initial="hidden" animate="visible" (they replay each time the menu opens).
- */
+/** Rows of an opening dropdown menu. Use with `custom={index}`, initial="hidden" animate="visible". */
 export const menuItemReveal: Variants = {
   hidden: { opacity: 0, y: -6 },
   visible: (index: number = 0) => ({
@@ -231,16 +195,10 @@ export const menuItemReveal: Variants = {
   }),
 };
 
-/**
- * A progress bar's fill moving to its new value (`animate={{ scaleX: share }}`, origin at the track's start), e.g.
- * the free trial's account setup.
- */
+/** A progress bar's fill moving to its new value (`animate={{ scaleX: share }}`). */
 export const progressTransition: Transition = { duration: 0.6, ease: EASE_SMOOTH };
 
-/**
- * Choice controls (ChoiceChips, CheckboxField): a check mark pops in with a slight overshoot and leaves quickly.
- * Use with <AnimatePresence>: initial="hidden" animate="visible" exit="hidden".
- */
+/** A check mark. Use with <AnimatePresence>: initial="hidden" animate="visible" exit="hidden". */
 export const checkPop: Variants = {
   hidden: { opacity: 0, scale: 0.5, transition: { duration: 0.15, ease: EASE_SMOOTH } },
   visible: { opacity: 1, scale: 1, transition: { duration: 0.3, ease: EASE_BACK } },
@@ -252,10 +210,7 @@ export const fillIn: Variants = {
   visible: { opacity: 1, scale: 1, transition: { duration: 0.25, ease: EASE_SMOOTH } },
 };
 
-/**
- * Gentle looping float for decorative cards. Loops must use easeInOut: an ease-out curve
- * makes velocity jump at each turnaround, which reads as a stutter.
- */
+/** Looping float. Loops must use easeInOut: an ease-out curve jumps in velocity at each turnaround (stutter). */
 export const floatLoop: Variants = {
   animate: {
     y: [0, -MOTION.float, 0, MOTION.float, 0],

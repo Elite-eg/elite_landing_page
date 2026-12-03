@@ -14,10 +14,7 @@ export interface LearnHeroProps {
   children?: ReactNode;
 }
 
-/**
- * Learning library hub hero: the guide landing's light band (grey fading into white over the dot grid) with
- * start-aligned copy, the page's one orchestrated entrance. Eyebrow → title → paragraph → finder.
- */
+/** Learning library hub hero, the page's one orchestrated entrance. */
 export function LearnHero({ eyebrow, title, subtitle, children }: LearnHeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-b from-surface-alt to-surface pb-10 pt-16 sm:pb-12 sm:pt-24">

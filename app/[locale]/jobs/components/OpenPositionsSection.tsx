@@ -15,10 +15,6 @@ import { OpenApplicationNote } from "./OpenApplicationNote";
 
 const HAS_OPENINGS = OPEN_JOB_POSITIONS.length > 0;
 
-/**
- * Open roles (anchor target of JOBS_OPEN_POSITIONS_HREF): title and department filter share one row that
- * slides in from the end side, then the filterable list, an open-application note and the apply modal.
- */
 export function OpenPositionsSection() {
   const t = useTranslations("jobs.openPositions");
   const [category, setCategory] = useState<JobCategoryFilterValue>("all");

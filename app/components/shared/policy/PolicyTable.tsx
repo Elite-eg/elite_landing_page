@@ -5,10 +5,7 @@ export interface PolicyTableProps {
   table: PolicyTableContent;
 }
 
-/**
- * Navy header row, striped body rows. The first column labels each row (a row header) and keeps the
- * Figma's 220px from `sm` up; the other columns share the rest. Scrolls sideways if a cell can't wrap.
- */
+/** Policy table; the first cell of each row is its row header. */
 export function PolicyTable({ table }: PolicyTableProps) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-edge">

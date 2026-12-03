@@ -5,11 +5,10 @@ import { motion } from "framer-motion";
 import { Eyebrow } from "@/app/components/shared/Eyebrow";
 import { fadeInUp, heroStagger, heroTextReveal } from "@/lib/animations";
 import { HERO_PATHS } from "../data/homeData";
-import { lineBreak } from "../utils/richText";
+import { lineBreak } from "@/app/components/shared/richText";
 import { HeroPathCard } from "./HeroPathCard";
 import { HeroProof } from "./HeroProof";
 
-/** The page's one orchestrated entrance: eyebrow → title → paragraph → paths → proof rise one after another. */
 export function HeroCopy() {
   const t = useTranslations("home.hero");
 
@@ -24,10 +23,7 @@ export function HeroCopy() {
         <Eyebrow tone="dark">{t("eyebrow")}</Eyebrow>
       </motion.div>
 
-      {/*
-        From xl the copy shares the row with the product, so the title keeps the Figma's 48px (122%) there; from
-        1440px it also stays clear of the dashboard's edge, which tucks 24px under the copy.
-      */}
+      {/* From xl it shares the row with the product (Figma 48px/122%); from 1440px it clears the tucked-in dashboard. */}
       <motion.h1
         variants={heroTextReveal}
         className="text-balance text-display text-white xl:text-5xl xl:leading-[1.22] min-[1440px]:max-w-[36rem]"
