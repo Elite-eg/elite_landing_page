@@ -665,7 +665,12 @@
     "officeNameRequired": "Enter your office name.",
     "cityChoiceRequired": "Choose your city.",
     "clientCountRequired": "Choose your approximate number of clients.",
-    "officeTypeRequired": "Choose your office type."
+    "officeTypeRequired": "Choose your office type.",
+    "productTypeRequired": "Choose the type of product.",
+    "usersRequired": "Choose who will use the product (at least one).",
+    "ideaRequired": "Describe your idea or the problem you want to solve.",
+    "attachmentTooLarge": "The file is larger than {maxSize} MB. Choose a smaller file.",
+    "attachmentTypeInvalid": "This file type isn't supported. Attach a PDF, presentation, document, image or ZIP."
   },
   "phoneField": {
     "countryCode": "Country code",
@@ -1189,6 +1194,127 @@
     "success": {
       "title": "Application sent!",
       "subtitle": "We'll review your application and reply within two business days.",
+      "backHome": "Back to home"
+    }
+  },
+  "projectRequest": {
+    "meta": {
+      "title": "Request a project",
+      "description": "Describe your app or platform idea in a short form. An expert from {brand} contacts you within one business day to define the requirements before any quote."
+    },
+    "hero": {
+      "eyebrow": "Project request",
+      "title": "Describe your idea, and we define the requirements with you.",
+      "subtitle": "We start by understanding your idea precisely, then give you a clear estimate. Fill in the form, and an expert contacts you within one business day."
+    },
+    "form": {
+      "label": "Project request form",
+      "submit": "Send the request",
+      "submitting": "Sending…",
+      "errorToast": "We couldn't send your request right now. Check your connection and try again, or message us on WhatsApp."
+    },
+    "productType": {
+      "title": "What kind of product?",
+      "options": {
+        "mobileApp": {
+          "title": "Mobile app",
+          "caption": "iOS and Android"
+        },
+        "webPlatform": {
+          "title": "Web platform",
+          "caption": "A portal or a system"
+        },
+        "appDashboard": {
+          "title": "App + dashboard",
+          "caption": "Like Bareeq X"
+        },
+        "ecommerce": {
+          "title": "Online store",
+          "caption": "Selling and payments"
+        }
+      }
+    },
+    "features": {
+      "title": "What should the product do?",
+      "options": {
+        "adminDashboard": "Admin dashboard",
+        "multiLanguage": "Multiple languages",
+        "reviews": "Customer reviews",
+        "inAppChat": "In-app chat",
+        "erpIntegration": "ERP integration",
+        "otpLogin": "OTP sign-in",
+        "onlinePayment": "Online payment",
+        "maps": "Maps and locations",
+        "booking": "Appointment booking",
+        "pushNotifications": "Push notifications"
+      }
+    },
+    "users": {
+      "title": "Who will use it?",
+      "options": {
+        "customer": "Customers",
+        "provider": "Field agents or service providers",
+        "admin": "Management (dashboard)"
+      }
+    },
+    "launch": {
+      "title": "Market and timing",
+      "market": "Launch market",
+      "markets": {
+        "egypt": "Egypt",
+        "saudi": "Saudi Arabia",
+        "gulf": "Gulf"
+      },
+      "timing": "When do you want to launch?",
+      "timings": {
+        "within3Months": "Within 3 months",
+        "threeToSixMonths": "3–6 months",
+        "notSure": "Not sure yet"
+      }
+    },
+    "idea": {
+      "title": "Describe your idea",
+      "description": "Describe the problem or the idea in your own words",
+      "descriptionPlaceholder": "Example: we want an app where customers book a car wash at their location, and an agent picks up the order…",
+      "attachment": "Attach any file that helps us: a deck, screen mockups or an example (optional)",
+      "attachmentHint": "PDF, presentation, document, image or ZIP, up to {maxSize} MB.",
+      "removeAttachment": "Remove file"
+    },
+    "contact": {
+      "title": "Contact details",
+      "fullName": "Name",
+      "fullNamePlaceholder": "Full name",
+      "companyName": "Company",
+      "companyNamePlaceholder": "Company name (if any)",
+      "phone": "WhatsApp number",
+      "email": "Email",
+      "emailPlaceholder": "name@company.com"
+    },
+    "afterSubmit": {
+      "title": "What happens after you send it?",
+      "steps": {
+        "review": {
+          "title": "We review your request",
+          "text": "An expert from your sector reads your request and contacts you within one business day."
+        },
+        "requirementsSession": {
+          "title": "Requirements session",
+          "text": "A free session with an expert and a developer to define the screens, roles and integrations."
+        },
+        "documentAndQuote": {
+          "title": "A requirements document, then a quote",
+          "text": "The number comes after we agree on the details, not before."
+        }
+      },
+      "proof": "This is how we built and launched Bareeq X",
+      "bookSession": "Or book a free diagnostic session directly",
+      "privacyNote": "By sending the request, you agree to our <link>privacy policy</link>. We never share your data with anyone."
+    },
+    "success": {
+      "title": "Request received!",
+      "subtitle": "An expert from your sector reads your request and contacts you on WhatsApp within one business day to schedule the requirements session.",
+      "productType": "Product type",
+      "launch": "Launch",
       "backHome": "Back to home"
     }
   },

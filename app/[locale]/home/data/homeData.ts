@@ -53,7 +53,7 @@ export interface HeroPath {
 /** "Where do you start?" cards. */
 export const HERO_PATHS: readonly HeroPath[] = [
   { key: "company", icon: LuBuilding2, href: ROUTES.albiruni.trial, featured: true },
-  { key: "appIdea", icon: LuLightbulb, href: ROUTES.contact },
+  { key: "appIdea", icon: LuLightbulb, href: ROUTES.projectRequest },
 ];
 
 /* ── Team ────────────────────────────────────────────────────────────────────────────────── */
@@ -183,7 +183,7 @@ export interface NextStep {
 
 /** Three offers, then three PDF guides. The orange card is the section's main action. */
 export const NEXT_STEPS: readonly NextStep[] = [
-  { key: "projectRequest", icon: LuCalculator, href: ROUTES.contact, featured: true },
+  { key: "projectRequest", icon: LuCalculator, href: ROUTES.projectRequest, featured: true },
   { key: "diagnosticSession", icon: FiCalendar, href: ROUTES.bookSession },
   { key: "trial", icon: FiTrendingUp, href: ROUTES.albiruni.trial },
   { key: "serviceAppGuide", icon: LuFileDown, href: ROUTES.learn.serviceAppGuide },

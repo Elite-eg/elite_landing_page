@@ -93,6 +93,8 @@ export const API_ENDPOINTS = {
   agencyApplication: "/agents/apply",
   /** TBD: backend endpoint that receives partner program applications from accounting offices (partners page form). */
   partnerApplication: "/partners/apply",
+  /** TBD: backend endpoint that receives project requests (project request page; multipart, with an optional attachment). */
+  projectRequest: "/projects/request",
   /** TBD: backend endpoint for the add-ons store: the list (search, filters, page) and `${addons}/{slug}` for one add-on. */
   addons: "/addons",
   /**
@@ -113,6 +115,7 @@ export const ROUTES = {
   jobs: "/jobs",
   bookSession: "/book-session",
   contact: "/contact",
+  projectRequest: "/project-request",
   partners: "/partners",
   agents: "/agents",
   community: "/community",

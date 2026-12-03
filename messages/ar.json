@@ -665,7 +665,12 @@
     "officeNameRequired": "أدخل اسم المكتب.",
     "cityChoiceRequired": "اختر المدينة.",
     "clientCountRequired": "اختر عدد عملائك تقريباً.",
-    "officeTypeRequired": "اختر نوع المكتب."
+    "officeTypeRequired": "اختر نوع المكتب.",
+    "productTypeRequired": "اختر نوع المنتج.",
+    "usersRequired": "اختر من سيستخدم المنتج، واحداً على الأقل.",
+    "ideaRequired": "صف فكرتك أو المشكلة التي تريد حلها.",
+    "attachmentTooLarge": "الملف أكبر من {maxSize} ميجابايت. اختر ملفاً أصغر.",
+    "attachmentTypeInvalid": "نوع الملف غير مدعوم. أرفق PDF أو عرضاً أو مستنداً أو صورة أو ZIP."
   },
   "phoneField": {
     "countryCode": "رمز الدولة",
@@ -1189,6 +1194,127 @@
     "success": {
       "title": "تم إرسال طلب الانضمام!",
       "subtitle": "سنراجع طلبك ونرد عليك خلال يومي عمل.",
+      "backHome": "العودة للرئيسية"
+    }
+  },
+  "projectRequest": {
+    "meta": {
+      "title": "طلب مشروع",
+      "description": "اشرح فكرة تطبيقك أو منصتك في نموذج قصير، ويتواصل معك خبير من {brand} خلال يوم عمل لتحديد المتطلبات قبل أي عرض سعر."
+    },
+    "hero": {
+      "eyebrow": "طلب مشروع",
+      "title": "اشرح فكرتك،<br></br>ونحدّد معك المتطلبات.",
+      "subtitle": "نبدأ بفهم فكرتك بدقة، ثم نقدّم لك تقديرًا واضحًا. املأ النموذج، ويتواصل معك خبير خلال يوم عمل."
+    },
+    "form": {
+      "label": "نموذج طلب مشروع",
+      "submit": "أرسل الطلب",
+      "submitting": "جارٍ الإرسال…",
+      "errorToast": "لم نتمكن من إرسال طلبك الآن. تأكد من اتصالك وحاول مرة أخرى، أو راسلنا على الواتساب."
+    },
+    "productType": {
+      "title": "ما نوع المنتج؟",
+      "options": {
+        "mobileApp": {
+          "title": "تطبيق جوال",
+          "caption": "iOS وAndroid"
+        },
+        "webPlatform": {
+          "title": "منصة ويب",
+          "caption": "بوابة أو نظام"
+        },
+        "appDashboard": {
+          "title": "تطبيق + لوحة تحكم",
+          "caption": "مثل Bareeq X"
+        },
+        "ecommerce": {
+          "title": "متجر إلكتروني",
+          "caption": "بيع ودفع"
+        }
+      }
+    },
+    "features": {
+      "title": "ما الذي يجب أن يفعله المنتج؟",
+      "options": {
+        "adminDashboard": "لوحة تحكم للإدارة",
+        "multiLanguage": "تعدد اللغات",
+        "reviews": "تقييمات العملاء",
+        "inAppChat": "محادثة داخل التطبيق",
+        "erpIntegration": "ربط بنظام ERP",
+        "otpLogin": "تسجيل دخول برمز OTP",
+        "onlinePayment": "دفع إلكتروني",
+        "maps": "خرائط ومواقع",
+        "booking": "حجز مواعيد",
+        "pushNotifications": "إشعارات فورية"
+      }
+    },
+    "users": {
+      "title": "من سيستخدمه؟",
+      "options": {
+        "customer": "العميل",
+        "provider": "المندوب أو مقدّم الخدمة",
+        "admin": "الإدارة (لوحة تحكم)"
+      }
+    },
+    "launch": {
+      "title": "السوق والتوقيت",
+      "market": "سوق الإطلاق",
+      "markets": {
+        "egypt": "مصر",
+        "saudi": "السعودية",
+        "gulf": "الخليج"
+      },
+      "timing": "متى تريد الإطلاق؟",
+      "timings": {
+        "within3Months": "خلال 3 أشهر",
+        "threeToSixMonths": "3–6 أشهر",
+        "notSure": "غير محدد"
+      }
+    },
+    "idea": {
+      "title": "صف فكرتك",
+      "description": "صف المشكلة أو الفكرة بكلماتك",
+      "descriptionPlaceholder": "مثال: نريد تطبيقًا يحجز فيه العميل غسيل سيارته في موقعه، ويستلم المندوب الطلب…",
+      "attachment": "أرفق أي ملف يساعدنا: عرض، أو نموذج شاشات، أو مثال (اختياري)",
+      "attachmentHint": "PDF أو عرض أو مستند أو صور أو ZIP، حتى {maxSize} ميجابايت.",
+      "removeAttachment": "إزالة الملف"
+    },
+    "contact": {
+      "title": "بيانات التواصل",
+      "fullName": "الاسم",
+      "fullNamePlaceholder": "الاسم الكامل",
+      "companyName": "الشركة",
+      "companyNamePlaceholder": "اسم الشركة (إن وجد)",
+      "phone": "رقم الواتساب",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "name@company.com"
+    },
+    "afterSubmit": {
+      "title": "ماذا يحدث بعد الإرسال؟",
+      "steps": {
+        "review": {
+          "title": "مراجعة الطلب",
+          "text": "يقرأ خبير من قطاعك طلبك، ويتواصل معك خلال يوم عمل."
+        },
+        "requirementsSession": {
+          "title": "جلسة تحديد المتطلبات",
+          "text": "جلسة مجانية مع خبير ومطوّر نحدد فيها الواجهات والأدوار والتكاملات."
+        },
+        "documentAndQuote": {
+          "title": "وثيقة متطلبات، ثم عرض سعر",
+          "text": "الرقم يأتي بعد أن نتفق على المطلوب بالتفصيل، لا قبله."
+        }
+      },
+      "proof": "بهذه الطريقة بنينا Bareeq X وأطلقناه",
+      "bookSession": "أو احجز جلسة تشخيص مجانية مباشرة",
+      "privacyNote": "بإرسال الطلب، توافق على <link>سياسة الخصوصية</link>. لن نشارك بياناتك مع أي طرف."
+    },
+    "success": {
+      "title": "وصلنا طلبك!",
+      "subtitle": "يقرأ خبير من قطاعك طلبك، ويتواصل معك على الواتساب خلال يوم عمل لتحديد موعد جلسة المتطلبات.",
+      "productType": "نوع المنتج",
+      "launch": "الإطلاق",
       "backHome": "العودة للرئيسية"
     }
   },
