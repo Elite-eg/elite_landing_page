@@ -1,4 +1,4 @@
-import { ROUTES } from "./constants";
+import { ROUTES } from "./routes";
 
 /**
  * The sectors Albiruni ships ready templates for, in display order (solutions page, sector cards, pricing, add-ons
@@ -13,7 +13,7 @@ export const DEFAULT_SECTOR: SectorKey = "distribution";
 /** Query key of the solutions page for the sector shown (`/solutions?sector=fieldSales`). */
 export const SECTOR_QUERY_KEY = "sector";
 
-const isSectorKey = (value: unknown): value is SectorKey => SECTOR_KEYS.includes(value as SectorKey);
+export const isSectorKey = (value: unknown): value is SectorKey => SECTOR_KEYS.includes(value as SectorKey);
 
 /** The sector named in a URL query value; the default one when missing or unknown. */
 export const parseSector = (value: string | null | undefined): SectorKey => (isSectorKey(value) ? value : DEFAULT_SECTOR);

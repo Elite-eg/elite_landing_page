@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/app/components/shared/Container";
 import { getAddonPurchases } from "@/app/services/addons/addonsService";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { toAppLocale } from "@/lib/locale";
 import { buildPageMetadata } from "@/lib/metadata";
 import { MyPurchasesEmpty } from "./components/MyPurchasesEmpty";

@@ -9,7 +9,7 @@ import {
   FiSmartphone,
   FiZap,
 } from "react-icons/fi";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 
 /** "Two experiences" section: the hero's "Take a tour" button scrolls to it. */
 export const PLATFORM_EXPERIENCES_ID = "experiences";

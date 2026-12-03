@@ -31,6 +31,8 @@ export interface BaseInputFieldProps {
   icon?: ReactNode;
   /** Visually hide the label (it stays available to screen readers). */
   hideLabel?: boolean;
+  /** A link at the end of the label row, e.g. "Forgot your password?" (sign-in). */
+  labelAside?: ReactNode;
   className?: string;
   inputClassName?: string;
   /**
@@ -77,6 +79,7 @@ export const InputField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Inp
       hintTone,
       icon,
       hideLabel = false,
+      labelAside,
       className,
       inputClassName,
       onClear,
@@ -174,11 +177,22 @@ export const InputField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Inp
       );
     }
 
+    const labelElement = (
+      <label htmlFor={inputId} className={cn(FIELD_LABEL_CLASSES, hideLabel && "sr-only", labelAside && "mb-0")}>
+        {label}
+      </label>
+    );
+
     return (
       <div className={cn("w-full", className)}>
-        <label htmlFor={inputId} className={cn(FIELD_LABEL_CLASSES, hideLabel && "sr-only")}>
-          {label}
-        </label>
+        {labelAside ? (
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            {labelElement}
+            {labelAside}
+          </div>
+        ) : (
+          labelElement
+        )}
 
         {control}
 

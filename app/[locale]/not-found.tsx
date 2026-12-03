@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { FiArrowRight, FiHelpCircle, FiHome } from "react-icons/fi";
 import { Link } from "@/i18n/navigation";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 
 /** Localized tab title; overrides the layout's "index, follow" so 404s carry a single noindex signal. */
 export async function generateMetadata(): Promise<Metadata> {

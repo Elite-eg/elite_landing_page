@@ -101,7 +101,12 @@
       "current": "{country} · {symbol}",
       "currentWithCurrency": "{country} · {currency} ({symbol})"
     },
-    "utilityNav": "Quick links"
+    "utilityNav": "Quick links",
+    "accountMenu": {
+      "label": "My account",
+      "invoices": "Invoices",
+      "subDomains": "Sub-domains"
+    }
   },
   "booking": {
     "meta": {
@@ -665,7 +670,22 @@
     "officeNameRequired": "Enter your office name.",
     "cityChoiceRequired": "Choose your city.",
     "clientCountRequired": "Choose your approximate number of clients.",
-    "officeTypeRequired": "Choose your office type."
+    "officeTypeRequired": "Choose your office type.",
+    "productTypeRequired": "Choose the type of product.",
+    "usersRequired": "Choose who will use the product (at least one).",
+    "ideaRequired": "Describe your idea or the problem you want to solve.",
+    "attachmentTooLarge": "The file is larger than {maxSize} MB. Choose a smaller file.",
+    "attachmentTypeInvalid": "This file type isn't supported. Attach a PDF, presentation, document, image or ZIP.",
+    "identifierRequired": "Enter your email or mobile number.",
+    "identifierInvalid": "Enter a valid email, like name@company.com, or a mobile number.",
+    "passwordRequired": "Enter your password.",
+    "credentialsInvalid": "The email, number or password is wrong. Check them and try again.",
+    "accountNotFound": "No account uses this number. Check it, or start a free trial.",
+    "accountExists": "An account already uses this email or mobile number. Sign in instead.",
+    "codeRequired": "Enter the code we sent you.",
+    "codeIncomplete": "Enter every digit of the code.",
+    "codeInvalid": "The code is wrong. Check it and try again, or ask for a new one.",
+    "sectorRequired": "Choose your sector."
   },
   "phoneField": {
     "countryCode": "Country code",
@@ -1189,6 +1209,127 @@
     "success": {
       "title": "Application sent!",
       "subtitle": "We'll review your application and reply within two business days.",
+      "backHome": "Back to home"
+    }
+  },
+  "projectRequest": {
+    "meta": {
+      "title": "Request a project",
+      "description": "Describe your app or platform idea in a short form. An expert from {brand} contacts you within one business day to define the requirements before any quote."
+    },
+    "hero": {
+      "eyebrow": "Project request",
+      "title": "Describe your idea, and we define the requirements with you.",
+      "subtitle": "We start by understanding your idea precisely, then give you a clear estimate. Fill in the form, and an expert contacts you within one business day."
+    },
+    "form": {
+      "label": "Project request form",
+      "submit": "Send the request",
+      "submitting": "Sending…",
+      "errorToast": "We couldn't send your request right now. Check your connection and try again, or message us on WhatsApp."
+    },
+    "productType": {
+      "title": "What kind of product?",
+      "options": {
+        "mobileApp": {
+          "title": "Mobile app",
+          "caption": "iOS and Android"
+        },
+        "webPlatform": {
+          "title": "Web platform",
+          "caption": "A portal or a system"
+        },
+        "appDashboard": {
+          "title": "App + dashboard",
+          "caption": "Like Bareeq X"
+        },
+        "ecommerce": {
+          "title": "Online store",
+          "caption": "Selling and payments"
+        }
+      }
+    },
+    "features": {
+      "title": "What should the product do?",
+      "options": {
+        "adminDashboard": "Admin dashboard",
+        "multiLanguage": "Multiple languages",
+        "reviews": "Customer reviews",
+        "inAppChat": "In-app chat",
+        "erpIntegration": "ERP integration",
+        "otpLogin": "OTP sign-in",
+        "onlinePayment": "Online payment",
+        "maps": "Maps and locations",
+        "booking": "Appointment booking",
+        "pushNotifications": "Push notifications"
+      }
+    },
+    "users": {
+      "title": "Who will use it?",
+      "options": {
+        "customer": "Customers",
+        "provider": "Field agents or service providers",
+        "admin": "Management (dashboard)"
+      }
+    },
+    "launch": {
+      "title": "Market and timing",
+      "market": "Launch market",
+      "markets": {
+        "egypt": "Egypt",
+        "saudi": "Saudi Arabia",
+        "gulf": "Gulf"
+      },
+      "timing": "When do you want to launch?",
+      "timings": {
+        "within3Months": "Within 3 months",
+        "threeToSixMonths": "3–6 months",
+        "notSure": "Not sure yet"
+      }
+    },
+    "idea": {
+      "title": "Describe your idea",
+      "description": "Describe the problem or the idea in your own words",
+      "descriptionPlaceholder": "Example: we want an app where customers book a car wash at their location, and an agent picks up the order…",
+      "attachment": "Attach any file that helps us: a deck, screen mockups or an example (optional)",
+      "attachmentHint": "PDF, presentation, document, image or ZIP, up to {maxSize} MB.",
+      "removeAttachment": "Remove file"
+    },
+    "contact": {
+      "title": "Contact details",
+      "fullName": "Name",
+      "fullNamePlaceholder": "Full name",
+      "companyName": "Company",
+      "companyNamePlaceholder": "Company name (if any)",
+      "phone": "WhatsApp number",
+      "email": "Email",
+      "emailPlaceholder": "name@company.com"
+    },
+    "afterSubmit": {
+      "title": "What happens after you send it?",
+      "steps": {
+        "review": {
+          "title": "We review your request",
+          "text": "An expert from your sector reads your request and contacts you within one business day."
+        },
+        "requirementsSession": {
+          "title": "Requirements session",
+          "text": "A free session with an expert and a developer to define the screens, roles and integrations."
+        },
+        "documentAndQuote": {
+          "title": "A requirements document, then a quote",
+          "text": "The number comes after we agree on the details, not before."
+        }
+      },
+      "proof": "This is how we built and launched Bareeq X",
+      "bookSession": "Or book a free diagnostic session directly",
+      "privacyNote": "By sending the request, you agree to our <link>privacy policy</link>. We never share your data with anyone."
+    },
+    "success": {
+      "title": "Request received!",
+      "subtitle": "An expert from your sector reads your request and contacts you on WhatsApp within one business day to schedule the requirements session.",
+      "productType": "Product type",
+      "launch": "Launch",
       "backHome": "Back to home"
     }
   },
@@ -2923,5 +3064,148 @@
       "title": "{brand} | Enterprise Software Solutions & Builders Community",
       "description": "We help companies build custom software, web and mobile apps, ERP systems, AI automation, and foster a thriving tech community."
     }
+  },
+  "auth": {
+    "errorToast": "We couldn't reach the server. Check your connection and try again.",
+    "verify": {
+      "codeLabel": "Verification code",
+      "sentTo": "We sent a {length}-digit code {channel, select, sms {by SMS} other {on WhatsApp}} to {phone}.",
+      "resendIn": "Resend the code in {time}",
+      "resend": "Resend the code",
+      "changeNumber": "Change the number",
+      "switchChannel": "Didn't get the code? We can <switch>send it {channel, select, sms {on WhatsApp} other {by SMS}}</switch> instead.",
+      "resentToast": "We sent a new code {channel, select, sms {by SMS} other {on WhatsApp}}.",
+      "submitting": "Checking the code…"
+    },
+    "signOut": "Sign out",
+    "signedOutToast": "You're signed out."
+  },
+  "login": {
+    "meta": {
+      "title": "Sign in",
+      "description": "Sign in to your company's Albiruni account."
+    },
+    "password": {
+      "title": "Sign in to Albiruni",
+      "subtitle": "Sign in to your company account.",
+      "identifier": "Email or mobile number",
+      "identifierPlaceholder": "name@company.com",
+      "password": "Password",
+      "forgotPassword": "Forgot your password?",
+      "forgotPasswordMessage": "Hello, I forgot the password of my Albiruni account. Can you help me sign in?",
+      "submit": "Sign in",
+      "submitting": "Signing in…"
+    },
+    "code": {
+      "title": "Sign in with a code",
+      "subtitle": "Enter your account's mobile number and we'll send a {length}-digit code to it on WhatsApp.",
+      "phone": "Mobile number",
+      "submit": "Send me the code",
+      "submitting": "Sending the code…"
+    },
+    "verify": {
+      "title": "Enter the code",
+      "submit": "Sign in"
+    },
+    "or": "or",
+    "useCode": "Sign in with a code on your phone",
+    "usePassword": "Sign in with your password",
+    "noAccount": "Don't have an account? Start a free trial",
+    "signedInToast": "You're signed in."
+  },
+  "trial": {
+    "meta": {
+      "title": "Start your free trial",
+      "description": "Try Albiruni free for {days, plural, one {# day} other {# days}} with every Business plan feature and sample data for your sector. No bank card needed."
+    },
+    "steps": {
+      "label": "Free trial steps",
+      "account": "Create account",
+      "verify": "Confirm mobile",
+      "setup": "Set up account",
+      "done": "done"
+    },
+    "form": {
+      "title": "Start your free trial",
+      "subtitle": "{days, plural, one {# day} other {# days}} with every Business plan feature. No bank card needed.",
+      "company": "Company name",
+      "companyPlaceholder": "e.g. Al Nour Distribution",
+      "name": "Your name",
+      "namePlaceholder": "Full name",
+      "phone": "Mobile number",
+      "phoneHint": "We'll send you a confirmation code on WhatsApp or by SMS.",
+      "email": "Work email",
+      "emailPlaceholder": "name@company.com",
+      "country": "Country",
+      "sector": "Sector",
+      "submit": "Create my account and start the trial",
+      "submitting": "Creating your account…",
+      "privacyNote": "By creating an account, you agree to the <terms>terms and conditions</terms> and the <privacy>privacy policy</privacy>.",
+      "haveAccount": "Have an account? Sign in"
+    },
+    "benefits": {
+      "title": "What you get",
+      "items": {
+        "fullPlan": "{days, plural, one {# day} other {# days}} with every Business plan feature",
+        "sampleData": "Sample data ready for your sector",
+        "apps": "The sales rep app and the manager dashboard",
+        "expert": "An operations expert who answers your questions"
+      },
+      "note": "After the trial, choose your plan, or the account stops on its own with no charge."
+    },
+    "verify": {
+      "title": "Confirm your mobile number",
+      "submit": "Confirm"
+    },
+    "setup": {
+      "title": "Setting up your trial account…",
+      "readyTitle": "Your trial account is ready",
+      "text": "It takes less than a minute. We're adding sample data for the {sector} sector, so you can try the system on a real case.",
+      "readyText": "Everything is set up with sample data. Open your dashboard and start trying it.",
+      "progressLabel": "Account setup progress",
+      "tasks": {
+        "company": "Creating the {company} account",
+        "team": "Adding {reps, plural, one {# sample sales rep} other {# sample sales reps}} and a manager",
+        "catalog": "Loading {items, plural, one {# item} other {# items}} and {customers, plural, one {# customer} other {# customers}}",
+        "routes": "Setting up routes and collections",
+        "dashboard": "Setting up the KPI dashboard"
+      },
+      "taskStates": {
+        "done": "done",
+        "running": "in progress",
+        "waiting": "waiting"
+      },
+      "note": "You can delete the sample data in one click when you start with your own.",
+      "dashboard": "Go to your dashboard"
+    }
+  },
+  "profile": {
+    "meta": {
+      "title": "My account",
+      "description": "Your Albiruni account."
+    },
+    "invoices": {
+      "meta": {
+        "title": "Invoices",
+        "description": "Your Albiruni subscription invoices."
+      }
+    },
+    "subDomains": {
+      "meta": {
+        "title": "Sub-domains",
+        "description": "Your Albiruni systems, each on its own sub-domain."
+      }
+    }
+  },
+  "forbidden": {
+    "meta": {
+      "title": "Sign in to continue",
+      "description": "This page is part of your Albiruni account."
+    },
+    "eyebrow": "Account area",
+    "title": "Sign in to open this page",
+    "text": "This page is part of your Albiruni account. Sign in to continue where you were going, or go back to the home page.",
+    "signIn": "Sign in",
+    "home": "Back to home"
   }
 }

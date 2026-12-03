@@ -199,7 +199,7 @@ const RULES = [
   {
     id: "routes/hardcoded-href",
     re: /\bhref=["']\/[^"']*["']/g,
-    hint: "internal route literal: use ROUTES from lib/constants",
+    hint: "internal route literal: use ROUTES from lib/routes",
   },
   {
     id: "motion/reduced-motion",

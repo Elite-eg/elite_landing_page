@@ -1,7 +1,8 @@
 import { useLocale, useTranslations } from "next-intl";
 import { FiCalendar, FiCheck } from "react-icons/fi";
 import { Button } from "@/app/components/shared/Button";
-import { ROUTES, type AppLocale } from "@/lib/constants";
+import { type AppLocale } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import type { CountryCode } from "@/lib/countries";
 import { SAMPLE_ORDER, getOrderTotals } from "../data/checkoutData";
 import { formatMoney } from "../utils/formatMoney";

@@ -219,6 +219,25 @@ export const heightTransition: Transition = { duration: 0.4, ease: EASE_SMOOTH }
 export const layoutTransition: Transition = { layout: { duration: 0.4, ease: EASE_SMOOTH } };
 
 /**
+ * Rows of an opening dropdown menu (header account menu): each drops in a moment after the one above it.
+ * Use with `custom={index}`, initial="hidden" animate="visible" (they replay each time the menu opens).
+ */
+export const menuItemReveal: Variants = {
+  hidden: { opacity: 0, y: -6 },
+  visible: (index: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.28, ease: EASE_SMOOTH, delay: 0.04 + index * 0.05 },
+  }),
+};
+
+/**
+ * A progress bar's fill moving to its new value (`animate={{ scaleX: share }}`, origin at the track's start), e.g.
+ * the free trial's account setup.
+ */
+export const progressTransition: Transition = { duration: 0.6, ease: EASE_SMOOTH };
+
+/**
  * Choice controls (ChoiceChips, CheckboxField): a check mark pops in with a slight overshoot and leaves quickly.
  * Use with <AnimatePresence>: initial="hidden" animate="visible" exit="hidden".
  */

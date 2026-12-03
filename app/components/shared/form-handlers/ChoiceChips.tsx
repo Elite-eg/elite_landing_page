@@ -16,6 +16,8 @@ interface BaseChoiceChipsProps {
   /** Already-translated error message. */
   error?: string;
   disabled?: boolean;
+  /** Visually hide the label (it stays available to screen readers), e.g. when a visible heading already asks the question. */
+  hideLabel?: boolean;
   className?: string;
 }
 
@@ -50,7 +52,7 @@ const PILL_STYLE = { borderRadius: 9999 };
  * )} />
  */
 export function ChoiceChips(props: ChoiceChipsProps) {
-  const { label, options, error, disabled, className } = props;
+  const { label, options, error, disabled, hideLabel = false, className } = props;
   const labelId = useId();
   const groupId = useId();
   const fillId = useId();
@@ -73,7 +75,7 @@ export function ChoiceChips(props: ChoiceChipsProps) {
 
   return (
     <div className={cn("w-full", className)}>
-      <p id={labelId} className={FIELD_LABEL_CLASSES}>
+      <p id={labelId} className={cn(FIELD_LABEL_CLASSES, hideLabel && "sr-only")}>
         {label}
       </p>
 

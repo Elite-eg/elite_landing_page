@@ -15,7 +15,8 @@ import { InputField } from "@/app/components/shared/form-handlers/InputField";
 import { SelectField } from "@/app/components/shared/form-handlers/SelectField";
 import { usePhoneField } from "@/app/components/shared/form-handlers/usePhoneField";
 import { Link } from "@/i18n/navigation";
-import { API_ENDPOINTS, ROUTES } from "@/lib/constants";
+import { API_ENDPOINTS } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { internationalPhone } from "@/lib/phone";
 import { CLIENT_COUNT_RANGES, OFFICE_TYPES, PARTNER_CITIES, PARTNER_TERMS_HREF } from "../data/partnersData";
 import {

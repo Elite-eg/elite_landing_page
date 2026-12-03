@@ -7,7 +7,8 @@ import { Container } from "@/app/components/shared/Container";
 import { Reveal } from "@/app/components/shared/Reveal";
 import { RevealGroup } from "@/app/components/shared/RevealGroup";
 import { SectionHeading } from "@/app/components/shared/SectionHeading";
-import { COMPANY_INFO, EMAIL_URL, ROUTES, WHATSAPP_DISPLAY_PHONE, WHATSAPP_URL, telUrl } from "@/lib/constants";
+import { COMPANY_INFO, EMAIL_URL, WHATSAPP_DISPLAY_PHONE, WHATSAPP_URL, telUrl } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { SUPPORT_CHANNELS, type SupportChannel } from "../data/knowledgeBaseData";
 
 interface ChannelContent {

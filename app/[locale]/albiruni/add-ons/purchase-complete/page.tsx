@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/app/components/shared/Container";
 import { getAddonPurchase } from "@/app/services/addons/addonsService";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { toAppLocale } from "@/lib/locale";
 import { buildPageMetadata } from "@/lib/metadata";
 import { PurchaseCompleteHeader } from "./components/PurchaseCompleteHeader";

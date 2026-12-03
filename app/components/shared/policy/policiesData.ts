@@ -1,4 +1,4 @@
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 
 /** Keys map to `policies.<key>` in messages. Add a policy here + its copy to get a new policy page. */
 export type PolicyKey = "sla" | "refund";

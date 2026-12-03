@@ -1,11 +1,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useTrialHref } from "@/app/components/shared/auth/useTrialHref";
 import { Button } from "@/app/components/shared/Button";
 import { planByKey } from "../data/pricingData";
 import { usePlanPrice } from "../hooks/usePlanPrice";
 import { usePricingConfig } from "../hooks/usePricingConfig";
-import { trialHref } from "../utils/trialHref";
+import { trialQuery } from "../utils/trialQuery";
 
 /**
  * Navy summary beside the apps title (Figma "Cart summary"): the chosen plan, its price, the apps it covers
@@ -16,6 +17,7 @@ export function CartSummary() {
   const config = usePricingConfig();
   const formatPrice = usePlanPrice();
   const price = formatPrice(config.plan);
+  const trialHref = useTrialHref(trialQuery(config));
 
   return (
     <aside
@@ -33,7 +35,7 @@ export function CartSummary() {
         </p>
       </div>
 
-      <Button variant="secondary" size="sm" href={trialHref(config)}>
+      <Button variant="secondary" size="sm" href={trialHref}>
         {t("apps.cart.start")}
       </Button>
     </aside>

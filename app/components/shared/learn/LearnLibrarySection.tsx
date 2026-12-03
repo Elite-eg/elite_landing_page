@@ -3,7 +3,7 @@ import { Container } from "@/app/components/shared/Container";
 import { Reveal } from "@/app/components/shared/Reveal";
 import { RevealGroup } from "@/app/components/shared/RevealGroup";
 import { SectionHeading } from "@/app/components/shared/SectionHeading";
-import { LEARN_NAV_ITEMS } from "@/lib/constants";
+import { LEARN_NAV_ITEMS } from "@/lib/routes";
 import { LearnLibraryCard } from "./LearnLibraryCard";
 
 export interface LearnLibrarySectionProps {

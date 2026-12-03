@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { FOOTER_NAV_GROUPS } from "@/lib/constants";
+import { FOOTER_NAV_GROUPS } from "@/lib/routes";
 import { Container } from "../Container";
 import { Reveal } from "../Reveal";
 import { RevealGroup } from "../RevealGroup";
@@ -19,7 +19,7 @@ export function Footer() {
           </Reveal>
 
           <nav aria-label={t("navLabel")} className="lg:col-span-8">
-            <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3">
               {FOOTER_NAV_GROUPS.map((group) => (
                 <Reveal key={group.key} inGroup>
                   <FooterNavColumn group={group} />

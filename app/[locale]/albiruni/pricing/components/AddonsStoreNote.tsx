@@ -1,6 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/app/components/shared/Button";
-import { COMPANY_INFO, ROUTES, type AppLocale } from "@/lib/constants";
+import { COMPANY_INFO, type AppLocale } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 
 /** Warm note under the apps (Figma "Add-ons link"): a missing feature → browse the add-ons store. */
 export function AddonsStoreNote() {

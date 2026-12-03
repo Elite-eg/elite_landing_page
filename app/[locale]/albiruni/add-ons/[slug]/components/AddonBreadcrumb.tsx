@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { FiChevronRight } from "react-icons/fi";
 import { Link } from "@/i18n/navigation";
 import { addonsStoreHref, type AddonCategory } from "@/lib/addons";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 
 export interface AddonBreadcrumbProps {
   category: AddonCategory;

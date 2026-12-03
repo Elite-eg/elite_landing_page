@@ -29,7 +29,7 @@ import {
   LuStore,
   LuWallet,
 } from "react-icons/lu";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 
 /*
  * Home page (Figma v4 "Home · الرئيسية", node 14:25 in the copy). Keys, icons, links and config only: the copy
@@ -52,8 +52,8 @@ export interface HeroPath {
 
 /** "Where do you start?" cards. */
 export const HERO_PATHS: readonly HeroPath[] = [
-  { key: "company", icon: LuBuilding2, href: ROUTES.albiruni.trial, featured: true },
-  { key: "appIdea", icon: LuLightbulb, href: ROUTES.contact },
+  { key: "company", icon: LuBuilding2, href: ROUTES.register, featured: true },
+  { key: "appIdea", icon: LuLightbulb, href: ROUTES.projectRequest },
 ];
 
 /* ── Team ────────────────────────────────────────────────────────────────────────────────── */
@@ -183,9 +183,9 @@ export interface NextStep {
 
 /** Three offers, then three PDF guides. The orange card is the section's main action. */
 export const NEXT_STEPS: readonly NextStep[] = [
-  { key: "projectRequest", icon: LuCalculator, href: ROUTES.contact, featured: true },
+  { key: "projectRequest", icon: LuCalculator, href: ROUTES.projectRequest, featured: true },
   { key: "diagnosticSession", icon: FiCalendar, href: ROUTES.bookSession },
-  { key: "trial", icon: FiTrendingUp, href: ROUTES.albiruni.trial },
+  { key: "trial", icon: FiTrendingUp, href: ROUTES.register },
   { key: "serviceAppGuide", icon: LuFileDown, href: ROUTES.learn.serviceAppGuide },
   { key: "collectionsGuide", icon: LuFileDown, href: ROUTES.learn.collections },
   { key: "eInvoicingGuide", icon: LuFileDown, href: ROUTES.learn.eInvoicing },

@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import type { FooterNavGroup } from "@/lib/constants";
+import type { FooterNavGroup } from "@/lib/routes";
 import { FooterLink } from "./FooterLink";
 
 export interface FooterNavColumnProps {

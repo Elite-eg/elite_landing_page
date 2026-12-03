@@ -1,7 +1,8 @@
 import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { LOCALE_COOKIE, routing } from "@/i18n/routing";
-import { ROUTES, type AppLocale } from "@/lib/constants";
+import { SESSION_COOKIE, type AppLocale } from "@/lib/constants";
+import { NEXT_QUERY_KEY, ROUTES, forbiddenHref, isProtectedPath, safeNextPath } from "@/lib/routes";
 
 const intlMiddleware = createMiddleware({ ...routing, localeDetection: false });
 
@@ -26,12 +27,33 @@ export default function middleware(request: NextRequest) {
     return redirectTo(request, `/${firstSegment}${ROUTES.home}`);
   }
 
+  // Signed-in-only routes (`isProtected: true` in lib/routes.ts), checked before any page renders.
+  const path = `/${segments.slice(1).join("/")}`;
+  const isSignedIn = Boolean(request.cookies.get(SESSION_COOKIE)?.value);
+
+  if (!isSignedIn && isProtectedPath(path)) {
+    // Remember where the visitor was going: the forbidden page's "Sign in" brings them back there.
+    return redirectTo(request, `/${firstSegment}${forbiddenHref(`${path}${request.nextUrl.search}`)}`);
+  }
+
+  if (isSignedIn && path === ROUTES.forbidden) {
+    // Already signed in (e.g. came back to the forbidden page): open the page they wanted, else their account.
+    const next = safeNextPath(request.nextUrl.searchParams.get(NEXT_QUERY_KEY)) ?? ROUTES.account.profile;
+    return redirectTo(request, `/${firstSegment}${next}`, { keepQuery: false });
+  }
+
   return intlMiddleware(request);
 }
 
-function redirectTo(request: NextRequest, pathname: string) {
+/**
+ * Redirect to a same-site location ("/ar/forbidden?next=…"). Its own query wins; without one the request's query is
+ * kept (locale redirects), unless `keepQuery` is false.
+ */
+function redirectTo(request: NextRequest, location: string, { keepQuery = true } = {}) {
+  const target = new URL(location, request.url);
   const url = request.nextUrl.clone();
-  url.pathname = pathname;
+  url.pathname = target.pathname;
+  if (target.search || !keepQuery) url.search = target.search;
   return NextResponse.redirect(url);
 }
 

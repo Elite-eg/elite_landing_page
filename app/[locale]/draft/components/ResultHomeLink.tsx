@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/app/components/shared/Button";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 
 /** Small "back to home" link under each result screen. */
 export function ResultHomeLink() {

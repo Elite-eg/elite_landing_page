@@ -2,7 +2,8 @@ import { useTranslations } from "next-intl";
 import { FaWhatsapp } from "react-icons/fa6";
 import { FiArrowRight } from "react-icons/fi";
 import { CtaBanner } from "@/app/components/shared/cta/CtaBanner";
-import { ROUTES, WHATSAPP_URL } from "@/lib/constants";
+import { WHATSAPP_URL } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 
 /** Closing banner: book a free session (main action) or chat on WhatsApp. */
 export function BareeqCta() {

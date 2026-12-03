@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { FiBriefcase, FiSend } from "react-icons/fi";
-import { JOBS_OPEN_POSITIONS_HREF, ROUTES } from "@/lib/constants";
+import { JOBS_OPEN_POSITIONS_HREF, ROUTES } from "@/lib/routes";
 import { CtaBanner } from "./CtaBanner";
 
 /** "Join the team" closing banner. Drop it at the end of any page. */

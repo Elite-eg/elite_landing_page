@@ -1,4 +1,5 @@
-import { ROUTES, type AgentKey } from "@/lib/constants";
+import { type AgentKey } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 
 /** Anchors the hero buttons scroll to. */
 export const OUR_AGENT_ID = "our-agent";

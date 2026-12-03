@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { FiHome } from "react-icons/fi";
 import { Button } from "@/app/components/shared/Button";
 import { SuccessPanel } from "@/app/components/shared/SuccessPanel";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import type { MeetingType } from "../data/bookingData";
 
 export interface SuccessStepProps {

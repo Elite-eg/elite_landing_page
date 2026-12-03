@@ -3,7 +3,7 @@
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 import { FiChevronDown } from "react-icons/fi";
-import type { MegaMenu } from "@/lib/constants";
+import type { MegaMenu } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { MegaMenuPromo } from "./MegaMenuPromo";
 import { MegaMenuSection } from "./MegaMenuSection";

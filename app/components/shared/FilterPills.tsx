@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { layoutTransition } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
-export type FilterPillsSize = "sm" | "md" | "segmented" | "glass";
+export type FilterPillsSize = "sm" | "md" | "segmented" | "inset" | "glass";
 
 export interface FilterPillsProps<T extends string> {
   options: readonly T[];
@@ -19,9 +19,13 @@ export interface FilterPillsProps<T extends string> {
   /**
    * "sm" = filter beside a section title (jobs), "md" = bordered pills under a hero (projects),
    * "segmented" = borderless pills inside one white bordered track (pricing billing toggle),
+   * "inset" = rounded-rectangle segments in a grey track, full width on phones (a question inside a white form card:
+   * project request launch market and timing),
    * "glass" = translucent bordered pills on navy with an orange indicator (solutions hero sector tabs).
    */
   size?: FilterPillsSize;
+  /** E.g. while the form holding the question is sending. */
+  disabled?: boolean;
 }
 
 const SIZE_CLASSES: Record<FilterPillsSize, { group: string; pill: string; indicator: string }> = {
@@ -32,6 +36,11 @@ const SIZE_CLASSES: Record<FilterPillsSize, { group: string; pill: string; indic
     group: "inline-flex gap-1 rounded-full border border-edge bg-surface p-1",
     pill: "whitespace-nowrap bg-transparent px-[1.125rem] py-2 hover:bg-surface-alt",
     indicator: "inset-0",
+  },
+  inset: {
+    group: "flex w-full gap-1 rounded-xl bg-surface-alt p-1 sm:inline-flex sm:w-auto",
+    pill: "flex-1 rounded-lg bg-transparent px-2 py-2 text-center leading-snug hover:bg-surface-muted sm:flex-none sm:whitespace-nowrap sm:px-3.5",
+    indicator: "inset-0 rounded-lg",
   },
   /** On navy: white labels on a faint white fill; the chosen pill turns orange (covers the border too). */
   glass: {
@@ -53,17 +62,18 @@ export function FilterPills<T extends string>({
   getLabel,
   label,
   size = "sm",
+  disabled,
 }: FilterPillsProps<T>) {
   const indicatorId = useId();
 
   return (
-    <RadioGroup value={value} onChange={onChange} aria-label={label} className={cn("isolate", SIZE_CLASSES[size].group)}>
+    <RadioGroup value={value} onChange={onChange} disabled={disabled} aria-label={label} className={cn("isolate", SIZE_CLASSES[size].group)}>
       {options.map((option) => (
         <Radio
           key={option}
           value={option}
           className={cn(
-            "relative cursor-pointer rounded-full bg-surface-alt text-caption font-medium text-ink-700 transition-colors duration-150 hover:bg-surface-muted hover:text-primary data-[checked]:text-surface data-[checked]:delay-100",
+            "relative cursor-pointer rounded-full bg-surface-alt data-[disabled]:cursor-not-allowed data-[disabled]:opacity-60 text-caption font-medium text-ink-700 transition-colors duration-150 hover:bg-surface-muted hover:text-primary data-[checked]:text-surface data-[checked]:delay-100",
             SIZE_CLASSES[size].pill
           )}
         >

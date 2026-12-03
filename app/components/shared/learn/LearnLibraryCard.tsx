@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { FiArrowRight } from "react-icons/fi";
 import { CARD_HOVER_CLASSES } from "@/app/components/shared/cardStyles";
 import { StretchedLink } from "@/app/components/shared/StretchedLink";
-import type { NavItem } from "@/lib/constants";
+import type { NavItem } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 export interface LearnLibraryCardProps {

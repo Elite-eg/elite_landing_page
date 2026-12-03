@@ -8,6 +8,8 @@ import { SubmitButton } from "./SubmitButton";
 export interface FormLayoutProps {
   /** Visible title at the top of the card; also names the form for screen readers. */
   title: string;
+  /** "h1" when the card is the page's main content (sign-in, free-trial steps); "h2" by default. */
+  titleAs?: "h1" | "h2";
   /** Optional line under the title (e.g. when we reply). */
   subtitle?: string;
   onSubmit: FormEventHandler<HTMLFormElement>;
@@ -28,6 +30,7 @@ export interface FormLayoutProps {
  */
 export function FormLayout({
   title,
+  titleAs: Title = "h2",
   subtitle,
   onSubmit,
   submitLabel,
@@ -48,14 +51,19 @@ export function FormLayout({
       noValidate
       aria-labelledby={titleId}
     >
-      <h2 id={titleId} className="text-h3 font-bold text-body">
+      <Title id={titleId} className="text-h3 font-bold text-body">
         {title}
-      </h2>
+      </Title>
       {subtitle && <p className="mt-1.5 text-caption text-content">{subtitle}</p>}
 
       <div className="mt-[1.125rem] grid gap-[1.125rem] sm:grid-cols-2">{children}</div>
 
-      <SubmitButton isLoading={isSubmitting} pendingLabel={submittingLabel} className="mt-[1.125rem]">
+      {/* Full width, so a label longer than a phone's card wraps onto a second line instead of running out of the button. */}
+      <SubmitButton
+        isLoading={isSubmitting}
+        pendingLabel={submittingLabel}
+        className="mt-[1.125rem] whitespace-normal py-3 text-center"
+      >
         {submitLabel}
       </SubmitButton>
 

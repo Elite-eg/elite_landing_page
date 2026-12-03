@@ -3,7 +3,7 @@ import { Container } from "@/app/components/shared/Container";
 import { Reveal } from "@/app/components/shared/Reveal";
 import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { Link } from "@/i18n/navigation";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { MORE_PLATFORM_APPS } from "../data/homeData";
 import { lineBreak } from "../utils/richText";

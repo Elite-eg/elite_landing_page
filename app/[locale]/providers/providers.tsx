@@ -15,6 +15,8 @@ interface ProvidersProps {
   messages: AbstractIntlMessages;
   /** Visitor country found by the root layout; later changes go through the store (useCountry). */
   country: CountryCode;
+  /** The request carried the session cookie; later sign-ins go through the store (useSession). */
+  signedIn: boolean;
 }
 
 export default function Providers({
@@ -22,8 +24,9 @@ export default function Providers({
   locale,
   messages,
   country,
+  signedIn,
 }: ProvidersProps) {
-  const [store] = useState(() => makeStore(country));
+  const [store] = useState(() => makeStore(country, signedIn));
 
   return (
     <Provider store={store}>

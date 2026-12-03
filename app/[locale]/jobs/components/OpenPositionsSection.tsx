@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Container } from "@/app/components/shared/Container";
 import { Reveal } from "@/app/components/shared/Reveal";
 import { SectionHeading } from "@/app/components/shared/SectionHeading";
-import { JOBS_OPEN_POSITIONS_ID } from "@/lib/constants";
+import { JOBS_OPEN_POSITIONS_ID } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { OPEN_JOB_POSITIONS, type JobOpening } from "../data/jobsData";
 import { JobApplyModal } from "./JobApplyModal";

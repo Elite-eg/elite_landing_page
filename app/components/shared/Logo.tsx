@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { COMPANY_INFO, ROUTES, type AppLocale } from "@/lib/constants";
+import { COMPANY_INFO, type AppLocale } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 export interface LogoProps {

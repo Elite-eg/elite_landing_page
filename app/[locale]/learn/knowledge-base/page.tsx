@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { LearnLibrarySection } from "@/app/components/shared/learn/LearnLibrarySection";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { toAppLocale } from "@/lib/locale";
 import { buildPageMetadata } from "@/lib/metadata";
 import { KnowledgeBaseExplorer } from "./components/KnowledgeBaseExplorer";
