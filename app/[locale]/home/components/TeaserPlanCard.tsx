@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { useTrialHref } from "@/app/components/shared/auth/useTrialHref";
 import { Badge } from "@/app/components/shared/Badge";
 import { Button } from "@/app/components/shared/Button";
 import { CARD_HOVER_CLASSES } from "@/app/components/shared/cardStyles";
@@ -10,7 +11,7 @@ import { ROUTES, type AppLocale } from "@/lib/constants";
 import { intlLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 import { isPricedPlan, planMonthlyPrice, type PricingPlan, type SectorKey } from "../../albiruni/pricing/data/pricingData";
-import { trialHref } from "../../albiruni/pricing/utils/trialHref";
+import { trialQuery } from "../../albiruni/pricing/utils/trialQuery";
 import { TEASER_PLAN_FEATURES } from "../data/homeData";
 
 export interface TeaserPlanCardProps {
@@ -31,11 +32,14 @@ export function TeaserPlanCard({ plan, sector }: TeaserPlanCardProps) {
   const locale = useLocale() as AppLocale;
   const { country } = useCountry();
   const { key, featured = false } = plan;
+  const trialHref = useTrialHref(
+    isPricedPlan(key) ? trialQuery({ plan: key, sector, billing: "yearly", apps: [] }) : undefined
+  );
 
   const action = !isPricedPlan(key)
     ? { href: ROUTES.contact, variant: "outline" as const }
     : featured
-      ? { href: trialHref({ plan: key, sector, billing: "yearly", apps: [] }), variant: "secondary" as const }
+      ? { href: trialHref, variant: "secondary" as const }
       : { href: ROUTES.albiruni.pricing, variant: "outline" as const };
 
   return (

@@ -670,7 +670,17 @@
     "usersRequired": "Choose who will use the product (at least one).",
     "ideaRequired": "Describe your idea or the problem you want to solve.",
     "attachmentTooLarge": "The file is larger than {maxSize} MB. Choose a smaller file.",
-    "attachmentTypeInvalid": "This file type isn't supported. Attach a PDF, presentation, document, image or ZIP."
+    "attachmentTypeInvalid": "This file type isn't supported. Attach a PDF, presentation, document, image or ZIP.",
+    "identifierRequired": "Enter your email or mobile number.",
+    "identifierInvalid": "Enter a valid email, like name@company.com, or a mobile number.",
+    "passwordRequired": "Enter your password.",
+    "credentialsInvalid": "The email, number or password is wrong. Check them and try again.",
+    "accountNotFound": "No account uses this number. Check it, or start a free trial.",
+    "accountExists": "An account already uses this email or mobile number. Sign in instead.",
+    "codeRequired": "Enter the code we sent you.",
+    "codeIncomplete": "Enter every digit of the code.",
+    "codeInvalid": "The code is wrong. Check it and try again, or ask for a new one.",
+    "sectorRequired": "Choose your sector."
   },
   "phoneField": {
     "countryCode": "Country code",
@@ -3049,5 +3059,125 @@
       "title": "{brand} | Enterprise Software Solutions & Builders Community",
       "description": "We help companies build custom software, web and mobile apps, ERP systems, AI automation, and foster a thriving tech community."
     }
+  },
+  "auth": {
+    "errorToast": "We couldn't reach the server. Check your connection and try again.",
+    "verify": {
+      "codeLabel": "Verification code",
+      "sentTo": "We sent a {length}-digit code {channel, select, sms {by SMS} other {on WhatsApp}} to {phone}.",
+      "resendIn": "Resend the code in {time}",
+      "resend": "Resend the code",
+      "changeNumber": "Change the number",
+      "switchChannel": "Didn't get the code? We can <switch>send it {channel, select, sms {on WhatsApp} other {by SMS}}</switch> instead.",
+      "resentToast": "We sent a new code {channel, select, sms {by SMS} other {on WhatsApp}}.",
+      "submitting": "Checking the code…"
+    }
+  },
+  "login": {
+    "meta": {
+      "title": "Sign in",
+      "description": "Sign in to your company's Albiruni account."
+    },
+    "password": {
+      "title": "Sign in to Albiruni",
+      "subtitle": "Sign in to your company account.",
+      "identifier": "Email or mobile number",
+      "identifierPlaceholder": "name@company.com",
+      "password": "Password",
+      "forgotPassword": "Forgot your password?",
+      "forgotPasswordMessage": "Hello, I forgot the password of my Albiruni account. Can you help me sign in?",
+      "submit": "Sign in",
+      "submitting": "Signing in…"
+    },
+    "code": {
+      "title": "Sign in with a code",
+      "subtitle": "Enter your account's mobile number and we'll send a {length}-digit code to it on WhatsApp.",
+      "phone": "Mobile number",
+      "submit": "Send me the code",
+      "submitting": "Sending the code…"
+    },
+    "verify": {
+      "title": "Enter the code",
+      "submit": "Sign in"
+    },
+    "or": "or",
+    "useCode": "Sign in with a code on your phone",
+    "usePassword": "Sign in with your password",
+    "noAccount": "Don't have an account? Start a free trial",
+    "signedInToast": "You're signed in."
+  },
+  "trial": {
+    "meta": {
+      "title": "Start your free trial",
+      "description": "Try Albiruni free for {days, plural, one {# day} other {# days}} with every Business plan feature and sample data for your sector. No bank card needed."
+    },
+    "steps": {
+      "label": "Free trial steps",
+      "account": "Create account",
+      "verify": "Confirm mobile",
+      "setup": "Set up account",
+      "done": "done"
+    },
+    "form": {
+      "title": "Start your free trial",
+      "subtitle": "{days, plural, one {# day} other {# days}} with every Business plan feature. No bank card needed.",
+      "company": "Company name",
+      "companyPlaceholder": "e.g. Al Nour Distribution",
+      "name": "Your name",
+      "namePlaceholder": "Full name",
+      "phone": "Mobile number",
+      "phoneHint": "We'll send you a confirmation code on WhatsApp or by SMS.",
+      "email": "Work email",
+      "emailPlaceholder": "name@company.com",
+      "country": "Country",
+      "sector": "Sector",
+      "submit": "Create my account and start the trial",
+      "submitting": "Creating your account…",
+      "privacyNote": "By creating an account, you agree to the <terms>terms and conditions</terms> and the <privacy>privacy policy</privacy>.",
+      "haveAccount": "Have an account? Sign in"
+    },
+    "benefits": {
+      "title": "What you get",
+      "items": {
+        "fullPlan": "{days, plural, one {# day} other {# days}} with every Business plan feature",
+        "sampleData": "Sample data ready for your sector",
+        "apps": "The sales rep app and the manager dashboard",
+        "expert": "An operations expert who answers your questions"
+      },
+      "note": "After the trial, choose your plan, or the account stops on its own with no charge."
+    },
+    "verify": {
+      "title": "Confirm your mobile number",
+      "submit": "Confirm"
+    },
+    "setup": {
+      "title": "Setting up your trial account…",
+      "readyTitle": "Your trial account is ready",
+      "text": "It takes less than a minute. We're adding sample data for the {sector} sector, so you can try the system on a real case.",
+      "readyText": "Everything is set up with sample data. Open your dashboard and start trying it.",
+      "progressLabel": "Account setup progress",
+      "tasks": {
+        "company": "Creating the {company} account",
+        "team": "Adding {reps, plural, one {# sample sales rep} other {# sample sales reps}} and a manager",
+        "catalog": "Loading {items, plural, one {# item} other {# items}} and {customers, plural, one {# customer} other {# customers}}",
+        "routes": "Setting up routes and collections",
+        "dashboard": "Setting up the KPI dashboard"
+      },
+      "taskStates": {
+        "done": "done",
+        "running": "in progress",
+        "waiting": "waiting"
+      },
+      "note": "You can delete the sample data in one click when you start with your own.",
+      "dashboard": "Go to your dashboard"
+    }
+  },
+  "profile": {
+    "meta": {
+      "title": "My account",
+      "description": "Your Albiruni account."
+    },
+    "signOut": "Sign out",
+    "signedOutToast": "You're signed out."
   }
 }

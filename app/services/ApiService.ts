@@ -1,5 +1,6 @@
 import axios from "axios";
 import { routing } from "@/i18n/routing";
+import { readSessionToken } from "./auth/authSession";
 import { log } from "./logger";
 
 /**
@@ -17,7 +18,7 @@ const isDev = process.env.NODE_ENV !== "production";
 
 ApiService.interceptors.request.use((config) => {
   if (typeof window !== "undefined") {
-    const token = localStorage.getItem("token");
+    const token = readSessionToken();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }

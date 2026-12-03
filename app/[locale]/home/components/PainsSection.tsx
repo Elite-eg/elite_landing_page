@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { FiArrowRight } from "react-icons/fi";
+import { TrialButton } from "@/app/components/shared/auth/TrialButton";
 import { Button } from "@/app/components/shared/Button";
 import { Container } from "@/app/components/shared/Container";
 import { Reveal } from "@/app/components/shared/Reveal";
@@ -40,9 +41,9 @@ export function PainsSection() {
         </RevealGroup>
 
         <Reveal className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-          <Button href={ROUTES.albiruni.trial} variant="secondary" icon={<FiArrowRight />} flipIconInRtl>
+          <TrialButton variant="secondary" icon={<FiArrowRight />} flipIconInRtl>
             {t("trial")}
-          </Button>
+          </TrialButton>
           <Button
             href={ROUTES.bookSession}
             variant="text"

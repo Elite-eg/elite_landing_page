@@ -72,6 +72,13 @@ export const COMPANY_MAP_URL = `https://www.google.com/maps/search/?api=1&query=
 /** TBD: invite link of the Albiruni customers' WhatsApp group. Until the owner provides it, a chat with the company. */
 export const COMMUNITY_WHATSAPP_GROUP_URL = WHATSAPP_URL;
 
+/**
+ * Cookie holding the signed-in customer's session token (app/services/auth/authSession.ts). A cookie, not
+ * localStorage, so the server can tell a signed-in visitor (free-trial links open the account) and, later, the
+ * Albiruni sub-domains can share it (TBD: the cookie's `domain`).
+ */
+export const SESSION_COOKIE = "session_token";
+
 /** Site-wide media. Project images (photos, logos) live with their project in `lib/projects.ts`. */
 export const MEDIA = {
   /** Default Open Graph image (lib/metadata.ts). */
@@ -120,6 +127,8 @@ export const ROUTES = {
   agents: "/agents",
   community: "/community",
   login: "/login",
+  register: "/register",
+  profile: "/profile",
   /** Solutions by sector; `?sector=<key>` opens a sector's workday (`solutionsSectorHref` in lib/sectors.ts). */
   solutions: "/solutions",
   projects: {
@@ -136,7 +145,6 @@ export const ROUTES = {
     /** Where the checkout returns the customer after buying an add-on, with `?order=<order number>`. */
     addonPurchaseComplete: "/albiruni/add-ons/purchase-complete",
     myPurchases: "/albiruni/add-ons/my-purchases",
-    trial: "/albiruni/free-trial",
   },
   learn: {
     collections: "/learn/collections-guide",
@@ -253,7 +261,7 @@ export const PRODUCTS_MEGA_MENU: MegaMenu = {
   promo: {
     titleKey: "megaMenu.productsPromo.title",
     textKey: "megaMenu.productsPromo.text",
-    cta: { labelKey: "megaMenu.productsPromo.cta", href: ROUTES.albiruni.trial },
+    cta: { labelKey: "megaMenu.productsPromo.cta", href: ROUTES.register },
   },
 };
 
@@ -294,7 +302,7 @@ export const FOOTER_NAV_GROUPS: readonly FooterNavGroup[] = [
       { labelKey: "albiruniItems.platform", href: ROUTES.albiruni.platform },
       { labelKey: "albiruniItems.pricing", href: ROUTES.albiruni.pricing },
       { labelKey: "albiruniItems.addons", href: ROUTES.albiruni.addons },
-      { labelKey: "albiruniItems.trial", href: ROUTES.albiruni.trial },
+      { labelKey: "albiruniItems.trial", href: ROUTES.register },
     ],
   },
   { key: "learn", items: LEARN_NAV_ITEMS },

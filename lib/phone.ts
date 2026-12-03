@@ -137,3 +137,22 @@ export function caretAfterDigits(formatted: string, count: number): number {
 /** Number to send: dial code + national number ("11 2299 9933" → "+20 1122999933"). */
 export const internationalPhone = (code: CountryCode, nationalNumber: string) =>
   `${countryByCode(code).dialCode} ${digitsOf(nationalNumber)}`;
+
+/** Digits of a number left readable once a code was sent to it: the first two and the last four. */
+const UNMASKED_LEAD = 2;
+const UNMASKED_TAIL = 4;
+
+/**
+ * A number a code was sent to, as shown to the visitor ("+20 1022994567" → "+20 10 •••• 4567"): grouped per country,
+ * middle digits hidden. Unknown formats come back as given.
+ */
+export function maskedInternationalPhone(international: string): string {
+  const parsed = splitInternationalNumber(international);
+  if (!parsed) return international;
+
+  const { code, national } = parsed;
+  const masked = [...national]
+    .map((digit, index) => (index < UNMASKED_LEAD || index >= national.length - UNMASKED_TAIL ? digit : "•"))
+    .join("");
+  return `${countryByCode(code).dialCode} ${groupDigits(masked, MOBILE_FORMATS[code].groups)}`;
+}

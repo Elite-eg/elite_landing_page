@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { AccountAwareLink } from "../auth/AccountAwareLink";
 
 export interface FooterLinkProps {
   href: string;
@@ -13,8 +13,8 @@ export interface FooterLinkProps {
 }
 
 /**
- * Footer text link. Internal paths ("/...") go through the locale-aware Link;
- * everything else (tel:, mailto:, other sites) is a plain anchor.
+ * Footer text link. Internal paths ("/...") go through the locale-aware `AccountAwareLink` (the free-trial link opens
+ * the account for a signed-in customer); everything else (tel:, mailto:, other sites) is a plain anchor.
  */
 export function FooterLink({ href, external = false, nudge = true, className, children }: FooterLinkProps) {
   const classes = cn(
@@ -36,8 +36,8 @@ export function FooterLink({ href, external = false, nudge = true, className, ch
   }
 
   return (
-    <Link href={href} className={classes}>
+    <AccountAwareLink href={href} className={classes}>
       {children}
-    </Link>
+    </AccountAwareLink>
   );
 }

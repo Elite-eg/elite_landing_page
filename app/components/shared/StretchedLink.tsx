@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { AccountAwareLink } from "./auth/AccountAwareLink";
 
 export interface StretchedLinkProps {
   href: string;
@@ -14,7 +14,8 @@ export interface StretchedLinkProps {
 /**
  * A link whose ::after stretches over the nearest positioned card, so the whole card is one click target; the focus
  * ring is drawn around the card. Put it on the card's title or action text (community tiles, home cards).
- * Internal paths go through i18n navigation, external ones open in a new tab.
+ * Internal paths go through i18n navigation (`AccountAwareLink`: a free-trial card opens the account for a signed-in
+ * customer), external ones open in a new tab.
  */
 export function StretchedLink({ href, external = false, className, children, ...rest }: StretchedLinkProps) {
   const classes = cn(
@@ -27,8 +28,8 @@ export function StretchedLink({ href, external = false, className, children, ...
       {children}
     </a>
   ) : (
-    <Link href={href} className={classes} {...rest}>
+    <AccountAwareLink href={href} className={classes} {...rest}>
       {children}
-    </Link>
+    </AccountAwareLink>
   );
 }

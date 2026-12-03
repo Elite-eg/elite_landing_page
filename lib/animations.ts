@@ -219,6 +219,12 @@ export const heightTransition: Transition = { duration: 0.4, ease: EASE_SMOOTH }
 export const layoutTransition: Transition = { layout: { duration: 0.4, ease: EASE_SMOOTH } };
 
 /**
+ * A progress bar's fill moving to its new value (`animate={{ scaleX: share }}`, origin at the track's start), e.g.
+ * the free trial's account setup.
+ */
+export const progressTransition: Transition = { duration: 0.6, ease: EASE_SMOOTH };
+
+/**
  * Choice controls (ChoiceChips, CheckboxField): a check mark pops in with a slight overshoot and leaves quickly.
  * Use with <AnimatePresence>: initial="hidden" animate="visible" exit="hidden".
  */

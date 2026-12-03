@@ -3,6 +3,8 @@
 import { useClose } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 import { FiArrowRight } from "react-icons/fi";
+import { useSession } from "@/app/store/useSession";
+import { listHref } from "@/lib/auth";
 import type { MegaMenuPromo as MegaMenuPromoData } from "@/lib/constants";
 import { Button } from "../Button";
 
@@ -10,10 +12,14 @@ export interface MegaMenuPromoProps {
   promo: MegaMenuPromoData;
 }
 
-/** Dark navy card at the end of a mega menu with a single orange text CTA. */
+/**
+ * Dark navy card at the end of a mega menu with a single orange text CTA. A free-trial CTA opens the account for a
+ * signed-in customer (`listHref`).
+ */
 export function MegaMenuPromo({ promo }: MegaMenuPromoProps) {
   const t = useTranslations("nav");
   const close = useClose();
+  const { isSignedIn } = useSession();
 
   return (
     <div className="group/promo relative flex h-full flex-col overflow-hidden rounded-xl bg-gradient-to-br from-navy-900 to-navy-950 p-5">
@@ -24,7 +30,7 @@ export function MegaMenuPromo({ promo }: MegaMenuPromoProps) {
       <p className="relative font-heading text-body-lg font-bold leading-snug text-surface">{t(promo.titleKey)}</p>
       <p className="relative mt-2 text-xs leading-relaxed text-content-dark">{t(promo.textKey)}</p>
       <Button
-        href={promo.cta.href}
+        href={listHref(promo.cta.href, isSignedIn)}
         onClick={close}
         variant="text"
         size="sm"

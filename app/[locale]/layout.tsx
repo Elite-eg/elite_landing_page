@@ -18,6 +18,7 @@ import { COMPANY_INFO } from "@/lib/constants";
 import { toAppLocale } from "@/lib/locale";
 import { DEFAULT_OG_IMAGE, OG_LOCALES, SITE_KEYWORDS, SITE_URL } from "@/lib/metadata";
 import { visitorCountry } from "@/lib/visitorCountry";
+import { hasSession } from "@/app/services/auth/serverSession";
 
 /** Headings (Display / H2 / H3). */
 const alexandria = Alexandria({
@@ -131,6 +132,7 @@ export default async function LocaleLayout({
   }
   const messages: AbstractIntlMessages = await getMessages({ locale });
   const country = await visitorCountry();
+  const signedIn = await hasSession();
 
   return (
     <html
@@ -139,7 +141,7 @@ export default async function LocaleLayout({
       className={`${alexandria.variable} ${readexPro.variable} ${poppins.variable} overflow-x-hidden max-w-full w-full`}
     >
       <body className="font-sans flex min-h-screen flex-col overflow-x-hidden max-w-full w-full relative">
-        <Providers locale={locale} messages={messages} country={country.code}>
+        <Providers locale={locale} messages={messages} country={country.code} signedIn={signedIn}>
           {!country.known && <CountryAutoDetect />}
           <Header />
           <main

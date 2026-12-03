@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { FiArrowRight, FiPlayCircle } from "react-icons/fi";
+import { TrialButton } from "@/app/components/shared/auth/TrialButton";
 import { Button } from "@/app/components/shared/Button";
 import { Container } from "@/app/components/shared/Container";
 import { Reveal } from "@/app/components/shared/Reveal";
@@ -30,9 +31,9 @@ export function AlbiruniSection() {
         </RevealGroup>
 
         <Reveal className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Button href={ROUTES.albiruni.trial} variant="secondary" size="lg" icon={<FiPlayCircle />} iconPosition="start">
+          <TrialButton variant="secondary" size="lg" icon={<FiPlayCircle />} iconPosition="start">
             {t("primaryCta")}
-          </Button>
+          </TrialButton>
           <Button href={ROUTES.albiruni.platform} variant="outline" size="lg" icon={<FiArrowRight />} flipIconInRtl>
             {t("secondaryCta")}
           </Button>
