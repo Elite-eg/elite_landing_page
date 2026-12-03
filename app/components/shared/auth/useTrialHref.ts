@@ -1,7 +1,7 @@
 "use client";
 
 import { useSession } from "@/app/store/useSession";
-import { trialHref } from "@/lib/auth";
+import { trialHref } from "@/lib/routes";
 
 /**
  * Where this visitor's "14-day free trial" link leads (`trialHref`): their account when signed in, else the sign-up

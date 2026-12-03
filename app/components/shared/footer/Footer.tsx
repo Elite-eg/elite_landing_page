@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { FOOTER_NAV_GROUPS } from "@/lib/constants";
+import { FOOTER_NAV_GROUPS } from "@/lib/routes";
 import { Container } from "../Container";
 import { Reveal } from "../Reveal";
 import { RevealGroup } from "../RevealGroup";

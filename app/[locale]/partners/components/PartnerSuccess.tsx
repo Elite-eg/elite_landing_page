@@ -4,7 +4,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { FiHome } from "react-icons/fi";
 import { Button } from "@/app/components/shared/Button";
 import { SuccessPanel } from "@/app/components/shared/SuccessPanel";
-import { ROUTES, type AppLocale } from "@/lib/constants";
+import { type AppLocale } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { countryByCode } from "@/lib/countries";
 import type { SentPartnerApplication } from "../data/partnerSchema";
 

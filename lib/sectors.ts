@@ -1,4 +1,4 @@
-import { ROUTES } from "./constants";
+import { ROUTES } from "./routes";
 
 /**
  * The sectors Albiruni ships ready templates for, in display order (solutions page, sector cards, pricing, add-ons

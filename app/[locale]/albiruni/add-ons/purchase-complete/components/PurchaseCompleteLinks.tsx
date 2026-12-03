@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/app/components/shared/Button";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 
 /** Where to go next (Figma "Links"): My purchases and back to the store, as orange text links. */
 export function PurchaseCompleteLinks() {

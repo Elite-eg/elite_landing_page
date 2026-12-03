@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { FiArrowRight } from "react-icons/fi";
-import { ROUTES, WHATSAPP_URL } from "@/lib/constants";
+import { WHATSAPP_URL } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { CtaBanner } from "./CtaBanner";
 
 /** "Start with a free diagnostic session" closing banner: book the session (main action) or chat on WhatsApp. */

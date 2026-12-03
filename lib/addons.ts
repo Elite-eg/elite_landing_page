@@ -1,4 +1,5 @@
-import { ROUTES, type AppLocale } from "./constants";
+import { type AppLocale } from "./constants";
+import { ROUTES } from "./routes";
 import type { CountryCode, PaymentMethodKey } from "./countries";
 import { SECTOR_KEYS, type SectorKey } from "./sectors";
 

@@ -5,7 +5,7 @@ import { FiHome } from "react-icons/fi";
 import { Button } from "@/app/components/shared/Button";
 import { FormCard } from "@/app/components/shared/form-handlers/FormCard";
 import { SuccessPanel } from "@/app/components/shared/SuccessPanel";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import type { SentProjectRequest } from "../data/projectRequestSchema";
 
 export interface ProjectRequestSuccessProps {

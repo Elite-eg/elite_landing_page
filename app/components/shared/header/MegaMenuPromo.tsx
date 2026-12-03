@@ -4,8 +4,7 @@ import { useClose } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 import { FiArrowRight } from "react-icons/fi";
 import { useSession } from "@/app/store/useSession";
-import { listHref } from "@/lib/auth";
-import type { MegaMenuPromo as MegaMenuPromoData } from "@/lib/constants";
+import { listHref, type MegaMenuPromo as MegaMenuPromoData } from "@/lib/routes";
 import { Button } from "../Button";
 
 export interface MegaMenuPromoProps {

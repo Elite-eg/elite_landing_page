@@ -1,4 +1,4 @@
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import type { CountryCode } from "@/lib/countries";
 import { planMonthlyPrice, type PricedPlanKey } from "../../albiruni/pricing/data/pricingData";
 

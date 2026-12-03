@@ -3,7 +3,7 @@
 import { PopoverGroup } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 import { FiArrowRight, FiMenu } from "react-icons/fi";
-import { HEADER_CTA, NAV_LINKS } from "@/lib/constants";
+import { HEADER_CTA, NAV_LINKS } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { Button } from "../Button";
 import { Container } from "../Container";

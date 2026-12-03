@@ -101,7 +101,12 @@
       "current": "{country} · {symbol}",
       "currentWithCurrency": "{country} · {currency} ({symbol})"
     },
-    "utilityNav": "روابط سريعة"
+    "utilityNav": "روابط سريعة",
+    "accountMenu": {
+      "label": "حسابي",
+      "invoices": "الفواتير",
+      "subDomains": "النطاقات الفرعية"
+    }
   },
   "booking": {
     "meta": {
@@ -3071,7 +3076,9 @@
       "switchChannel": "لم يصلك الرمز؟ يمكننا <switch>إرساله {channel, select, sms {على واتساب} other {برسالة SMS}}</switch> بدلاً من {channel, select, sms {SMS} other {واتساب}}.",
       "resentToast": "أرسلنا رمزاً جديداً {channel, select, sms {برسالة SMS} other {على واتساب}}.",
       "submitting": "جارٍ التحقق من الرمز…"
-    }
+    },
+    "signOut": "تسجيل الخروج",
+    "signedOutToast": "تم تسجيل خروجك."
   },
   "login": {
     "meta": {
@@ -3177,7 +3184,28 @@
       "title": "حسابي",
       "description": "حسابك في البيروني."
     },
-    "signOut": "تسجيل الخروج",
-    "signedOutToast": "تم تسجيل خروجك."
+    "invoices": {
+      "meta": {
+        "title": "الفواتير",
+        "description": "فواتير اشتراكك في البيروني."
+      }
+    },
+    "subDomains": {
+      "meta": {
+        "title": "النطاقات الفرعية",
+        "description": "أنظمتك في البيروني، لكل نظام نطاقه الفرعي."
+      }
+    }
+  },
+  "forbidden": {
+    "meta": {
+      "title": "سجّل الدخول للمتابعة",
+      "description": "هذه الصفحة جزء من حسابك في البيروني."
+    },
+    "eyebrow": "منطقة الحساب",
+    "title": "سجّل الدخول لفتح هذه الصفحة",
+    "text": "هذه الصفحة جزء من حسابك في البيروني. سجّل الدخول لتكمل إلى حيث كنت متجهاً، أو عد إلى الصفحة الرئيسية.",
+    "signIn": "تسجيل الدخول",
+    "home": "العودة إلى الرئيسية"
   }
 }

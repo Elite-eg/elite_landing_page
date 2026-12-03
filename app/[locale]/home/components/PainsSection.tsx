@@ -6,7 +6,7 @@ import { Container } from "@/app/components/shared/Container";
 import { Reveal } from "@/app/components/shared/Reveal";
 import { RevealGroup } from "@/app/components/shared/RevealGroup";
 import { SectionHeadingWithAside } from "@/app/components/shared/SectionHeadingWithAside";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { APP_SURFACES, PAIN_POINTS } from "../data/homeData";
 import { lineBreak } from "../utils/richText";
 import { PainCard } from "./PainCard";

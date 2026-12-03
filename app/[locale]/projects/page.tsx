@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { DiagnosticSessionCta } from "@/app/components/shared/cta/DiagnosticSessionCta";
-import { COMPANY_INFO, ROUTES } from "@/lib/constants";
+import { COMPANY_INFO } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { toAppLocale } from "@/lib/locale";
 import { buildPageMetadata } from "@/lib/metadata";
 import { ProjectsShowcase } from "./components/ProjectsShowcase";

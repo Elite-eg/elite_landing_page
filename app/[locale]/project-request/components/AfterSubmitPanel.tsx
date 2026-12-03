@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { FiCheck } from "react-icons/fi";
 import { SubmitButton } from "@/app/components/shared/form-handlers/SubmitButton";
 import { Link } from "@/i18n/navigation";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { AFTER_SUBMIT_STEPS } from "../data/projectRequestData";
 import { AfterSubmitStep } from "./AfterSubmitStep";
 

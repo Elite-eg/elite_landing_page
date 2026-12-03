@@ -3,7 +3,7 @@
 import { useClose } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type { NavItem } from "@/lib/constants";
+import type { NavItem } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { useActiveRoute } from "./useActiveRoute";
 

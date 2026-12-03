@@ -5,7 +5,7 @@ import { useReducedMotion } from "framer-motion";
 import { FiCheck } from "react-icons/fi";
 import { useTrialHref } from "@/app/components/shared/auth/useTrialHref";
 import { Button } from "@/app/components/shared/Button";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { PRICING_APPS_ID, isPricedPlan, type PricingPlan } from "../data/pricingData";
 import { usePricingConfig } from "../hooks/usePricingConfig";
 import { trialQuery } from "../utils/trialQuery";

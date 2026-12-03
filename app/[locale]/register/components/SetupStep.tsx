@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/app/components/shared/Button";
 import { FormCard } from "@/app/components/shared/form-handlers/FormCard";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import type { SectorKey } from "@/lib/sectors";
 import { SETUP_TASKS } from "../data/trialData";
 import { useSetupProgress } from "../hooks/useSetupProgress";
@@ -41,7 +41,7 @@ export function SetupStep({ companyName, sector }: SetupStepProps) {
       <p className="mt-5 rounded-xl bg-surface-alt px-4 py-3.5 text-caption leading-relaxed text-ink-700">{t("note")}</p>
 
       <Button
-        href={ROUTES.profile}
+        href={ROUTES.account.profile}
         variant={isReady ? "secondary" : "outline"}
         size="lg"
         fullWidth

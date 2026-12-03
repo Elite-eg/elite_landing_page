@@ -15,13 +15,18 @@ import { SignInAlternatives } from "./SignInAlternatives";
 /** password: P-04 as designed · code: the account's mobile number · verify: the code sent to it. */
 type SignInMode = "password" | "code" | "verify";
 
+interface SignInCardProps {
+  /** Page to open once signed in (a path without its locale); the account by default. */
+  next?: string;
+}
+
 /**
  * The sign-in card (Figma P-04): password sign-in, or a one-time code on the phone. The card's content swaps (fadeInUp
- * out, then in); changing the number from the code step keeps it typed. Either way ends in the account.
+ * out, then in); changing the number from the code step keeps it typed. Either way ends in `next` or the account.
  */
-export function SignInCard() {
+export function SignInCard({ next }: SignInCardProps) {
   const t = useTranslations("login");
-  const completeSignIn = useCompleteSignIn();
+  const completeSignIn = useCompleteSignIn(next);
   const [mode, setMode] = useState<SignInMode>("password");
   const [codeValues, setCodeValues] = useState<CodeSignInValues>(EMPTY_CODE_SIGN_IN);
   const [verification, setVerification] = useState<CodeVerification | null>(null);

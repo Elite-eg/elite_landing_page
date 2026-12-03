@@ -3,7 +3,7 @@
 import { useClose } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 import { FiArrowRight } from "react-icons/fi";
-import type { MegaMenuSection as MegaMenuSectionData } from "@/lib/constants";
+import type { MegaMenuSection as MegaMenuSectionData } from "@/lib/routes";
 import { Button } from "../Button";
 import { MegaMenuLink } from "./MegaMenuLink";
 

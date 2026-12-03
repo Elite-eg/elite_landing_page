@@ -14,7 +14,8 @@
  */
 import type { IconType } from "react-icons";
 import { FiBarChart2, FiMapPin, FiMonitor, FiSmartphone } from "react-icons/fi";
-import { ROUTES, type LocalizedText } from "./constants";
+import { type LocalizedText } from "./constants";
+import { ROUTES } from "./routes";
 
 /* ── Types ───────────────────────────────────────────────────────────────────────────────── */
 

@@ -1,4 +1,3 @@
-import { ROUTES } from "./constants";
 import type { CountryCode } from "./countries";
 import type { SectorKey } from "./sectors";
 
@@ -6,24 +5,6 @@ import type { SectorKey } from "./sectors";
  * Customer accounts: the shapes the sign-in and free-trial pages use, and what the auth service answers with
  * (`app/services/auth/authService.ts`). The backend's contract (TBD) must return the same shapes.
  */
-
-/**
- * Where a "14-day free trial" link leads: the customer's account when signed in (they open their Albiruni sub-domains
- * there), otherwise the sign-up, with the pricing page's choices (`query`) when given. In components use
- * `useTrialHref` (signed-in state from the store). The sign-in page's "Don't have an account?" link always opens the
- * sign-up instead: a signed-in customer may register another account.
- */
-export function trialHref(isSignedIn: boolean, query?: string): string {
-  if (isSignedIn) return ROUTES.profile;
-  return query ? `${ROUTES.register}?${query}` : ROUTES.register;
-}
-
-/**
- * A link from a data list (header menu, footer, home cards) as this visitor should get it: the free-trial entry
- * (`ROUTES.register`) follows `trialHref`; any other link is unchanged. In components use `useListHref`.
- */
-export const listHref = (href: string, isSignedIn: boolean): string =>
-  href === ROUTES.register ? trialHref(isSignedIn) : href;
 
 /** Digits of a one-time code. */
 export const CODE_LENGTH = 6;

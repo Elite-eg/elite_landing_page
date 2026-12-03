@@ -29,7 +29,7 @@ import {
   LuStore,
   LuWallet,
 } from "react-icons/lu";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 
 /*
  * Home page (Figma v4 "Home · الرئيسية", node 14:25 in the copy). Keys, icons, links and config only: the copy

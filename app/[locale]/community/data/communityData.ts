@@ -1,4 +1,5 @@
-import { COMMUNITY_WHATSAPP_GROUP_URL, ROUTES } from "@/lib/constants";
+import { COMMUNITY_WHATSAPP_GROUP_URL } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 
 /** Anchor of the upcoming events list (id set in EventsSection). */
 export const COMMUNITY_EVENTS_ID = "events";

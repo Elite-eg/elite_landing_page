@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
-import { COMPANY_INFO, LEGAL_NAV_ITEMS, type AppLocale } from "@/lib/constants";
+import { COMPANY_INFO, type AppLocale } from "@/lib/constants";
+import { LEGAL_NAV_ITEMS } from "@/lib/routes";
 import { FooterLink } from "./FooterLink";
 
 export function FooterBottomBar() {

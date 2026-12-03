@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { AuthSwitchLink } from "@/app/components/shared/auth/AuthSwitchLink";
 import { Button } from "@/app/components/shared/Button";
 import { fadeInUp } from "@/lib/animations";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { OrDivider } from "./OrDivider";
 
 interface SignInAlternativesProps {

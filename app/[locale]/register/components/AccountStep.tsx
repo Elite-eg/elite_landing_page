@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { AuthSwitchLink } from "@/app/components/shared/auth/AuthSwitchLink";
 import { FormCard } from "@/app/components/shared/form-handlers/FormCard";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { TrialBenefitsCard } from "./TrialBenefitsCard";
 import { TrialSignupForm, type TrialSignupFormProps } from "./TrialSignupForm";
 

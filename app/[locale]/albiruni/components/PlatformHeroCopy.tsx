@@ -7,7 +7,8 @@ import { Button } from "@/app/components/shared/Button";
 import { Container } from "@/app/components/shared/Container";
 import { Eyebrow } from "@/app/components/shared/Eyebrow";
 import { fadeInUp, heroStagger, heroTextReveal } from "@/lib/animations";
-import { COMPANY_INFO, ROUTES, type AppLocale } from "@/lib/constants";
+import { COMPANY_INFO, type AppLocale } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { PLATFORM_TOUR_HREF } from "../data/albiruniData";
 
 /** The page's one orchestrated motion moment: eyebrow → title → paragraph → buttons rise one after another. */

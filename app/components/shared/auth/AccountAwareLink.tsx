@@ -3,7 +3,7 @@
 import type { ComponentProps } from "react";
 import { useSession } from "@/app/store/useSession";
 import { Link } from "@/i18n/navigation";
-import { listHref } from "@/lib/auth";
+import { listHref } from "@/lib/routes";
 
 export type AccountAwareLinkProps = Omit<ComponentProps<typeof Link>, "href"> & { href: string };
 

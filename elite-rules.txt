@@ -170,7 +170,7 @@ Page and section names above are proposals based on the current nav. Confirm bef
 
 - **MUST** co-locate page-specific components in `<page>/components/` and page data in `<page>/data/`.
 - **MUST** put anything used by 2+ pages in `components/shared/`.
-- **MUST** keep company data, nav links, social links, and contact info in `lib/constants.ts` only.
+- **MUST** keep company data, social links, and contact info in `lib/constants.ts` only; routes, nav links and signed-in-only areas in `lib/routes.ts` only.
 - **NEVER** import from one page's `components/` into another page. Promote it to `shared` first.
 - One component per file. File name = component name in PascalCase. Route folders are kebab-case.
 
@@ -264,8 +264,8 @@ Page and section names above are proposals based on the current nav. Confirm bef
 
 | Component | Rule |
 |---|---|
-| `Header` / `MobileMenu` | Driven by `NAV_LINKS` in `lib/constants.ts`. Locale switcher included. "Contact Us" is the primary CTA |
-| `Footer` | Contact info, nav, and socials all from `lib/constants.ts` |
+| `Header` / `MobileMenu` | Driven by `NAV_LINKS` in `lib/routes.ts`. Locale switcher included. "Contact Us" is the primary CTA |
+| `Footer` | Contact info and socials from `lib/constants.ts`, nav from `lib/routes.ts` |
 | `PageHeader` | Reusable page hero banner with localized title + breadcrumb |
 | `SectionHeading` | The only way to render section titles |
 | `buttons.tsx` | `Button` variants (primary, secondary, outline, ghost). No one-off button styles |

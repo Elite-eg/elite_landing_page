@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo } from "react";
 import { usePathname } from "@/i18n/navigation";
-import { NAV_LINKS, ROUTES, type MegaMenu } from "@/lib/constants";
+import { NAV_LINKS, ROUTES, type MegaMenu } from "@/lib/routes";
 
 /** Every link of a mega menu: its items and its sections' "see all" links. */
 export const megaMenuHrefs = (menu: MegaMenu): string[] =>

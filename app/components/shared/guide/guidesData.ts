@@ -1,4 +1,4 @@
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 
 /** Keys map to `guides.<key>` in messages. Add a guide here + its copy to get a new landing page. */
 export type GuideKey = "collections" | "eInvoicing" | "serviceApp" | "installation";

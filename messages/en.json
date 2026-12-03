@@ -101,7 +101,12 @@
       "current": "{country} · {symbol}",
       "currentWithCurrency": "{country} · {currency} ({symbol})"
     },
-    "utilityNav": "Quick links"
+    "utilityNav": "Quick links",
+    "accountMenu": {
+      "label": "My account",
+      "invoices": "Invoices",
+      "subDomains": "Sub-domains"
+    }
   },
   "booking": {
     "meta": {
@@ -3071,7 +3076,9 @@
       "switchChannel": "Didn't get the code? We can <switch>send it {channel, select, sms {on WhatsApp} other {by SMS}}</switch> instead.",
       "resentToast": "We sent a new code {channel, select, sms {by SMS} other {on WhatsApp}}.",
       "submitting": "Checking the code…"
-    }
+    },
+    "signOut": "Sign out",
+    "signedOutToast": "You're signed out."
   },
   "login": {
     "meta": {
@@ -3177,7 +3184,28 @@
       "title": "My account",
       "description": "Your Albiruni account."
     },
-    "signOut": "Sign out",
-    "signedOutToast": "You're signed out."
+    "invoices": {
+      "meta": {
+        "title": "Invoices",
+        "description": "Your Albiruni subscription invoices."
+      }
+    },
+    "subDomains": {
+      "meta": {
+        "title": "Sub-domains",
+        "description": "Your Albiruni systems, each on its own sub-domain."
+      }
+    }
+  },
+  "forbidden": {
+    "meta": {
+      "title": "Sign in to continue",
+      "description": "This page is part of your Albiruni account."
+    },
+    "eyebrow": "Account area",
+    "title": "Sign in to open this page",
+    "text": "This page is part of your Albiruni account. Sign in to continue where you were going, or go back to the home page.",
+    "signIn": "Sign in",
+    "home": "Back to home"
   }
 }

@@ -3,7 +3,8 @@
 import { useTranslations } from "next-intl";
 import { Container } from "../Container";
 import { CountrySwitcher } from "../country/CountrySwitcher";
-import { HEADER_ACCOUNT_LINKS, HEADER_UTILITY_LINKS } from "@/lib/constants";
+import { HEADER_UTILITY_LINKS } from "@/lib/routes";
+import { HeaderAccountMenu } from "./HeaderAccountMenu";
 import { HeaderLanguageToggle } from "./HeaderLanguageToggle";
 import { HeaderTopBarLink } from "./HeaderTopBarLink";
 
@@ -22,13 +23,11 @@ export function HeaderTopBar() {
           ))}
         </nav>
 
-        {/* DOM order = reading order: country, language, login (right-to-left in Arabic). */}
+        {/* DOM order = reading order: country, language, account (right-to-left in Arabic). */}
         <div className="flex items-center gap-5">
           <CountrySwitcher className="text-surface" />
           <HeaderLanguageToggle className={LINK_CLASS} />
-          {HEADER_ACCOUNT_LINKS.map((item) => (
-            <HeaderTopBarLink key={item.href} item={item} className={LINK_CLASS} />
-          ))}
+          <HeaderAccountMenu className={LINK_CLASS} />
         </div>
       </Container>
     </div>

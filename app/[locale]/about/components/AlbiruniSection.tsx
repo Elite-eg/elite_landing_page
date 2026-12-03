@@ -6,7 +6,7 @@ import { Container } from "@/app/components/shared/Container";
 import { Reveal } from "@/app/components/shared/Reveal";
 import { RevealGroup } from "@/app/components/shared/RevealGroup";
 import { SectionHeading } from "@/app/components/shared/SectionHeading";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { ALBIRUNI_FEATURES } from "../data/aboutData";
 import { AlbiruniFeatureCard } from "./AlbiruniFeatureCard";
 

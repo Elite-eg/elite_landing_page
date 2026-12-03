@@ -5,7 +5,7 @@ import { Container } from "@/app/components/shared/Container";
 import { Reveal } from "@/app/components/shared/Reveal";
 import { RevealGroup } from "@/app/components/shared/RevealGroup";
 import { SectionHeadingWithAside } from "@/app/components/shared/SectionHeadingWithAside";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { HOME_PROJECTS, PROJECTS } from "@/lib/projects";
 import { HomeProjectCard } from "./HomeProjectCard";
 
