@@ -314,15 +314,15 @@ export const FOOTER_NAV_GROUPS: readonly FooterNavGroup[] = [
     ],
   },
   { key: "learn", items: LEARN_NAV_ITEMS },
-  {
-    key: "developers",
-    items: [
-      { labelKey: "developersItems.register", href: ROUTES.developers.register },
-      { labelKey: "developersItems.downloads", href: ROUTES.developers.downloads },
-      { labelKey: "developersItems.installation", href: ROUTES.developers.installation },
-      { labelKey: "developersItems.apiDocs", href: ROUTES.developers.apiDocs },
-    ],
-  },
+  // {
+  //   key: "developers",
+  //   items: [
+  //     { labelKey: "developersItems.register", href: ROUTES.developers.register },
+  //     { labelKey: "developersItems.downloads", href: ROUTES.developers.downloads },
+  //     { labelKey: "developersItems.installation", href: ROUTES.developers.installation },
+  //     { labelKey: "developersItems.apiDocs", href: ROUTES.developers.apiDocs },
+  //   ],
+  // },
   {
     key: "company",
     items: [
