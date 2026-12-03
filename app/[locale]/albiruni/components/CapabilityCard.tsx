@@ -8,7 +8,6 @@ export interface CapabilityCardProps {
   text: string;
 }
 
-/** White capability tile: orange icon tile, title and one line of detail. Hover: border and bigger shadow. */
 export function CapabilityCard({ icon: Icon, title, text }: CapabilityCardProps) {
   return (
     <article

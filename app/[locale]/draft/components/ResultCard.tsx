@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 
 interface ResultCardProps {
   icon: IconType;
-  /** "success" = green check (activated), "pending" = amber clock (awaiting payment). */
   tone: "success" | "pending";
   title: string;
   text: string;
@@ -20,7 +19,6 @@ const ICON_TONE = {
   pending: "bg-warning/15 text-warning",
 } as const;
 
-/** Centered outcome card for the final checkout step. */
 export function ResultCard({ icon: Icon, tone, title, text, children }: ResultCardProps) {
   return (
     <div className="mx-auto max-w-xl rounded-2xl border border-edge bg-surface p-6 text-center shadow-card sm:p-10">

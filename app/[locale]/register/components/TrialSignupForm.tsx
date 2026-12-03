@@ -1,75 +1,64 @@
 "use client";
 
-import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { startTrial } from "@/app/services/auth/authService";
 import { log } from "@/app/services/logger";
-import { useCountry } from "@/app/store/useCountry";
 import { ChoiceChips } from "@/app/components/shared/form-handlers/ChoiceChips";
-import { FORM_NOTE_LINK_CLASSES } from "@/app/components/shared/form-handlers/fieldStyles";
+import { formNoteLink } from "@/app/components/shared/form-handlers/formNoteLink";
 import { FormLayout } from "@/app/components/shared/form-handlers/FormLayout";
 import { InputField } from "@/app/components/shared/form-handlers/InputField";
 import { SelectField } from "@/app/components/shared/form-handlers/SelectField";
+import { useErrorText } from "@/app/components/shared/form-handlers/useErrorText";
+import { useFollowVisitorCountry } from "@/app/components/shared/form-handlers/useFollowVisitorCountry";
 import { usePhoneField } from "@/app/components/shared/form-handlers/usePhoneField";
-import { Link } from "@/i18n/navigation";
 import type { CodeVerification, TrialSignup } from "@/lib/auth";
-import { type AppLocale } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
-import { COUNTRIES } from "@/lib/countries";
-import { internationalPhone } from "@/lib/phone";
+import { countryOptions } from "@/lib/countries";
 import { SECTOR_KEYS, parseSector } from "@/lib/sectors";
 import { TRIAL_DAYS } from "../data/trialData";
 import { trialSignupSchema, type TrialSignupValues } from "../data/trialSignupSchema";
+import { useAppLocale } from "@/lib/locale";
 
 export interface TrialSignupFormProps {
-  /** The empty form, or what the visitor typed before (back from the code step to change the number). */
+  /** The empty form, or what was typed before (back from the code step to change the number). */
   defaultValues: TrialSignupValues;
   /** Follow the header's country switcher until a country is picked here (off when coming back). */
   followVisitorCountry: boolean;
-  /** The account was accepted and a code went to the number. */
   onCodeSent: (values: TrialSignupValues, verification: CodeVerification) => void;
 }
 
 /**
- * T-01 · Create account, in the shared form layout: company and name side by side, then mobile, work email, country
- * and sector. The phone code follows the Country field; the terms and privacy note sit under the button (the Figma's
- * consent checkbox, per the site-wide form rule).
+ * T-01 · Create account. The phone code follows the Country field. The Figma's consent checkbox is the terms and
+ * privacy note under the button (site-wide form rule).
  */
 export function TrialSignupForm({ defaultValues, followVisitorCountry, onCodeSent }: TrialSignupFormProps) {
   const t = useTranslations("trial.form");
   const tAuth = useTranslations("auth");
-  const tValidation = useTranslations("validation");
+  const errorText = useErrorText();
   const tSectors = useTranslations("nav.sectorsItems");
-  const locale = useLocale() as AppLocale;
-  const { country: visitorCountry } = useCountry();
+  const locale = useAppLocale();
   const form = useForm<TrialSignupValues>({ resolver: zodResolver(trialSignupSchema), defaultValues });
   const {
     register,
     control,
     handleSubmit,
-    resetField,
-    getFieldState,
     setError,
     watch,
     formState: { errors, isSubmitting },
   } = form;
   const phone = usePhoneField({ form, codeName: "phoneCountry", numberName: "phone", fallback: watch("country") });
 
-  useEffect(() => {
-    if (followVisitorCountry && !getFieldState("country").isDirty) {
-      resetField("country", { defaultValue: visitorCountry.code });
-    }
-  }, [followVisitorCountry, visitorCountry, getFieldState, resetField]);
+  useFollowVisitorCountry(form, "country", followVisitorCountry);
 
   const onSubmit = async (values: TrialSignupValues) => {
-    const { phoneCountry: pickedCode, phone: number, sector, ...details } = values;
+    const { phoneCountry, phone: number, sector, ...details } = values;
     const signup: TrialSignup = {
       ...details,
       sector: parseSector(sector),
-      phone: internationalPhone(pickedCode || phone.code, number),
+      phone: phone.international(number),
     };
     try {
       const result = await startTrial(signup);
@@ -84,7 +73,6 @@ export function TrialSignupForm({ defaultValues, followVisitorCountry, onCodeSen
     }
   };
 
-  const errorText = (key?: string) => (key ? tValidation(key) : undefined);
   const field = { disabled: isSubmitting } as const;
 
   return (
@@ -97,16 +85,8 @@ export function TrialSignupForm({ defaultValues, followVisitorCountry, onCodeSen
       submittingLabel={t("submitting")}
       isSubmitting={isSubmitting}
       note={t.rich("privacyNote", {
-        terms: (chunks) => (
-          <Link href={ROUTES.legal.terms} className={FORM_NOTE_LINK_CLASSES}>
-            {chunks}
-          </Link>
-        ),
-        privacy: (chunks) => (
-          <Link href={ROUTES.legal.privacy} className={FORM_NOTE_LINK_CLASSES}>
-            {chunks}
-          </Link>
-        ),
+        terms: formNoteLink(ROUTES.legal.terms),
+        privacy: formNoteLink(ROUTES.legal.privacy),
       })}
     >
       <InputField label={t("company")} placeholder={t("companyPlaceholder")} autoComplete="organization" error={errorText(errors.companyName?.message)} {...field} {...register("companyName")} />
@@ -119,7 +99,7 @@ export function TrialSignupForm({ defaultValues, followVisitorCountry, onCodeSen
         render={({ field: country }) => (
           <SelectField
             label={t("country")}
-            options={COUNTRIES.map(({ code, name }) => ({ value: code, label: name[locale] }))}
+            options={countryOptions(locale)}
             className="sm:col-span-2"
             {...country}
             {...field}

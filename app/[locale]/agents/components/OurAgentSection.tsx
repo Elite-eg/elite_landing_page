@@ -5,7 +5,6 @@ import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { ALBIRUNI_AGENTS, OUR_AGENT_ID } from "../data/agentsData";
 import { AgentCard } from "./AgentCard";
 
-/** The authorized agent(s) today ("Meet our agent" in the hero scrolls here). */
 export function OurAgentSection() {
   const t = useTranslations("agents.ourAgent");
 

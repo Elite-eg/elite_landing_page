@@ -2,12 +2,11 @@ import type { ProjectTone } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 interface DashboardMockupProps {
-  /** The cover's tone: a client with its own identity gets its colour on the sidebar (navy otherwise). */
+  /** A client with its own identity gets its colour on the sidebar (navy otherwise). */
   tone?: ProjectTone;
   className?: string;
 }
 
-/** Left offsets of the three stat tiles inside the 420×280 screen. */
 const TILE_OFFSETS = [106, 208, 310];
 
 const SIDEBAR_CLASSES: Partial<Record<ProjectTone, string>> = {
@@ -15,8 +14,7 @@ const SIDEBAR_CLASSES: Partial<Record<ProjectTone, string>> = {
 };
 
 /**
- * Simplified web dashboard (navy sidebar, stat tiles, main panel). Drawn in a viewBox so it scales with its width,
- * with the sidebar on the left; mirrored in RTL so it sits on the start side, like a real Arabic dashboard.
+ * Mirrored in RTL so the sidebar sits on the start side, like a real Arabic dashboard.
  * TBD: replace with real project screenshots from elitemsr.com when the owner provides them.
  */
 export function DashboardMockup({ tone, className }: DashboardMockupProps) {

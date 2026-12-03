@@ -18,7 +18,7 @@ export interface PageStepLinkProps {
 const STEP_CLASSES =
   "group flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-caption font-medium transition-colors duration-200";
 
-/** "Previous" / "Next" at the ends of the pagination track. The chevron points the way (mirrored in RTL) and nudges on hover. */
+/** "Previous" / "Next" at the ends of the pagination track. */
 export function PageStepLink({ direction, label, href, disabled, onSelect }: PageStepLinkProps) {
   const isNext = direction === "next";
   const Icon = isNext ? FiChevronRight : FiChevronLeft;

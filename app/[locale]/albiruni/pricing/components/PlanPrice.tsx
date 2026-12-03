@@ -9,7 +9,6 @@ export interface PlanPriceProps {
   plan: PricingPlan;
 }
 
-/** Big monthly price in the visitor's currency, with "monthly · up to N users" beside it ("On request" for enterprise). */
 export function PlanPrice({ plan }: PlanPriceProps) {
   const t = useTranslations("albiruniPricing.plans");
   const formatPrice = usePlanPrice();

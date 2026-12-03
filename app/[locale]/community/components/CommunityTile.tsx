@@ -10,7 +10,6 @@ export interface CommunityTileProps {
   external?: boolean;
 }
 
-/** White tile with a title and one line of detail (Figma "Tile"): join channels and field articles. */
 export function CommunityTile({ title, text, href, external }: CommunityTileProps) {
   return (
     <article

@@ -4,7 +4,6 @@ import { FiGlobe } from "react-icons/fi";
 import type { AppLink, AppLinkKind } from "@/lib/projects";
 import { StoreBadge, type StoreBadgeTone } from "./StoreBadge";
 
-/** Official store marks in /public. */
 const STORE_LOGOS: Record<Exclude<AppLinkKind, "website">, string> = {
   googlePlay: "/images/google-play.svg",
   appStore: "/images/app-store.svg",
@@ -17,11 +16,7 @@ export interface AppLinkBadgeProps {
   tone?: StoreBadgeTone;
 }
 
-/**
- * `StoreBadge` filled in from the link kind (copy in `appLinks`): a website shows its domain over "View {name}",
- * a store "Get it on Google Play" / "Download on the App Store". Links come from `lib/projects.ts`. Footer, Bareeq X
- * case study, projects page.
- */
+/** `StoreBadge` filled in from an `AppLink` (lib/projects.ts) by its kind; copy in `appLinks`. */
 export function AppLinkBadge({ link: { kind, href, logo }, siteName, tone }: AppLinkBadgeProps) {
   const t = useTranslations("appLinks");
   const domain = new URL(href).hostname.replace(/^www\./, "");

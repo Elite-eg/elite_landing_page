@@ -1,42 +1,37 @@
 "use client";
 
-import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
-import { useLocale, useTranslations } from "next-intl";
-import ApiService from "@/app/services/ApiService";
-import { log } from "@/app/services/logger";
+import { useTranslations } from "next-intl";
+import { postRequest } from "@/app/services/ApiService";
 import { useCountry } from "@/app/store/useCountry";
 import { ChoiceChips } from "@/app/components/shared/form-handlers/ChoiceChips";
-import { FORM_NOTE_LINK_CLASSES } from "@/app/components/shared/form-handlers/fieldStyles";
+import { formNoteLink } from "@/app/components/shared/form-handlers/formNoteLink";
 import { FormLayout } from "@/app/components/shared/form-handlers/FormLayout";
 import { InputField } from "@/app/components/shared/form-handlers/InputField";
 import { SelectField } from "@/app/components/shared/form-handlers/SelectField";
+import { useErrorText } from "@/app/components/shared/form-handlers/useErrorText";
+import { useFollowVisitorCountry } from "@/app/components/shared/form-handlers/useFollowVisitorCountry";
 import { usePhoneField } from "@/app/components/shared/form-handlers/usePhoneField";
-import { Link } from "@/i18n/navigation";
-import { API_ENDPOINTS, COMPANY_INFO, type AppLocale } from "@/lib/constants";
+import { COMPANY_INFO } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
-import { COUNTRIES } from "@/lib/countries";
-import { internationalPhone } from "@/lib/phone";
+import { countryOptions } from "@/lib/countries";
 import { BUSINESS_ACTIVITIES, ERP_EXPERIENCE, SALES_TEAM_SIZES } from "../data/agentsData";
 import { agencySchema, emptyAgencyValues, type AgencyValues, type SentAgencyApplication } from "../data/agencySchema";
+import { API_ENDPOINTS } from "@/app/services/endpoints";
+import { useAppLocale } from "@/lib/locale";
 
 export interface AgencyFormProps {
-  /** Called once the backend accepted the application (2xx), with what to show in the confirmation. */
+  /** Called after a 2xx with what the confirmation shows. */
   onSent: (application: SentAgencyApplication) => void;
 }
 
-/**
- * Agency application in the shared form layout: two columns from sm, the chip questions and company summary full
- * width, the privacy note under the button.
- * The country starts at the visitor's country, and the phone code follows the country until the visitor picks a code
- * themselves.
- */
+/** The country starts at the visitor's; the phone code follows the Country field until the visitor picks one. */
 export function AgencyForm({ onSent }: AgencyFormProps) {
   const t = useTranslations("agents.form");
-  const tValidation = useTranslations("validation");
-  const locale = useLocale() as AppLocale;
+  const errorText = useErrorText();
+  const locale = useAppLocale();
   const { country: visitorCountry } = useCountry();
   const form = useForm<AgencyValues>({
     resolver: zodResolver(agencySchema),
@@ -46,35 +41,18 @@ export function AgencyForm({ onSent }: AgencyFormProps) {
     register,
     control,
     handleSubmit,
-    resetField,
-    getFieldState,
     watch,
     formState: { errors, isSubmitting },
   } = form;
   const phone = usePhoneField({ form, codeName: "phoneCountry", numberName: "phone", fallback: watch("country") });
+  useFollowVisitorCountry(form, "country");
 
-  // Follow the header country switcher until the visitor picks a country here.
-  useEffect(() => {
-    if (!getFieldState("country").isDirty) resetField("country", { defaultValue: visitorCountry.code });
-  }, [visitorCountry, getFieldState, resetField]);
-
-  const onSubmit = async ({ phoneCountry: pickedCode, phone: number, ...values }: AgencyValues) => {
-    const application: SentAgencyApplication = { ...values, phone: internationalPhone(pickedCode || phone.code, number) };
-    try {
-      const response = await ApiService.post(API_ENDPOINTS.agencyApplication, application);
-      if (response.status >= 200 && response.status < 300) {
-        onSent(application);
-        return;
-      }
-      log.warn("Agency application rejected", response.status);
-      toast.error(t("errorToast"));
-    } catch (error) {
-      log.error("Agency application failed", error);
-      toast.error(t("errorToast"));
-    }
+  const onSubmit = async ({ phoneCountry, phone: number, ...values }: AgencyValues) => {
+    const application: SentAgencyApplication = { ...values, phone: phone.international(number) };
+    if (await postRequest(API_ENDPOINTS.agencyApplication, application)) onSent(application);
+    else toast.error(t("errorToast"));
   };
 
-  const errorText = (key?: string) => (key ? tValidation(key) : undefined);
   const field = { disabled: isSubmitting } as const;
 
   return (
@@ -87,11 +65,7 @@ export function AgencyForm({ onSent }: AgencyFormProps) {
       isSubmitting={isSubmitting}
       note={t.rich("privacyNote", {
         brand: COMPANY_INFO.brandName[locale],
-        link: (chunks) => (
-          <Link href={ROUTES.legal.privacy} className={FORM_NOTE_LINK_CLASSES}>
-            {chunks}
-          </Link>
-        ),
+        link: formNoteLink(ROUTES.legal.privacy),
       })}
     >
       <InputField label={t("companyName")} placeholder={t("companyNamePlaceholder")} autoComplete="organization" error={errorText(errors.companyName?.message)} {...field} {...register("companyName")} />
@@ -102,7 +76,7 @@ export function AgencyForm({ onSent }: AgencyFormProps) {
         render={({ field: country }) => (
           <SelectField
             label={t("country")}
-            options={COUNTRIES.map(({ code, name }) => ({ value: code, label: name[locale] }))}
+            options={countryOptions(locale)}
             {...country}
             {...field}
           />

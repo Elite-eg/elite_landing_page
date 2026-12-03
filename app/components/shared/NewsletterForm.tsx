@@ -5,13 +5,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import toast from "react-hot-toast";
 import { useTranslations } from "next-intl";
-import ApiService from "@/app/services/ApiService";
-import { log } from "@/app/services/logger";
-import { API_ENDPOINTS } from "@/lib/constants";
+import { postRequest } from "@/app/services/ApiService";
 import { cn } from "@/lib/utils";
 import { InputField } from "./form-handlers/InputField";
 import { SubmitButton } from "./form-handlers/SubmitButton";
+import { useErrorText } from "./form-handlers/useErrorText";
 import { FIELD_HEIGHT } from "./form-handlers/fieldStyles";
+import { API_ENDPOINTS } from "@/app/services/endpoints";
 
 /** Error messages are message keys inside the "validation" namespace. */
 const newsletterSchema = z.object({
@@ -22,7 +22,7 @@ type NewsletterValues = z.infer<typeof newsletterSchema>;
 
 export function NewsletterForm() {
   const t = useTranslations("footer.newsletter");
-  const tValidation = useTranslations("validation");
+  const errorText = useErrorText();
   const {
     register,
     handleSubmit,
@@ -34,22 +34,13 @@ export function NewsletterForm() {
   });
 
   const onSubmit = async (values: NewsletterValues) => {
-    try {
-      const response = await ApiService.post(API_ENDPOINTS.newsletter, values);
-      if (response.status >= 200 && response.status < 300) {
-        toast.success(t("success"));
-        reset();
-        return;
-      }
-      log.warn("Newsletter subscription rejected", response.status);
+    if (!(await postRequest(API_ENDPOINTS.newsletter, values))) {
       toast.error(t("error"));
-    } catch (error) {
-      log.error("Newsletter subscription failed", error);
-      toast.error(t("error"));
+      return;
     }
+    toast.success(t("success"));
+    reset();
   };
-
-  const errorKey = errors.email?.message;
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex w-full flex-col gap-3 sm:flex-row sm:items-start">
@@ -59,7 +50,7 @@ export function NewsletterForm() {
         label={t("label")}
         hideLabel
         placeholder={t("placeholder")}
-        error={errorKey ? tValidation(errorKey) : undefined}
+        error={errorText(errors.email?.message)}
         disabled={isSubmitting}
         dir="ltr"
         {...register("email")}

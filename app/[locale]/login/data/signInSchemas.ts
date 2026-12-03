@@ -3,7 +3,7 @@ import type { CountryCode } from "@/lib/countries";
 import { toLatinDigits } from "@/lib/phone";
 import { mobileNumberCheck, phoneFieldsSchema } from "@/lib/validation";
 
-/** Error messages are message keys inside the "validation" namespace. */
+// Error messages are keys in the "validation" namespace.
 
 /** Shortest mobile number accepted in the "email or mobile number" field (digits, with or without the code). */
 const MIN_PHONE_DIGITS = 9;
@@ -24,7 +24,7 @@ export type PasswordSignInValues = z.infer<typeof passwordSignInSchema>;
 
 export const EMPTY_PASSWORD_SIGN_IN: PasswordSignInValues = { identifier: "", password: "" };
 
-/** Sign-in with a code: the mobile number is checked against the automatic code (the visitor's country) until one is picked. */
+/** The mobile number is checked against the automatic code (the visitor's country) until one is picked. */
 export const codeSignInSchema = (autoCode: CountryCode) =>
   z.object({ ...phoneFieldsSchema("mobileRequired") }).superRefine(mobileNumberCheck(autoCode));
 

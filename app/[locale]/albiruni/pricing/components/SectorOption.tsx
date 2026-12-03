@@ -9,7 +9,6 @@ export interface SectorOptionProps {
   sector: PricingSector;
 }
 
-/** One sector card (Figma "Sector"): icon tile, name and app count. Chosen = navy card with an orange icon tile. */
 export function SectorOption({ sector: { key, icon: Icon, appCount } }: SectorOptionProps) {
   const t = useTranslations("albiruniPricing.sectors");
   const tSectors = useTranslations("nav.sectorsItems");

@@ -9,7 +9,6 @@ import { USER_TYPES } from "../data/projectRequestData";
 import { useRequestForm } from "../hooks/useRequestForm";
 import { RequestStepCard } from "./RequestStepCard";
 
-/** Step 3: who will use the product, as checkbox tiles (at least one). */
 export function UsersStep() {
   const t = useTranslations("projectRequest.users");
   const { form, errors, disabled, errorText } = useRequestForm();

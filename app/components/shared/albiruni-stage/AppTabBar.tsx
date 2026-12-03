@@ -3,10 +3,7 @@ import { LuFingerprint } from "react-icons/lu";
 import { cn } from "@/lib/utils";
 import { APP_TABS, type AppTabKey } from "./stageData";
 
-/**
- * The super app's tab bar (Figma "Mobile · Super app", bottom): home (active), apps, the round check-in button
- * (fingerprint, Lucide: Feather has none; its cyan is white here like the attendance card), tasks, account.
- */
+/** The super app's tab bar. The check-in fingerprint is Lucide (Feather has none); the Figma's cyan is white here. */
 export function AppTabBar() {
   const t = useTranslations("albiruni.mockup.app.tabs");
   const tab = (key: AppTabKey) => (

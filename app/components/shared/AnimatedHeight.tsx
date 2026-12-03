@@ -11,12 +11,11 @@ export interface AnimatedHeightProps {
 }
 
 /**
- * Follows its content's height with an animation, so what sits below (a note, the CTA, the footer) glides instead
- * of jumping when the content is swapped (filterable lists: jobs openings, projects). The one deliberate height
- * animation (see "Motion" in elite-design-rules.txt): transforms can't move the footer, which lives outside the page.
- * Clips vertically only, so horizontal slides inside stay visible. `overflow-y: clip` (not clip-path) also keeps the
- * not-yet-revealed content from counting as scrollable overflow, which flashed a scrollbar on <main> while growing.
- * The -my-1 / py-1 pair leaves room for focus rings at the top and bottom edges.
+ * Animates to its content's height so what sits below (a note, the CTA, the footer) glides instead of jumping when
+ * the content is swapped, e.g. filterable lists. The one deliberate height animation ("Motion" in
+ * elite-design-rules.txt): transforms can't move the footer, which lives outside the page.
+ * `overflow-y: clip` (not clip-path) clips vertically only, so horizontal slides stay visible, and keeps unrevealed
+ * content from counting as scrollable overflow (a scrollbar flashed on <main>). -my-1 / py-1 leave room for focus rings.
  */
 export function AnimatedHeight({ children, className }: AnimatedHeightProps) {
   const contentRef = useRef<HTMLDivElement>(null);

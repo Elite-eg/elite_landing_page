@@ -32,9 +32,8 @@ export interface VerifyCodeFormProps {
 const OTHER_CHANNEL: Record<CodeChannel, CodeChannel> = { whatsapp: "sms", sms: "whatsapp" };
 
 /**
- * The one-time code card (Figma T-02 "Confirm your mobile"): where the code went, six code boxes, resend countdown +
- * change the number, the orange submit, and the offer to send it on the other channel. Free-trial sign-up and
- * sign-in with a code. Put it in a `FormCard`; swaps in and out with fadeInUp.
+ * The one-time code card (Figma "Confirm your mobile") for free-trial sign-up and sign-in with a code. Put it in a
+ * `FormCard`; swaps in and out with fadeInUp.
  */
 export function VerifyCodeForm({ verification: sent, title, submitLabel, onVerified, onChangeNumber }: VerifyCodeFormProps) {
   const t = useTranslations("auth.verify");

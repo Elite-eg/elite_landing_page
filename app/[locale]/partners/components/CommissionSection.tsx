@@ -6,7 +6,6 @@ import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { PRICING_PLANS } from "../../albiruni/pricing/data/pricingData";
 import { CommissionTile } from "./CommissionTile";
 
-/** The commission per client of each Albiruni plan (grey tiles on white), then the preliminary-rates note. */
 export function CommissionSection() {
   const t = useTranslations("partners.commission");
 

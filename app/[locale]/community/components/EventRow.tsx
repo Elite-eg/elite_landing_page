@@ -1,20 +1,21 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Button } from "@/app/components/shared/Button";
 import { CARD_HOVER_CLASSES } from "@/app/components/shared/cardStyles";
 import { whatsappUrl } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { CommunityEvent } from "../data/communityData";
-import { formatEventDate } from "../utils/formatEventDate";
+import { formatWeekdayDate } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 export interface EventRowProps {
   event: CommunityEvent;
 }
 
-/** One upcoming event (Figma "Event"): title, date · place, and "Register" on WhatsApp with the event prefilled. */
+/** Figma "Event". */
 export function EventRow({ event }: EventRowProps) {
   const t = useTranslations("community.events");
   const title = t(`items.${event.key}`);
-  const date = formatEventDate(event.date, useLocale());
+  const date = formatWeekdayDate(event.date, useAppLocale());
   const titleId = `event-${event.key}-title`;
 
   return (
@@ -30,7 +31,7 @@ export function EventRow({ event }: EventRowProps) {
       <p className="shrink-0 text-caption font-medium text-secondary-dark">
         {t("when", { date, place: t(`places.${event.place}`) })}
       </p>
-      {/* aria-describedby: the three "Register" buttons stay distinguishable for screen readers. */}
+      {/* aria-describedby tells the "Register" buttons apart for screen readers. */}
       <Button
         href={whatsappUrl(t("registerMessage", { event: title, date }))}
         external

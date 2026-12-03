@@ -40,7 +40,6 @@ export function HeaderMegaMenu({ labelKey, menu }: HeaderMegaMenuProps) {
         />
       </PopoverButton>
 
-      {/* Anchored (Floating UI): opens under the trigger and shifts to keep 16px from the viewport edges. */}
       <PopoverPanel
         transition
         anchor={{ to: "bottom start", gap: 12, padding: 16 }}

@@ -9,7 +9,6 @@ interface TimelineItemProps {
   title: string;
   text: string;
   status: MilestoneStatus;
-  /** The last milestone has no connector line below its marker. */
   isLast: boolean;
 }
 
@@ -18,11 +17,7 @@ const STATUS_CLASSES: Record<MilestoneStatus, string> = {
   current: "bg-secondary",
 };
 
-/**
- * Milestone row: marker + connector on the start side, date/title/text beside it. Render inside <RevealGroup>.
- * Hover: the row gets a soft background, the marker grows and the title turns teal.
- * The "current" marker pulses to show the phase is still ongoing.
- */
+/** Render inside a RevealGroup. The "current" marker pulses: that phase is still ongoing. */
 export function TimelineItem({ date, title, text, status, isLast }: TimelineItemProps) {
   return (
     <li>

@@ -9,12 +9,10 @@ import { ROUTES } from "@/lib/routes";
 import { OrDivider } from "./OrDivider";
 
 interface SignInAlternativesProps {
-  /** Already-translated label of the other way to sign in. */
   switchLabel: string;
   onSwitch: () => void;
 }
 
-/** Under a sign-in form: "or", the other way to sign in (outline), and the free trial for visitors without an account. */
 export function SignInAlternatives({ switchLabel, onSwitch }: SignInAlternativesProps) {
   const t = useTranslations("login");
 

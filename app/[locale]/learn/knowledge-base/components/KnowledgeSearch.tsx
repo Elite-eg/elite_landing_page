@@ -9,7 +9,6 @@ export interface KnowledgeSearchProps {
   onChange: (value: string) => void;
 }
 
-/** Search box under the hero copy; results update while typing (the label stays for screen readers). */
 export function KnowledgeSearch({ value, onChange }: KnowledgeSearchProps) {
   const t = useTranslations("learn.knowledgeBase.search");
 

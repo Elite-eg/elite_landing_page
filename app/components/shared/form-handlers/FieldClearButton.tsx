@@ -4,13 +4,13 @@ import { cn } from "@/lib/utils";
 export interface FieldClearButtonProps {
   /** Already-translated name ("Clear search"). */
   label?: string;
-  /** Shown only while the field has a value; it fades and shrinks away otherwise. */
+  /** True while the field has a value. */
   visible: boolean;
   disabled?: boolean;
   onClick: () => void;
 }
 
-/** The × at the end of an InputField with `onClear`: a round 32px target that tints on hover. */
+/** The × at the end of an InputField with `onClear`. */
 export function FieldClearButton({ label, visible, disabled, onClick }: FieldClearButtonProps) {
   return (
     <button

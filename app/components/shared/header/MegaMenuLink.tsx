@@ -11,7 +11,7 @@ export interface MegaMenuLinkProps {
   item: NavItem;
 }
 
-/** Mega menu entry: bold title + gray description line. Closes the surrounding popover / drawer on click. */
+/** Mega menu entry with its description line. Closes the surrounding popover / drawer on click. */
 export function MegaMenuLink({ item }: MegaMenuLinkProps) {
   const t = useTranslations("nav");
   const close = useClose();

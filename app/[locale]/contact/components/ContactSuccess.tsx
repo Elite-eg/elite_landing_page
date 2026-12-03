@@ -1,27 +1,22 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
-import { FiEdit3, FiHome } from "react-icons/fi";
+import { useTranslations } from "next-intl";
+import { FiEdit3 } from "react-icons/fi";
+import { BackHomeButton } from "@/app/components/shared/BackHomeButton";
 import { Button } from "@/app/components/shared/Button";
 import { SuccessPanel } from "@/app/components/shared/SuccessPanel";
-import { type AppLocale } from "@/lib/constants";
-import { ROUTES } from "@/lib/routes";
 import { countryByCode } from "@/lib/countries";
 import type { SentContactRequest } from "../data/contactSchema";
+import { useAppLocale } from "@/lib/locale";
 
 export interface ContactSuccessProps {
   request: SentContactRequest;
-  /** Back to an empty form. */
   onNewMessage: () => void;
 }
 
-/**
- * Shown in the form's card once the request was accepted: everything we received (long values cut, the message to
- * 3 lines, full text on hover), then "new message" or "home".
- */
 export function ContactSuccess({ request, onNewMessage }: ContactSuccessProps) {
   const t = useTranslations("contact");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
 
   return (
     <SuccessPanel
@@ -44,16 +39,7 @@ export function ContactSuccess({ request, onNewMessage }: ContactSuccessProps) {
         <Button variant="outline" fullWidth icon={<FiEdit3 />} iconPosition="start" onClick={onNewMessage}>
           {t("success.newMessage")}
         </Button>
-        <Button
-          href={ROUTES.home}
-          variant="primary"
-          fullWidth
-          icon={<FiHome />}
-          iconPosition="start"
-          className="bg-primary-deep shadow-md hover:bg-primary-dark"
-        >
-          {t("success.backHome")}
-        </Button>
+        <BackHomeButton fullWidth>{t("success.backHome")}</BackHomeButton>
       </div>
     </SuccessPanel>
   );

@@ -1,27 +1,24 @@
 "use client";
 
 import { useCallback } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useCountry } from "@/app/store/useCountry";
-import type { AppLocale } from "@/lib/constants";
-import { intlLocale } from "@/lib/locale";
+import { useAppLocale } from "@/lib/locale";
 import { planMonthlyPrice, type PricedPlanKey } from "../data/pricingData";
 import { usePricingConfig } from "./usePricingConfig";
+import { formatNumber } from "@/lib/format";
 
-/**
- * Formats a plan's monthly price in the visitor's currency for the chosen billing cycle ("4,500 ج.م").
- * Follows the header country switcher and the billing toggle as soon as either changes.
- */
+/** A plan's monthly price in the visitor's currency for the chosen billing cycle ("4,500 ج.م"). */
 export function usePlanPrice() {
   const t = useTranslations("albiruniPricing");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
   const { country } = useCountry();
   const { billing } = usePricingConfig();
 
   return useCallback(
     (plan: PricedPlanKey) =>
       t("money", {
-        amount: new Intl.NumberFormat(intlLocale(locale)).format(planMonthlyPrice(country.code, plan, billing)),
+        amount: formatNumber(planMonthlyPrice(country.code, plan, billing), locale),
         symbol: country.currencySymbol[locale],
       }),
     [t, locale, country, billing]

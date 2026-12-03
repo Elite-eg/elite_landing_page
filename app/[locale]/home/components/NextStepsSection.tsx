@@ -6,7 +6,7 @@ import { SectionHeadingWithAside } from "@/app/components/shared/SectionHeadingW
 import { NEXT_STEPS } from "../data/homeData";
 import { NextStepCard } from "./NextStepCard";
 
-/** "Start with the step that suits you" (Figma "Lead magnets"): the page's navy band with six free offers. */
+/** Figma "Lead magnets". */
 export function NextStepsSection() {
   const t = useTranslations("home.nextSteps");
 

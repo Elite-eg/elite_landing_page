@@ -1,31 +1,24 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Container } from "@/app/components/shared/Container";
-import { APP_TIME_ZONE } from "@/lib/constants";
-import { intlLocale } from "@/lib/locale";
 import { PolicyHero } from "./PolicyHero";
 import { PolicySection } from "./PolicySection";
 import { PolicyToc } from "./PolicyToc";
 import { POLICIES, type PolicyKey } from "./policiesData";
+import { formatLongDate } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 export interface PolicyPageProps {
   policy: PolicyKey;
 }
 
-/**
- * Policy page template (Figma v4 "SLA", "Refund"): light hero band, then the sections with an
- * "On this page" list beside them (end side from lg, above the sections on smaller screens).
- */
+/** Policy page template (Figma "SLA", "Refund"): hero, then the sections with an "On this page" list. */
 export function PolicyPage({ policy }: PolicyPageProps) {
   const t = useTranslations(`policies.${policy}`);
   const tCommon = useTranslations("policies.common");
-  const locale = useLocale();
+  const locale = useAppLocale();
   const { updatedAt, sections } = POLICIES[policy];
 
-  // Noon UTC is the same calendar day in Cairo, so the date never shifts by a day.
-  const date = new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "long", timeZone: APP_TIME_ZONE }).format(
-    new Date(`${updatedAt}T12:00:00Z`)
-  );
-  const updated = tCommon("lastUpdated", { date });
+  const updated = tCommon("lastUpdated", { date: formatLongDate(updatedAt, locale) });
   const tocItems = sections.map(({ key }) => ({ id: key, label: t(`sections.${key}.title`) }));
 
   return (

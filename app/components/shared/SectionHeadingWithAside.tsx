@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { SECTION_TITLE_LEADING } from "./sectionTitleClasses";
 import { SectionHeading } from "./SectionHeading";
 
-/** "split": aside on the end side from lg, bottoms aligned (Figma). "stacked": aside under the title at every size. */
+/** "split": aside on the end side from lg, bottoms aligned. "stacked": aside under the title at every size. */
 export type SectionHeadingWithAsideLayout = "split" | "stacked";
 
 const LAYOUT_CLASSES: Record<SectionHeadingWithAsideLayout, { wrapper: string; heading: string; aside: string }> = {
@@ -26,8 +26,8 @@ export interface SectionHeadingWithAsideProps {
 }
 
 /**
- * Section header with a short aside: eyebrow + title (the Figma's 135% leading, its own line breaks) and a paragraph,
- * link or chips beside it or under it. Home sections, solutions sectors.
+ * Section header (eyebrow + title at the Figma's 135% leading) with a short aside beside or under it.
+ * Home sections, solutions sectors.
  */
 export function SectionHeadingWithAside({
   eyebrow,

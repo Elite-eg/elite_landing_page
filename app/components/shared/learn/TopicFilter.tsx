@@ -12,7 +12,7 @@ export interface TopicFilterProps {
   label: string;
 }
 
-/** Topic pills under a learn hero (bordered `md` pills, as on the projects page). */
+/** Topic pills under a learn hero. */
 export function TopicFilter({ options, value, onChange, label }: TopicFilterProps) {
   const t = useTranslations("learn");
 

@@ -6,13 +6,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { useTranslations } from "next-intl";
-import ApiService from "@/app/services/ApiService";
-import { log } from "@/app/services/logger";
+import { postRequest } from "@/app/services/ApiService";
 import { useCountry } from "@/app/store/useCountry";
 import { Reveal } from "@/app/components/shared/Reveal";
 import { RevealGroup } from "@/app/components/shared/RevealGroup";
 import { fadeInUp } from "@/lib/animations";
-import { API_ENDPOINTS } from "@/lib/constants";
 import { internationalPhone } from "@/lib/phone";
 import {
   emptyProjectRequest,
@@ -29,19 +27,19 @@ import { IdeaStep } from "./IdeaStep";
 import { LaunchStep } from "./LaunchStep";
 import { ProductTypeStep } from "./ProductTypeStep";
 import { UsersStep } from "./UsersStep";
+import { API_ENDPOINTS } from "@/app/services/endpoints";
 
-/** The question cards, in order (each knows its own number). */
+/** In order; each card sets its own step number. */
 const STEPS = [ProductTypeStep, FeaturesStep, UsersStep, LaunchStep, IdeaStep, ContactStep] as const;
 
 export interface ProjectRequestFormProps {
-  /** Called once the backend accepted the request (2xx), with what to show in the confirmation. */
+  /** Called after a 2xx with what the confirmation shows. */
   onSent: (request: SentProjectRequest) => void;
 }
 
 /**
- * The request (Figma "Calculator" frame): six numbered question cards rise one after another; the navy panel with the
- * submit slides in from the end side and stays in view beside them from lg (below lg it closes the form). A refused
- * submit scrolls to the first problem.
+ * Figma "Calculator" frame. A refused submit scrolls to and focuses the first error (useFocusFirstError), so
+ * react-hook-form's own error focus is off.
  */
 export function ProjectRequestForm({ onSent }: ProjectRequestFormProps) {
   const t = useTranslations("projectRequest.form");
@@ -57,18 +55,8 @@ export function ProjectRequestForm({ onSent }: ProjectRequestFormProps) {
 
   const onSubmit = async ({ phoneCountry, phone, attachment, ...answers }: ProjectRequestValues) => {
     const request: SentProjectRequest = { ...answers, phone: internationalPhone(phoneCountry || country.code, phone) };
-    try {
-      const response = await ApiService.post(API_ENDPOINTS.projectRequest, toProjectRequestFormData(request, attachment));
-      if (response.status >= 200 && response.status < 300) {
-        onSent(request);
-        return;
-      }
-      log.warn("Project request rejected", response.status);
-      toast.error(t("errorToast"));
-    } catch (error) {
-      log.error("Project request failed", error);
-      toast.error(t("errorToast"));
-    }
+    if (await postRequest(API_ENDPOINTS.projectRequest, toProjectRequestFormData(request, attachment))) onSent(request);
+    else toast.error(t("errorToast"));
   };
 
   return (

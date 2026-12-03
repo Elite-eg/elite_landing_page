@@ -4,7 +4,7 @@ import { NewsletterForm } from "./NewsletterForm";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
-/** Navy closing band (the page's one bold moment): monthly newsletter sign-up. Community and articles pages. */
+/** Newsletter sign-up band closing the community and articles pages. */
 export function NewsletterSection() {
   const t = useTranslations("newsletterSection");
 

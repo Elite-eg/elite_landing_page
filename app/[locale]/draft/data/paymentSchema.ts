@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { PATTERNS } from "@/lib/validation";
-import type { PaymentMethodKey } from "@/lib/countries";
+import type { PaymentMethodKey } from "@/lib/payments";
 
-/** Card fields are only validated when paying by card. Messages are keys in the "validation" namespace. */
+/** Error messages are keys in the "validation" namespace. Card fields are only checked when paying by card. */
 export const paymentSchema = z
   .object({
     method: z.custom<PaymentMethodKey>(),

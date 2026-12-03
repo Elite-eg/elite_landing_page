@@ -8,10 +8,6 @@ import { fadeInUp, heroStagger, heroTextReveal } from "@/lib/animations";
 import { AddonsSearchForm } from "./AddonsSearchForm";
 import { PopularSearches } from "./PopularSearches";
 
-/**
- * Navy hero (Figma "Hero"): the store's name as the page title, one line on what the store is, then the search box
- * and the popular searches. The page's one orchestrated entrance.
- */
 export function AddonsHero() {
   const t = useTranslations("addons");
 

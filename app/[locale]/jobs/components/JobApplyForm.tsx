@@ -5,22 +5,23 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import toast from "react-hot-toast";
-import { useLocale, useTranslations } from "next-intl";
-import ApiService from "@/app/services/ApiService";
-import { log } from "@/app/services/logger";
+import { useTranslations } from "next-intl";
+import { postRequest } from "@/app/services/ApiService";
 import { useCountry } from "@/app/store/useCountry";
 import { InputField } from "@/app/components/shared/form-handlers/InputField";
 import { SubmitButton } from "@/app/components/shared/form-handlers/SubmitButton";
+import { useErrorText } from "@/app/components/shared/form-handlers/useErrorText";
 import { usePhoneField } from "@/app/components/shared/form-handlers/usePhoneField";
-import { API_ENDPOINTS, COMPANY_INFO, whatsappUrl, type AppLocale } from "@/lib/constants";
+import { COMPANY_INFO, whatsappUrl } from "@/lib/constants";
 import type { CountryCode } from "@/lib/countries";
-import { internationalPhone } from "@/lib/phone";
 import { mobileNumberCheck, phoneFieldsSchema } from "@/lib/validation";
 import { WhatsAppApplyButton } from "./WhatsAppApplyButton";
+import { API_ENDPOINTS } from "@/app/services/endpoints";
+import { useAppLocale } from "@/lib/locale";
 
 /**
- * Error messages are message keys inside the "validation" namespace. Built per country: the phone number is checked
- * against the automatic code (the visitor's country) until the visitor picks one.
+ * Errors are keys in the "validation" namespace. Built per country: the phone is checked against the visitor's
+ * country code until they pick one.
  */
 const applySchema = (country: CountryCode) =>
   z
@@ -39,23 +40,18 @@ const EMPTY_APPLICATION: ApplyValues = { fullName: "", email: "", phoneCountry: 
 
 export interface JobApplyFormProps {
   jobId: string;
-  /** Already-translated title, used in the WhatsApp message. */
+  /** Already translated: used in the WhatsApp message. */
   jobTitle: string;
-  /** Called after the backend accepted the application. */
   onSent: () => void;
-  /** Shown above the fields, inside the scrolling body (the role details). */
+  /** Shown above the fields, inside the scrolling body. */
   children?: ReactNode;
 }
 
-/**
- * Scrolling body (children + fields, two columns from sm) and a pinned footer with the actions, so "Send" stays
- * reachable however long the role details are. The footer buttons don't lift on hover (colour change only).
- * Fills the dialog panel's height.
- */
+/** The actions sit in a pinned footer so "Send" stays reachable however long the role details are. */
 export function JobApplyForm({ jobId, jobTitle, onSent, children }: JobApplyFormProps) {
   const t = useTranslations("jobs.applyModal");
-  const tValidation = useTranslations("validation");
-  const brand = COMPANY_INFO.brandName[useLocale() as AppLocale];
+  const errorText = useErrorText();
+  const brand = COMPANY_INFO.brandName[useAppLocale()];
   const { country } = useCountry();
   const schema = useMemo(() => applySchema(country.code), [country]);
   const form = useForm<ApplyValues>({ resolver: zodResolver(schema), defaultValues: EMPTY_APPLICATION });
@@ -67,28 +63,17 @@ export function JobApplyForm({ jobId, jobTitle, onSent, children }: JobApplyForm
   } = form;
   const phone = usePhoneField({ form, codeName: "phoneCountry", numberName: "phone" });
 
-  const onSubmit = async ({ phoneCountry: pickedCode, phone: number, ...values }: ApplyValues) => {
-    try {
-      const response = await ApiService.post(API_ENDPOINTS.jobApplication, {
-        jobId,
-        ...values,
-        phone: internationalPhone(pickedCode || phone.code, number),
-      });
-      if (response.status >= 200 && response.status < 300) {
-        toast.success(t("successToast"));
-        reset();
-        onSent();
-        return;
-      }
-      log.warn("Job application rejected", response.status);
+  const onSubmit = async ({ phoneCountry, phone: number, ...values }: ApplyValues) => {
+    const sent = await postRequest(API_ENDPOINTS.jobApplication, { jobId, ...values, phone: phone.international(number) });
+    if (!sent) {
       toast.error(t("errorToast"));
-    } catch (error) {
-      log.error("Job application failed", error);
-      toast.error(t("errorToast"));
+      return;
     }
+    toast.success(t("successToast"));
+    reset();
+    onSent();
   };
 
-  const errorText = (key?: string) => (key ? tValidation(key) : undefined);
   const field = { disabled: isSubmitting } as const;
   const ltrField = { ...field, dir: "ltr", inputClassName: "rtl:text-end" } as const;
 

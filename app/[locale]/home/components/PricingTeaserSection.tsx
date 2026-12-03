@@ -2,11 +2,11 @@ import { useTranslations } from "next-intl";
 import { Container } from "@/app/components/shared/Container";
 import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { cn } from "@/lib/utils";
-import { lineBreak } from "../utils/richText";
+import { lineBreak } from "@/app/components/shared/richText";
 import { SECTION_TITLE_LEADING } from "@/app/components/shared/sectionTitleClasses";
 import { PricingTeaser } from "./PricingTeaser";
 
-/** "Choose your sector, and pay for the size of your team" (Figma "Store teaser"). */
+/** Figma "Store teaser". */
 export function PricingTeaserSection() {
   const t = useTranslations("home.pricing");
 

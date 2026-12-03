@@ -12,9 +12,8 @@ export interface AddonsQueryProviderProps {
 }
 
 /**
- * The store's query lives in the URL, so a filtered view can be shared and crawled and the server fetches its
- * results. A change replaces the URL without scrolling; controls show the new value at once (optimistic) while the
- * results load (`isPending`).
+ * The query lives in the URL, so a filtered view can be shared and crawled and the server fetches its results.
+ * Controls show a change at once (optimistic) while the new results load (`isPending`).
  */
 export function AddonsQueryProvider({ query, children }: AddonsQueryProviderProps) {
   const router = useRouter();

@@ -5,12 +5,12 @@ import { motion } from "framer-motion";
 import { Eyebrow } from "@/app/components/shared/Eyebrow";
 import { fadeInUp, heroStagger, heroTextReveal } from "@/lib/animations";
 import { cn } from "@/lib/utils";
+import { hardBreak } from "@/app/components/shared/richText";
 
 export interface ContactIntroProps {
   className?: string;
 }
 
-/** Eyebrow → title → paragraph, rising one after another. */
 export function ContactIntro({ className }: ContactIntroProps) {
   const t = useTranslations("contact");
 
@@ -24,7 +24,7 @@ export function ContactIntro({ className }: ContactIntroProps) {
         variants={heroTextReveal}
         className="text-balance text-3xl font-bold leading-[1.32] text-body sm:text-4xl sm:leading-[1.32] lg:text-[2.75rem] lg:leading-[1.32]"
       >
-        {t.rich("title", { br: () => <br /> })}
+        {t.rich("title", { br: hardBreak })}
       </motion.h1>
 
       <motion.p variants={fadeInUp} className="max-w-[29.375rem] text-body-lg text-content">

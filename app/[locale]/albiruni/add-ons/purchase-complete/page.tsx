@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 import { Container } from "@/app/components/shared/Container";
 import { getAddonPurchase } from "@/app/services/addons/addonsService";
 import { ROUTES } from "@/lib/routes";
 import { toAppLocale } from "@/lib/locale";
-import { buildPageMetadata } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/metadata";
 import { PurchaseCompleteHeader } from "./components/PurchaseCompleteHeader";
 import { PurchaseCompleteLinks } from "./components/PurchaseCompleteLinks";
 import { PurchaseDownloadCard } from "./components/PurchaseDownloadCard";
@@ -16,23 +14,11 @@ interface PurchaseCompletePageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-export async function generateMetadata({ params }: PurchaseCompletePageProps): Promise<Metadata> {
-  const locale = toAppLocale((await params).locale);
-  const t = await getTranslations({ locale, namespace: "addons.purchaseComplete.meta" });
-
-  return buildPageMetadata({
-    locale,
-    path: ROUTES.albiruni.addonPurchaseComplete,
-    title: t("title"),
-    description: t("description"),
-    noIndex: true,
-  });
-}
+export const generateMetadata = pageMetadata({ namespace: "addons.purchaseComplete.meta", path: ROUTES.albiruni.addonPurchaseComplete, noIndex: true });
 
 /**
- * Figma v4 "تم الشراء · Purchase complete" (node 238:4040, English 247:3245 in the copy). The checkout returns here
- * with `?order=<order number>`; an unknown or missing order is a 404. The download card comes first in the page
- * order (start side from lg, on top on small screens), as in the Figma.
+ * Figma v4 "تم الشراء · Purchase complete". The checkout returns here with `?order=<order number>`; an unknown or
+ * missing order is a 404. The download card comes first in the page order, as in the Figma.
  */
 export default async function PurchaseCompletePage({ params, searchParams }: PurchaseCompletePageProps) {
   const locale = toAppLocale((await params).locale);

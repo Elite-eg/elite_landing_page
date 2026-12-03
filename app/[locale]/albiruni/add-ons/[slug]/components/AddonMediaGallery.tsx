@@ -5,14 +5,13 @@ import { Radio, RadioGroup } from "@headlessui/react";
 import { useTranslations } from "next-intl";
 import { FiImage, FiPlay } from "react-icons/fi";
 import type { AddonMedia } from "@/lib/addons";
-import { formatDuration } from "@/lib/duration";
 import { AddonMediaFrame } from "./AddonMediaFrame";
+import { formatDuration } from "@/lib/format";
 
 export interface AddonMediaGalleryProps {
   media: AddonMedia[];
 }
 
-/** Intro video and screenshots (Figma "Media"): the chosen item large with its caption, thumbnails to switch below. */
 export function AddonMediaGallery({ media }: AddonMediaGalleryProps) {
   const t = useTranslations("addons.details.media");
   const [selected, setSelected] = useState(0);

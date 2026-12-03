@@ -5,7 +5,6 @@ export interface ProjectTagsProps {
   tags: string[];
 }
 
-/** Orange pills: what was built and where it runs. */
 export function ProjectTags({ tags }: ProjectTagsProps) {
   const t = useTranslations("projects.card");
 

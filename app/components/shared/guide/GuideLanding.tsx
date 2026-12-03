@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { Container } from "@/app/components/shared/Container";
 import { Eyebrow } from "@/app/components/shared/Eyebrow";
@@ -9,16 +9,17 @@ import { GuideContentsList } from "./GuideContentsList";
 import { GuideCover } from "./GuideCover";
 import { GuideRequestForm } from "./GuideRequestForm";
 import { GUIDES, type GuideKey } from "./guidesData";
+import { useIsRtl } from "@/lib/locale";
 
 export interface GuideLandingProps {
   guide: GuideKey;
 }
 
-/** Free PDF guide landing: pitch + contents + request form, with the book cover on the end side. */
+/** Free PDF guide landing: pitch, contents, request form and the book cover. */
 export function GuideLanding({ guide }: GuideLandingProps) {
   const t = useTranslations(`guides.${guide}`);
   const tCommon = useTranslations("guides.common");
-  const isRtl = useLocale() === "ar";
+  const isRtl = useIsRtl();
   const contents = GUIDES[guide].contents.map((key) => t(`contents.${key}`));
 
   return (

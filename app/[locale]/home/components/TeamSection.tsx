@@ -4,14 +4,10 @@ import { Reveal } from "@/app/components/shared/Reveal";
 import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { cn } from "@/lib/utils";
 import { TEAM_JOIN_ICON as JoinIcon, TEAM_PANELS } from "../data/homeData";
-import { hardBreak, lineBreak } from "../utils/richText";
+import { hardBreak, lineBreak } from "@/app/components/shared/richText";
 import { SECTION_TITLE_LEADING } from "@/app/components/shared/sectionTitleClasses";
 import { TeamPanel } from "./TeamPanel";
 
-/**
- * "Our team is made of operations experts and developers" (Figma "Team"): the two halves side by side from lg,
- * joined in the middle by an orange disc ("a system that fits your procedures"); stacked below lg.
- */
 export function TeamSection() {
   const t = useTranslations("home.team");
   const [first, second] = TEAM_PANELS;

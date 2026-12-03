@@ -1,16 +1,16 @@
-import { useLocale, useTranslations } from "next-intl";
-import { COMPANY_INFO, whatsappUrl, type AppLocale } from "@/lib/constants";
+import { useTranslations } from "next-intl";
+import { COMPANY_INFO, whatsappUrl } from "@/lib/constants";
 import { WhatsAppApplyButton } from "./WhatsAppApplyButton";
+import { useAppLocale } from "@/lib/locale";
 
 export interface OpenApplicationNoteProps {
-  /** false when there are no openings at all: the note then doubles as the empty state. */
+  /** When false the note doubles as the empty state. */
   hasOpenings: boolean;
 }
 
-/** Quiet row under the openings: send a CV on WhatsApp when no role fits (or none is open). */
 export function OpenApplicationNote({ hasOpenings }: OpenApplicationNoteProps) {
   const t = useTranslations("jobs.openPositions.openApplication");
-  const brand = COMPANY_INFO.brandName[useLocale() as AppLocale];
+  const brand = COMPANY_INFO.brandName[useAppLocale()];
 
   return (
     <div className="flex flex-col gap-4 rounded-2xl bg-surface-alt px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">

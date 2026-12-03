@@ -2,12 +2,10 @@ import { StepNumber } from "@/app/components/shared/tiles/StepNumber";
 
 export interface AfterSubmitStepProps {
   step: number;
-  /** Already-translated texts. */
   title: string;
   text: string;
 }
 
-/** One line of "What happens after you send it?" on the navy panel: orange number, white title, muted text. */
 export function AfterSubmitStep({ step, title, text }: AfterSubmitStepProps) {
   return (
     <li className="flex items-start gap-3">

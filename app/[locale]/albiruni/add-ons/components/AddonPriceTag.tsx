@@ -8,7 +8,6 @@ export interface AddonPriceTagProps {
   price: AddonPrice;
 }
 
-/** Price chip on a store card in the visitor's currency (Figma "Price"); free add-ons get the green "Free" chip. */
 export function AddonPriceTag({ price }: AddonPriceTagProps) {
   const formatPrice = useAddonPrice();
 

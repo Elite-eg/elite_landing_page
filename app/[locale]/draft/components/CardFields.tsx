@@ -4,6 +4,7 @@ import type { FieldErrors, UseFormRegister } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { InputField } from "@/app/components/shared/form-handlers/InputField";
 import type { PaymentValues } from "../data/paymentSchema";
+import { useErrorText } from "@/app/components/shared/form-handlers/useErrorText";
 
 interface CardFieldsProps {
   register: UseFormRegister<PaymentValues>;
@@ -13,8 +14,7 @@ interface CardFieldsProps {
 
 export function CardFields({ register, errors, disabled }: CardFieldsProps) {
   const t = useTranslations("checkout.payment.card");
-  const tValidation = useTranslations("validation");
-  const errorText = (key?: string) => (key ? tValidation(key) : undefined);
+  const errorText = useErrorText();
   const ltrInput = { dir: "ltr", inputClassName: "rtl:text-end", disabled } as const;
 
   return (

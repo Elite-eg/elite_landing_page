@@ -1,7 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useLocale } from "next-intl";
 import { motion, type Variants } from "framer-motion";
 import { cn } from "@/lib/utils";
 import {
@@ -16,6 +15,7 @@ import {
   viewportOnce,
   withDelay,
 } from "@/lib/animations";
+import { useIsRtl } from "@/lib/locale";
 
 const PRESETS = {
   fadeInUp,
@@ -54,7 +54,7 @@ export interface RevealProps {
  * without becoming client components themselves.
  */
 export function Reveal({ children, className, preset = "fadeInUp", delay = 0, inGroup = false }: RevealProps) {
-  const isRtl = useLocale() === "ar";
+  const isRtl = useIsRtl();
   const base = isDirectional(preset) ? DIRECTIONAL_PRESETS[preset](isRtl) : PRESETS[preset];
   const variants = withDelay(base ?? fadeInUp, delay);
 

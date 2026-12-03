@@ -12,10 +12,7 @@ export interface PolicyHeroProps {
   meta: string;
 }
 
-/**
- * Light band with start-aligned copy (Figma v4 policy pages): the page's one orchestrated motion moment.
- * Eyebrow → title → updated line rise one after another.
- */
+/** Policy page hero, the page's one orchestrated entrance. */
 export function PolicyHero({ eyebrow, title, meta }: PolicyHeroProps) {
   return (
     <section className="bg-surface-alt pb-12 pt-14 sm:pb-14 sm:pt-20">

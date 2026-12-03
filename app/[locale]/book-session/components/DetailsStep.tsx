@@ -17,15 +17,15 @@ import { Button } from "@/app/components/shared/Button";
 import { useCountry } from "@/app/store/useCountry";
 import { InputField } from "@/app/components/shared/form-handlers/InputField";
 import { SubmitButton } from "@/app/components/shared/form-handlers/SubmitButton";
+import { useErrorText } from "@/app/components/shared/form-handlers/useErrorText";
 import { usePhoneField } from "@/app/components/shared/form-handlers/usePhoneField";
 import { fadeInUp } from "@/lib/animations";
 import type { CountryCode } from "@/lib/countries";
-import { internationalPhone } from "@/lib/phone";
 import { mobileNumberCheck, phoneFieldsSchema } from "@/lib/validation";
 
 /**
- * Error messages are message keys inside the "validation" namespace. Built per country: the phone number is checked
- * against the automatic code (the visitor's country) until the visitor picks one.
+ * Error messages are keys in the "validation" namespace. Built per visitor country: the phone number is checked
+ * against its code until the visitor picks one.
  */
 const detailsSchema = (country: CountryCode) =>
   z
@@ -41,18 +41,17 @@ const detailsSchema = (country: CountryCode) =>
 export type BookingFormData = z.infer<ReturnType<typeof detailsSchema>>;
 
 /** What the widget sends: the form values with the phone number in international form (dial code included). */
-export type BookingDetails = Omit<BookingFormData, "phoneCountry">;
+type BookingDetails = Omit<BookingFormData, "phoneCountry">;
 
 export interface DetailsStepProps {
   defaultValues: BookingFormData;
   /** Receives every edit, so the values survive going back to the schedule step. */
   onChange: (values: BookingFormData) => void;
   onBack: () => void;
-  /** Sends the booking. The form stays disabled (loading button) until it settles. */
+  /** The form stays disabled until the returned promise settles. */
   onSubmit: (details: BookingDetails) => Promise<void>;
 }
 
-/** Step 2: contact details. */
 export function DetailsStep({
   defaultValues,
   onChange,
@@ -60,7 +59,7 @@ export function DetailsStep({
   onSubmit,
 }: DetailsStepProps) {
   const t = useTranslations("booking");
-  const tValidation = useTranslations("validation");
+  const errorText = useErrorText();
   const { country } = useCountry();
   const schema = useMemo(() => detailsSchema(country.code), [country]);
   const form = useForm<BookingFormData>({ resolver: zodResolver(schema), defaultValues });
@@ -72,8 +71,8 @@ export function DetailsStep({
   } = form;
   const phone = usePhoneField({ form, codeName: "phoneCountry", numberName: "phone" });
 
-  const submitDetails = ({ phoneCountry: pickedCode, phone: number, ...details }: BookingFormData) =>
-    onSubmit({ ...details, phone: internationalPhone(pickedCode || phone.code, number) });
+  const submitDetails = ({ phoneCountry, phone: number, ...details }: BookingFormData) =>
+    onSubmit({ ...details, phone: phone.international(number) });
 
   useEffect(() => {
     // Every field has a default value, so the watched values are always complete.
@@ -81,7 +80,6 @@ export function DetailsStep({
     return () => subscription.unsubscribe();
   }, [watch, onChange]);
 
-  const errorText = (key?: string) => (key ? tValidation(key) : undefined);
   const field = { disabled: isSubmitting } as const;
   const ltrField = { ...field, dir: "ltr" } as const;
 

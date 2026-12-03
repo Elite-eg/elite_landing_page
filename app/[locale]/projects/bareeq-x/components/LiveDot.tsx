@@ -1,4 +1,4 @@
-/** Green status dot with a soft ping, for "live now" labels. Decorative: the label carries the meaning. */
+/** Decorative: the label next to it carries the meaning. */
 export function LiveDot() {
   return (
     <span className="relative flex size-1.5">

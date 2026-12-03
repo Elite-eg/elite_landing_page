@@ -1,21 +1,20 @@
 import { Fragment } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Container } from "@/app/components/shared/Container";
-import { COMPANY_INFO, type AppLocale } from "@/lib/constants";
-import { intlLocale } from "@/lib/locale";
+import { COMPANY_INFO } from "@/lib/constants";
+import { useAppLocale } from "@/lib/locale";
 import { WORK_PROJECTS } from "@/lib/projects";
 import { HOME_SERVICES, HOME_STATS, type HomeStatKey } from "../data/homeData";
-import { lineBreak } from "../utils/richText";
+import { lineBreak } from "@/app/components/shared/richText";
+import { formatNumber } from "@/lib/format";
 
-/** White strip under the hero (Figma "Stats strip"): who we are, then four figures split by hairlines. */
 export function StatsStrip() {
   const t = useTranslations("home.stats");
-  const locale = useLocale() as AppLocale;
-  const count = new Intl.NumberFormat(intlLocale(locale));
+  const locale = useAppLocale();
   const values: Record<HomeStatKey, string> = {
     founded: String(COMPANY_INFO.foundedYear),
-    services: count.format(HOME_SERVICES.length),
-    projects: count.format(WORK_PROJECTS.length),
+    services: formatNumber(HOME_SERVICES.length, locale),
+    projects: formatNumber(WORK_PROJECTS.length, locale),
     codeOwnership: t("codeOwnershipValue"),
   };
 

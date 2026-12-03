@@ -13,7 +13,6 @@ export interface JobCategoryFilterProps {
   onChange: (value: JobCategoryFilterValue) => void;
 }
 
-/** Department pills on the open positions title row. */
 export function JobCategoryFilter({ value, onChange }: JobCategoryFilterProps) {
   const t = useTranslations("jobs.openPositions");
 

@@ -6,13 +6,11 @@ import { setCookie } from "cookies-next/client";
 import { COUNTRY_COOKIE, countryByCode, type CountryCode } from "@/lib/countries";
 import type { AppDispatch, RootState } from "./index";
 import { setCountry } from "./appSlice";
+import { PREFERENCE_COOKIE_MAX_AGE } from "@/lib/constants";
 
-const ONE_YEAR = 60 * 60 * 24 * 365;
 
 /**
- * The visitor's country (its whole entry in lib/countries.ts: currency, dial code, mobile format, VAT, payment
- * methods) and a setter that also saves it in the country cookie. Every component using it re-renders with the new
- * country as soon as it changes, wherever it was changed (header switcher, checkout toggle).
+ * The visitor's country (its full entry in lib/countries.ts) and a setter that also saves it in the country cookie.
  *
  * @example const { country } = useCountry(); // country.currency, country.dialCode, country.paymentMethods
  */
@@ -22,7 +20,7 @@ export function useCountry() {
 
   const changeCountry = useCallback(
     (next: CountryCode) => {
-      setCookie(COUNTRY_COOKIE, next, { maxAge: ONE_YEAR, path: "/" });
+      setCookie(COUNTRY_COOKIE, next, { maxAge: PREFERENCE_COOKIE_MAX_AGE, path: "/" });
       dispatch(setCountry(next));
     },
     [dispatch]

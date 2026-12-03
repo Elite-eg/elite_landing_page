@@ -1,21 +1,9 @@
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { ROUTES } from "@/lib/routes";
-import { toAppLocale } from "@/lib/locale";
-import { buildPageMetadata } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/metadata";
 import { BookingHero } from "./components/BookingHero";
 import { NextStepsSection } from "./components/NextStepsSection";
 
-interface BookSessionPageProps {
-  params: Promise<{ locale: string }>;
-}
-
-export async function generateMetadata({ params }: BookSessionPageProps): Promise<Metadata> {
-  const locale = toAppLocale((await params).locale);
-  const t = await getTranslations({ locale, namespace: "booking.meta" });
-
-  return buildPageMetadata({ locale, path: ROUTES.bookSession, title: t("title"), description: t("description") });
-}
+export const generateMetadata = pageMetadata({ namespace: "booking.meta", path: ROUTES.bookSession });
 
 export default function BookSessionPage() {
   return (

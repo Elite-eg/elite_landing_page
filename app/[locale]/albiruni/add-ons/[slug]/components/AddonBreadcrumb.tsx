@@ -6,11 +6,9 @@ import { ROUTES } from "@/lib/routes";
 
 export interface AddonBreadcrumbProps {
   category: AddonCategory;
-  /** The add-on's name (current page). */
   name: string;
 }
 
-/** "Add-ons store › Category › Add-on" (Figma "Breadcrumb"); the category opens the store filtered to it. */
 export function AddonBreadcrumb({ category, name }: AddonBreadcrumbProps) {
   const t = useTranslations("addons");
   const separator = (

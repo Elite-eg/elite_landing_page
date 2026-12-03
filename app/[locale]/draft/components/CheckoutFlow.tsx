@@ -4,27 +4,27 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { Container } from "@/app/components/shared/Container";
+import { Stepper } from "@/app/components/shared/Stepper";
 import { useCountry } from "@/app/store/useCountry";
 import { fadeInUp } from "@/lib/animations";
-import type { PaymentMethodKey } from "@/lib/countries";
-import type { CheckoutStep } from "../data/checkoutData";
+import { CHECKOUT_STEPS, type CheckoutStep } from "../data/checkoutData";
 import type { CompanyDetails } from "../data/companySchema";
 import { ActivationSuccess } from "./ActivationSuccess";
 import { BankTransferPending } from "./BankTransferPending";
-import { CheckoutStepper } from "./CheckoutStepper";
 import { CompanyDetailsStep } from "./CompanyDetailsStep";
 import { OrderSummary } from "./OrderSummary";
 import { PaymentStep } from "./PaymentStep";
+import type { PaymentMethodKey } from "@/lib/payments";
 
 const STEP_INDEX: Record<CheckoutStep, number> = { company: 0, payment: 1, result: 2 };
 
 /**
- * Subscription checkout: company details → payment (the country's methods) → activated or awaiting bank transfer.
  * The company country is the visitor's country: the toggle here and the header switcher change the same value.
  * DRAFT: state is local only; nothing is sent to a backend yet.
  */
 export function CheckoutFlow() {
   const t = useTranslations("checkout.meta");
+  const tSteps = useTranslations("checkout.steps");
   const { country, changeCountry } = useCountry();
   const [step, setStep] = useState<CheckoutStep>("company");
   const [company, setCompany] = useState<CompanyDetails | undefined>();
@@ -42,7 +42,13 @@ export function CheckoutFlow() {
       <Container className="max-w-5xl">
         {/* The flow has no hero, so the page's single h1 is visually hidden. */}
         <h1 className="sr-only">{t("title")}</h1>
-        <CheckoutStepper current={STEP_INDEX[step]} isComplete={step === "result" && !isPending} />
+        <Stepper
+          variant="bold"
+          steps={CHECKOUT_STEPS.map((key) => tSteps(key))}
+          current={STEP_INDEX[step]}
+          isComplete={step === "result" && !isPending}
+          label={tSteps("label")}
+        />
 
         <motion.div key={step} variants={fadeInUp} initial="hidden" animate="visible" className="mt-10">
           {step === "result" ? (

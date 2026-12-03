@@ -7,7 +7,7 @@ import { ReviewCard } from "./ReviewCard";
 
 export type AddonReviewsProps = Pick<AddonDetails, "rating" | "reviewCount" | "ratingBreakdown" | "reviews">;
 
-/** "Ratings" (Figma "Section/التقييمات"): the average beside the per-star bars, then the buyers' reviews. */
+/** Figma "Section/التقييمات". */
 export function AddonReviews({ rating, reviewCount, ratingBreakdown, reviews }: AddonReviewsProps) {
   const t = useTranslations("addons.details.reviews");
 

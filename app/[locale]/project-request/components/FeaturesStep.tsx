@@ -7,7 +7,6 @@ import { FEATURES } from "../data/projectRequestData";
 import { useRequestForm } from "../hooks/useRequestForm";
 import { RequestStepCard } from "./RequestStepCard";
 
-/** Step 2: what the product should do, as chips (any number, optional). */
 export function FeaturesStep() {
   const t = useTranslations("projectRequest.features");
   const { form, disabled } = useRequestForm();

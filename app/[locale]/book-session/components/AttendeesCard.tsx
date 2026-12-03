@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 const AVATAR_CLASS =
   "flex size-10 items-center justify-center rounded-full border-2 border-navy-900 font-heading text-sm font-bold text-white";
 
-/** "Who attends" note: expert + developer initials overlapping on the end side. */
 export function AttendeesCard() {
   const t = useTranslations("booking.attendeeCard");
 

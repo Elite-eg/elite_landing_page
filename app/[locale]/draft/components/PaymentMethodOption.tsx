@@ -11,11 +11,10 @@ interface PaymentMethodOptionProps {
   label: string;
   description: string;
   isSelected: boolean;
-  /** Extra fields shown under the option while it is selected (e.g. card inputs). */
   children?: ReactNode;
 }
 
-/** One selectable payment method. Must be rendered inside a Headless UI RadioGroup. */
+/** Must be rendered inside a Headless UI RadioGroup. */
 export function PaymentMethodOption({ value, icon: Icon, label, description, isSelected, children }: PaymentMethodOptionProps) {
   return (
     <div

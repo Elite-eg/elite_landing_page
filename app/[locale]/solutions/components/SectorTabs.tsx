@@ -5,7 +5,7 @@ import { FilterPills } from "@/app/components/shared/FilterPills";
 import { SECTOR_KEYS } from "@/lib/sectors";
 import { useSolutionsSector } from "../hooks/useSolutionsSector";
 
-/** Hero sector pills (Figma "Industry tabs"): picks the workday the flow below shows. Arrow keys move the choice. */
+/** Figma "Industry tabs". */
 export function SectorTabs() {
   const t = useTranslations("solutions.hero");
   const tSectors = useTranslations("nav.sectorsItems");

@@ -8,10 +8,9 @@ import { AttendanceCard } from "./AttendanceCard";
 const SIGNAL_DOTS = [0, 1, 2];
 
 /**
- * The Albiruni super app on a phone (Figma "Mobile · Super app"): greeting, attendance, today's counters, the mini
- * apps and the tab bar. The Albiruni platform hero crops the phone above its tab bar; the home hero shows all of it.
- * Labels stay on one line (an ellipsis if a translation is too long), and only the apps grid may give way, under the
- * tab bar like a scrolled list, so the screen fits in both languages.
+ * The Albiruni super app on a phone (Figma "Mobile · Super app"). Labels stay on one line (an ellipsis if a
+ * translation is too long) and only the apps grid may give way, under the tab bar like a scrolled list, so the screen
+ * fits in both languages.
  */
 export function SuperAppMockup() {
   const t = useTranslations("albiruni.mockup.app");

@@ -28,7 +28,6 @@ export type ChoiceChipsProps = BaseChoiceChipsProps &
     | { multiple: true; value: readonly string[]; onChange: (value: string[]) => void }
   );
 
-/** Figma "chip": white pill with a line border. */
 const CHIP_CLASSES =
   "relative inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border px-4 py-2.5 text-caption " +
   "font-medium leading-snug transition-colors duration-200 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-60";
@@ -39,12 +38,12 @@ const UNCHECKED_CLASSES = "border-edge bg-surface text-ink-700 hover:border-prim
 const PILL_STYLE = { borderRadius: 9999 };
 
 /**
- * Question answered with chips (agency form: business activities, yes / no). Headless UI handles the keyboard:
- * arrows move between radio chips, Space toggles a checkbox chip. Controlled, so use a react-hook-form Controller.
+ * Question answered with chips. Headless UI handles the keyboard: arrows move between radio chips, Space toggles a
+ * checkbox chip. Controlled, so use a react-hook-form Controller.
  *
- * Motion: a radio answer's navy fill glides to the chosen chip (the label turns white as it arrives); a checkbox chip
- * fades to navy while its check pops in, and the row reflows smoothly as the chip widens. Layout animations only
- * run when the answer changes, never when something else moves the form.
+ * Motion: the radio fill glides to the chosen chip and its label turns white as it arrives (delay-100); checkbox chips
+ * reflow smoothly as they widen. Layout animations only run when the answer changes, never when something else moves
+ * the form.
  *
  * @example
  * <Controller name="activities" control={control} render={({ field }) => (

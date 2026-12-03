@@ -17,7 +17,6 @@ export default function LocalizedNotFound() {
 
   return (
     <div className="relative flex min-h-[70vh] items-center justify-center overflow-hidden bg-surface-alt px-4 py-16 sm:px-6 lg:px-8">
-      {/* Background ambient glow (inset-0 + m-auto centres it in both directions) */}
       <div className="pointer-events-none absolute inset-0 m-auto size-96 rounded-full bg-secondary/10 blur-[130px] motion-safe:animate-pulse" aria-hidden="true" />
       <div className="pointer-events-none absolute bottom-10 end-10 size-72 rounded-full bg-accent/10 blur-[100px] motion-safe:animate-pulse" aria-hidden="true" />
 

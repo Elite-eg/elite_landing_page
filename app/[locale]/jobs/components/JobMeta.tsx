@@ -2,11 +2,11 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type { JobOpening } from "../data/jobsData";
 
-export type JobMetaVariant = "plain" | "chips";
+type JobMetaVariant = "plain" | "chips";
 
 export interface JobMetaProps {
   job: JobOpening;
-  /** "plain" = spaced text (Figma role card), "chips" = small pills (apply modal header). */
+  /** "plain" on the role card, "chips" in the apply modal. */
   variant?: JobMetaVariant;
   className?: string;
 }
@@ -16,7 +16,6 @@ const VARIANT_CLASSES: Record<JobMetaVariant, { list: string; item: string }> = 
   chips: { list: "gap-1.5 text-xs font-medium text-ink-700", item: "rounded-full bg-surface-alt px-2.5 py-1" },
 };
 
-/** Department, place (city · work mode) and contract type of an opening. */
 export function JobMeta({ job, variant = "plain", className }: JobMetaProps) {
   const t = useTranslations("jobs.openPositions");
   const styles = VARIANT_CLASSES[variant];

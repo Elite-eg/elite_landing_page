@@ -11,10 +11,7 @@ export interface MegaMenuPromoProps {
   promo: MegaMenuPromoData;
 }
 
-/**
- * Dark navy card at the end of a mega menu with a single orange text CTA. A free-trial CTA opens the account for a
- * signed-in customer (`listHref`).
- */
+/** Promo card at the end of a mega menu. A free-trial CTA opens the account for a signed-in customer (`listHref`). */
 export function MegaMenuPromo({ promo }: MegaMenuPromoProps) {
   const t = useTranslations("nav");
   const close = useClose();

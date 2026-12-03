@@ -4,20 +4,18 @@ import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
-import { useLocale, useTranslations } from "next-intl";
-import ApiService from "@/app/services/ApiService";
-import { log } from "@/app/services/logger";
+import { useTranslations } from "next-intl";
+import { postRequest } from "@/app/services/ApiService";
 import { useCountry } from "@/app/store/useCountry";
-import { FORM_NOTE_LINK_CLASSES } from "@/app/components/shared/form-handlers/fieldStyles";
+import { formNoteLink } from "@/app/components/shared/form-handlers/formNoteLink";
 import { FormLayout } from "@/app/components/shared/form-handlers/FormLayout";
 import { InputField } from "@/app/components/shared/form-handlers/InputField";
 import { SelectField } from "@/app/components/shared/form-handlers/SelectField";
+import { useErrorText } from "@/app/components/shared/form-handlers/useErrorText";
+import { useFollowVisitorCountry } from "@/app/components/shared/form-handlers/useFollowVisitorCountry";
 import { usePhoneField } from "@/app/components/shared/form-handlers/usePhoneField";
-import { Link } from "@/i18n/navigation";
-import { API_ENDPOINTS, type AppLocale } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
-import { COUNTRIES } from "@/lib/countries";
-import { internationalPhone } from "@/lib/phone";
+import { countryOptions } from "@/lib/countries";
 import { COMPANY_SIZES, CONTACT_NEEDS } from "../data/contactData";
 import {
   contactSchema,
@@ -25,23 +23,21 @@ import {
   type ContactValues,
   type SentContactRequest,
 } from "../data/contactSchema";
+import { API_ENDPOINTS } from "@/app/services/endpoints";
+import { useAppLocale } from "@/lib/locale";
 
 export interface ContactFormProps {
-  /** Called once the backend accepted the request (2xx), with what to show in the confirmation. */
+  /** Called after a 2xx with what the confirmation shows. */
   onSent: (request: SentContactRequest) => void;
-  /** Focus the first field when shown (the visitor came back from the confirmation to send another message). */
+  /** Focus the first field on mount (back from the confirmation to send another message). */
   focusFirstField?: boolean;
 }
 
-/**
- * Contact request: two columns from sm, the needs and message rows full width. The country starts at the visitor's
- * country, and the phone code follows the country until the visitor picks a code themselves.
- */
+/** The country starts at the visitor's; the phone code follows the Country field until the visitor picks one. */
 export function ContactForm({ onSent, focusFirstField = false }: ContactFormProps) {
   const t = useTranslations("contact.form");
-  const tValidation = useTranslations("validation");
-  const locale = useLocale() as AppLocale;
-  const countryOptions = COUNTRIES.map(({ code, name }) => ({ value: code, label: name[locale] }));
+  const errorText = useErrorText();
+  const locale = useAppLocale();
   const { country: visitorCountry } = useCountry();
   const form = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
@@ -51,41 +47,23 @@ export function ContactForm({ onSent, focusFirstField = false }: ContactFormProp
     register,
     control,
     handleSubmit,
-    resetField,
     setFocus,
-    getFieldState,
     watch,
     formState: { errors, isSubmitting },
   } = form;
-  // The automatic phone code follows the Country field.
   const phone = usePhoneField({ form, codeName: "phoneCountry", numberName: "phone", fallback: watch("country") });
-
-  // Follow the header country switcher until the visitor picks a country here.
-  useEffect(() => {
-    if (!getFieldState("country").isDirty) resetField("country", { defaultValue: visitorCountry.code });
-  }, [visitorCountry, getFieldState, resetField]);
+  useFollowVisitorCountry(form, "country");
 
   useEffect(() => {
     if (focusFirstField) setFocus("fullName");
   }, [focusFirstField, setFocus]);
 
-  const onSubmit = async ({ phoneCountry: pickedCode, phone: number, ...values }: ContactValues) => {
-    const request: SentContactRequest = { ...values, phone: internationalPhone(pickedCode || phone.code, number) };
-    try {
-      const response = await ApiService.post(API_ENDPOINTS.contactRequest, request);
-      if (response.status >= 200 && response.status < 300) {
-        onSent(request);
-        return;
-      }
-      log.warn("Contact request rejected", response.status);
-      toast.error(t("errorToast"));
-    } catch (error) {
-      log.error("Contact request failed", error);
-      toast.error(t("errorToast"));
-    }
+  const onSubmit = async ({ phoneCountry, phone: number, ...values }: ContactValues) => {
+    const request: SentContactRequest = { ...values, phone: phone.international(number) };
+    if (await postRequest(API_ENDPOINTS.contactRequest, request)) onSent(request);
+    else toast.error(t("errorToast"));
   };
 
-  const errorText = (key?: string) => (key ? tValidation(key) : undefined);
   const field = { disabled: isSubmitting } as const;
 
   return (
@@ -95,13 +73,7 @@ export function ContactForm({ onSent, focusFirstField = false }: ContactFormProp
       submitLabel={t("submit")}
       submittingLabel={t("submitting")}
       isSubmitting={isSubmitting}
-      note={t.rich("privacyNote", {
-        link: (chunks) => (
-          <Link href={ROUTES.legal.privacy} className={FORM_NOTE_LINK_CLASSES}>
-            {chunks}
-          </Link>
-        ),
-      })}
+      note={t.rich("privacyNote", { link: formNoteLink(ROUTES.legal.privacy) })}
     >
       <InputField label={t("fullName")} placeholder={t("fullNamePlaceholder")} autoComplete="name" error={errorText(errors.fullName?.message)} {...field} {...register("fullName")} />
       <InputField label={t("companyName")} placeholder={t("companyNamePlaceholder")} autoComplete="organization" error={errorText(errors.companyName?.message)} {...field} {...register("companyName")} />
@@ -116,7 +88,7 @@ export function ContactForm({ onSent, focusFirstField = false }: ContactFormProp
         name="country"
         control={control}
         render={({ field: country }) => (
-          <SelectField label={t("country")} options={countryOptions} {...country} {...field} />
+          <SelectField label={t("country")} options={countryOptions(locale)} {...country} {...field} />
         )}
       />
       <Controller

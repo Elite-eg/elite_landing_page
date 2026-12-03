@@ -8,7 +8,6 @@ import { CommunityTile } from "./CommunityTile";
 
 const COMMUNITY_ARTICLES = SAMPLE_ARTICLES.filter((article) => article.community);
 
-/** "From the field": three article teasers with their reading time (articles from the learning library). */
 export function ArticlesSection() {
   const t = useTranslations("community.articles");
   const tArticles = useTranslations("learn.articles");

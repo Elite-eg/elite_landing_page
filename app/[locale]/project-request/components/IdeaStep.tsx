@@ -8,7 +8,7 @@ import { ATTACHMENT_ACCEPT, ATTACHMENT_MAX_MB } from "../data/projectRequestData
 import { useRequestForm } from "../hooks/useRequestForm";
 import { RequestStepCard } from "./RequestStepCard";
 
-/** Step 5: the idea in the visitor's words, plus one optional file (checked as soon as it is picked). */
+/** The optional file is validated as soon as it is picked, not on submit. */
 export function IdeaStep() {
   const t = useTranslations("projectRequest.idea");
   const { form, errors, disabled, errorText } = useRequestForm();

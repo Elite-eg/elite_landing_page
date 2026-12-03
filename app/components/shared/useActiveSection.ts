@@ -9,7 +9,6 @@ const ACTIVE_LINE = 160;
  * Id of the section being read: the lowest one whose top has passed the line under the header, or the first id
  * before any has (page top). Ids may be listed in any order (add-on tabs don't follow the page order).
  * Returns a setter too, so a clicked link can highlight at once, before the smooth scroll ends.
- * Policy "On this page" list, add-on page tabs.
  */
 export function useActiveSection(ids: readonly string[]): [string | undefined, (id: string) => void] {
   const [activeId, setActiveId] = useState(ids[0]);

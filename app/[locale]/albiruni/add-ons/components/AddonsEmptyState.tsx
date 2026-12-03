@@ -6,7 +6,6 @@ import { Button } from "@/app/components/shared/Button";
 import { DEFAULT_ADDONS_QUERY } from "@/lib/addons";
 import { useAddonsQuery } from "../hooks/useAddonsQuery";
 
-/** Shown in place of the grid when nothing matches: what to try next, and a way back to every add-on. */
 export function AddonsEmptyState() {
   const t = useTranslations("addons.empty");
   const { setQuery } = useAddonsQuery();

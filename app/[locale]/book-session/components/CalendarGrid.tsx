@@ -13,7 +13,6 @@ export interface CalendarGridProps {
   dayLabel: (day: number) => string;
 }
 
-/** Saturday-first month grid. Past days and Fridays are shown but can't be picked. */
 export function CalendarGrid({ year, month, minDate, selectedDay, onSelectDay, dayLabel }: CalendarGridProps) {
   const t = useTranslations("booking.weekdays");
   const startOffset = weekdayColumn(new Date(year, month, 1));

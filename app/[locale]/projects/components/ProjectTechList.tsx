@@ -4,7 +4,6 @@ export interface ProjectTechListProps {
   tech: string[];
 }
 
-/** Small grey chips: the technologies and services behind the project. */
 export function ProjectTechList({ tech }: ProjectTechListProps) {
   const t = useTranslations("projects.card");
 

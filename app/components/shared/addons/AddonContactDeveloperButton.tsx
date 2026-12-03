@@ -9,7 +9,7 @@ export type AddonContactDeveloperButtonProps = Omit<ButtonAsLinkProps, "href" | 
 
 /**
  * "Contact the developer" (outline by default). TBD: there is no developer messaging yet, so it opens WhatsApp with a
- * message naming the add-on and its developer. Add-on page, purchase complete page, My purchases.
+ * message naming the add-on and its developer.
  */
 export function AddonContactDeveloperButton({ addon, variant = "outline", ...buttonProps }: AddonContactDeveloperButtonProps) {
   const t = useTranslations("addons.contactDeveloper");

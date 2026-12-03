@@ -1,29 +1,25 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { sequenceConnector, sequenceMarker, sequenceStep } from "@/lib/animations";
 import type { SectorKey } from "@/lib/sectors";
 import { cn } from "@/lib/utils";
 import type { DayStep } from "../data/solutionsData";
+import { useIsRtl } from "@/lib/locale";
 
 export interface SectorDayStepProps {
   sector: SectorKey;
   step: DayStep;
-  /** Position in the day, from 0: sets its turn in the motion; the first step is orange (where the day starts). */
+  /** From 0: sets its turn in the motion. */
   index: number;
-  /** The last step has no line to a next one. */
   isLast: boolean;
 }
 
-/**
- * One moment of the workday (Figma "Step"): icon circle on the line, time, title, what happens. Centred under its
- * circle across the row from lg; beside it, down the start side, below that. The line to the next step draws as
- * the steps rise one after another (variants from the list).
- */
+/** Gets its motion variants' state from the parent SectorDayFlow list. */
 export function SectorDayStep({ sector, step: { key, time, icon: Icon }, index, isLast }: SectorDayStepProps) {
   const t = useTranslations(`solutions.day.${sector}.steps.${key}`);
-  const isRtl = useLocale() === "ar";
+  const isRtl = useIsRtl();
   const isFirst = index === 0;
 
   return (

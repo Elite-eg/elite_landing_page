@@ -12,6 +12,7 @@ import type { CountryCode } from "@/lib/countries";
 import { EMPTY_COMPANY, companySchema, type CompanyDetails } from "../data/companySchema";
 import { CheckoutPanel } from "./CheckoutPanel";
 import { CountryToggle } from "./CountryToggle";
+import { useErrorText } from "@/app/components/shared/form-handlers/useErrorText";
 
 interface CompanyDetailsStepProps {
   country: CountryCode;
@@ -23,7 +24,7 @@ interface CompanyDetailsStepProps {
 /** P-01 · Company details. Country lives in the parent so the order summary updates live. */
 export function CompanyDetailsStep({ country, onCountryChange, defaultValues, onSubmit }: CompanyDetailsStepProps) {
   const t = useTranslations("checkout.company");
-  const tValidation = useTranslations("validation");
+  const errorText = useErrorText();
   const schema = useMemo(() => companySchema(country), [country]);
   const form = useForm<CompanyDetails>({
     resolver: zodResolver(schema),
@@ -37,7 +38,6 @@ export function CompanyDetailsStep({ country, onCountryChange, defaultValues, on
   // The automatic phone code follows the company country.
   const phone = usePhoneField({ form, codeName: "phoneCountry", numberName: "phone", fallback: country });
 
-  const errorText = (key?: string) => (key ? tValidation(key) : undefined);
 
   return (
     <CheckoutPanel title={t("title")} subtitle={t("subtitle")}>

@@ -16,7 +16,7 @@ export interface HeaderNavbarProps {
   onOpenMobileMenu: () => void;
 }
 
-/** White main bar: logo lockup, nav (with mega menus) and the primary CTA. */
+/** Main bar: logo, nav (with mega menus) and the primary CTA. */
 export function HeaderNavbar({ isScrolled, onOpenMobileMenu }: HeaderNavbarProps) {
   const t = useTranslations("nav");
 

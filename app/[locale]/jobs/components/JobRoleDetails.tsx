@@ -11,10 +11,7 @@ export interface JobRoleDetailsProps {
   job: JobOpening;
 }
 
-/**
- * "About the role" card in the apply modal: summary + requirements, which expand and collapse smoothly
- * (collapsed first, so the form stays close).
- */
+/** Requirements start collapsed so the form stays close. */
 export function JobRoleDetails({ job }: JobRoleDetailsProps) {
   const t = useTranslations("jobs");
   const reduceMotion = useReducedMotion();
@@ -36,7 +33,7 @@ export function JobRoleDetails({ job }: JobRoleDetailsProps) {
               />
             </DisclosureButton>
 
-            {/* The motion wrapper animates (Headless UI's own `transition` prop would clash); the panel stays static inside. */}
+            {/* Motion animates the wrapper; Headless UI's own `transition` would clash, so the panel stays static. */}
             <AnimatePresence initial={false}>
               {open && (
                 <motion.div

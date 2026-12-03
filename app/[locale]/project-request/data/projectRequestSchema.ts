@@ -15,15 +15,14 @@ import {
 
 const extensionOf = (file: File) => file.name.split(".").pop()?.toLowerCase() ?? "";
 
-/** The optional attachment: none, or one file of an accepted type within the size limit. */
 const attachmentSchema = z
   .custom<File | null>((value) => value === null || (typeof File !== "undefined" && value instanceof File))
   .refine((file) => !file || (ATTACHMENT_EXTENSIONS as readonly string[]).includes(extensionOf(file)), "attachmentTypeInvalid")
   .refine((file) => !file || file.size <= ATTACHMENT_MAX_BYTES, "attachmentTooLarge");
 
 /**
- * Error messages are message keys inside the "validation" namespace. Built per country (the visitor's): the mobile
- * number is checked against its code until the visitor picks one.
+ * Error messages are keys in the "validation" namespace. Built per visitor country: the mobile number is checked
+ * against its code until the visitor picks one.
  */
 export const projectRequestSchema = (country: CountryCode) =>
   z
@@ -47,7 +46,7 @@ export type ProjectRequestValues = z.infer<ReturnType<typeof projectRequestSchem
 /** What the confirmation repeats: the answers, with the phone in international form. The file itself is not kept. */
 export type SentProjectRequest = Omit<ProjectRequestValues, "phoneCountry" | "attachment">;
 
-/** Empty form: nothing chosen, the market at the visitor's country, the phone code automatic (""). */
+/** The market starts at the visitor's country; `phoneCountry: ""` = automatic code. */
 export const emptyProjectRequest = (country: CountryCode): ProjectRequestValues => ({
   productType: "",
   features: [],

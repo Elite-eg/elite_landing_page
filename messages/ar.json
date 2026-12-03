@@ -691,6 +691,21 @@
     "countryCode": "رمز الدولة",
     "countryCodeDetected": "تم تحديد رمز الدولة تلقائياً"
   },
+  "cities": {
+    "cairo": "القاهرة",
+    "giza": "الجيزة",
+    "alexandria": "الإسكندرية",
+    "mansoura": "المنصورة",
+    "tanta": "طنطا",
+    "assiut": "أسيوط",
+    "riyadh": "الرياض",
+    "jeddah": "جدة",
+    "makkah": "مكة المكرمة",
+    "madinah": "المدينة المنورة",
+    "dammam": "الدمام",
+    "khobar": "الخبر",
+    "other": "مدينة أخرى"
+  },
   "pagination": {
     "label": "صفحات النتائج",
     "previous": "السابق",
@@ -1172,21 +1187,6 @@
       "emailPlaceholder": "name@office.com",
       "city": "المدينة",
       "cityPlaceholder": "اختر المدينة",
-      "cities": {
-        "cairo": "القاهرة",
-        "giza": "الجيزة",
-        "alexandria": "الإسكندرية",
-        "mansoura": "المنصورة",
-        "tanta": "طنطا",
-        "assiut": "أسيوط",
-        "riyadh": "الرياض",
-        "jeddah": "جدة",
-        "makkah": "مكة المكرمة",
-        "madinah": "المدينة المنورة",
-        "dammam": "الدمام",
-        "khobar": "الخبر",
-        "other": "مدينة أخرى"
-      },
       "clientCount": "عدد عملائك تقريباً",
       "clientCountPlaceholder": "اختر العدد",
       "clientCounts": {

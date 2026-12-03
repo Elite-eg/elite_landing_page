@@ -1,22 +1,19 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
-import { FiHome } from "react-icons/fi";
-import { Button } from "@/app/components/shared/Button";
+import { useTranslations } from "next-intl";
+import { BackHomeButton } from "@/app/components/shared/BackHomeButton";
 import { SuccessPanel } from "@/app/components/shared/SuccessPanel";
-import { type AppLocale } from "@/lib/constants";
-import { ROUTES } from "@/lib/routes";
 import { countryByCode } from "@/lib/countries";
 import type { SentAgencyApplication } from "../data/agencySchema";
+import { useAppLocale } from "@/lib/locale";
 
 export interface AgencySuccessProps {
   application: SentAgencyApplication;
 }
 
-/** Shown in the form's card once the application was accepted: what we received, then back home. */
 export function AgencySuccess({ application }: AgencySuccessProps) {
   const t = useTranslations("agents");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
 
   return (
     <SuccessPanel
@@ -34,15 +31,7 @@ export function AgencySuccess({ application }: AgencySuccessProps) {
         { label: t("form.about"), value: application.about, wide: true },
       ]}
     >
-      <Button
-        href={ROUTES.home}
-        variant="primary"
-        icon={<FiHome />}
-        iconPosition="start"
-        className="mx-auto bg-primary-deep shadow-md hover:bg-primary-dark"
-      >
-        {t("success.backHome")}
-      </Button>
+      <BackHomeButton>{t("success.backHome")}</BackHomeButton>
     </SuccessPanel>
   );
 }

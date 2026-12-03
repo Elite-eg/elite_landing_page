@@ -1,10 +1,10 @@
 "use client";
 
 import { Listbox, ListboxButton } from "@headlessui/react";
-import { useLocale } from "next-intl";
 import { FiChevronDown } from "react-icons/fi";
 import { COUNTRIES, countryByCode, type CountryCode } from "@/lib/countries";
 import { SelectMenu } from "./SelectMenu";
+import { useIsRtl } from "@/lib/locale";
 
 /** Dial codes only ("+20", "+966"), each in an LTR isolate so Arabic doesn't show "20+". */
 const DIAL_CODE_OPTIONS = COUNTRIES.map(({ code, dialCode }) => ({ value: code, label: `⁦${dialCode}⁩` }));
@@ -22,13 +22,10 @@ export interface PhoneCountryPickerProps extends PhoneCountryCode {
   disabled?: boolean;
 }
 
-/**
- * Grey dial code segment ("+20 ▾", Figma "Phone field") at the start of the phone box. Its list shows the dial
- * codes only, lined up with the box's left edge in both languages. Used by InputField only.
- */
+/** Dial code segment of `<InputField as="phone">`; its list lines up with the box's left edge in both languages. */
 export function PhoneCountryPicker({ value, onChange, label, disabled }: PhoneCountryPickerProps) {
   // The menu is portaled into the page's direction, where "end" is the left edge in Arabic.
-  const anchor = useLocale() === "ar" ? "bottom end" : "bottom start";
+  const anchor = useIsRtl() ? "bottom end" : "bottom start";
 
   return (
     <Listbox value={value} onChange={onChange} disabled={disabled}>

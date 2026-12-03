@@ -12,7 +12,6 @@ import { MENU_ITEM_CLASSES } from "../menuStyles";
 /** primary: account pages · albiruni: the customer's Albiruni systems · danger: sign out. */
 export type AccountMenuTone = "primary" | "albiruni" | "danger";
 
-/** Tinted icon tile that fills with its colour while the row has focus; danger rows are red throughout. */
 const TONE_CLASSES: Record<AccountMenuTone, { row: string; tile: string }> = {
   primary: {
     row: "text-body data-[focus]:bg-surface-alt",
@@ -44,10 +43,7 @@ interface AccountMenuItemProps {
   flipIconInRtl?: boolean;
 }
 
-/**
- * One row of the header account menu (Headless UI `MenuItem`: arrow keys, Enter, closes the menu). Link rows show a
- * small arrow that slides in on focus; the icon tile fills with the row's colour.
- */
+/** One row of the header account menu (Headless UI `MenuItem`: arrow keys, Enter, closes the menu). */
 export function AccountMenuItem({ label, icon: Icon, tone, index, href, onClick, flipIconInRtl }: AccountMenuItemProps) {
   const styles = TONE_CLASSES[tone];
   const className = cn(MENU_ITEM_CLASSES, "group w-full py-2 text-start", styles.row);

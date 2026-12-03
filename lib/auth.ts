@@ -1,21 +1,16 @@
 import type { CountryCode } from "./countries";
 import type { SectorKey } from "./sectors";
 
-/**
- * Customer accounts: the shapes the sign-in and free-trial pages use, and what the auth service answers with
- * (`app/services/auth/authService.ts`). The backend's contract (TBD) must return the same shapes.
- */
+/** Customer account shapes used by the sign-in / free-trial pages and authService. TBD: the backend must match. */
 
 /** Digits of a one-time code. */
 export const CODE_LENGTH = 6;
 
-/** Seconds before a new code can be asked for. */
 export const CODE_RESEND_SECONDS = 60;
 
-/** How a one-time code reaches the customer. */
 export type CodeChannel = "whatsapp" | "sms";
 
-/** A code sent to a mobile number, waiting to be entered (sign-in with a code, free-trial sign-up). */
+/** A code sent to a mobile number, waiting to be entered. */
 export interface CodeVerification {
   id: string;
   /** International form, "+20 1022994567". */
@@ -29,7 +24,6 @@ export interface SignInCredentials {
   password: string;
 }
 
-/** What the free-trial sign-up sends. */
 export interface TrialSignup {
   name: string;
   companyName: string;
@@ -40,10 +34,9 @@ export interface TrialSignup {
   sector: SectorKey;
 }
 
-/** Why the service turned a request down. Each one is a message key in the `validation` namespace. */
+/** Why a request was refused: message keys in the `validation` namespace. */
 export type AuthError = "credentialsInvalid" | "accountNotFound" | "accountExists" | "codeInvalid";
 
-/** The service's answer: `ok` with its data, or the reason it was refused. */
 export type AuthResult<Error extends AuthError, Data extends object = object> =
   | ({ ok: true } & Data)
   | { ok: false; error: Error };

@@ -1,14 +1,7 @@
-import type { Metadata } from "next";
 import { PolicyPage } from "@/app/components/shared/policy/PolicyPage";
-import { buildPolicyMetadata } from "@/app/components/shared/policy/policyMetadata";
+import { policyMetadata } from "@/app/components/shared/policy/policyMetadata";
 
-interface SlaPageProps {
-  params: Promise<{ locale: string }>;
-}
-
-export async function generateMetadata({ params }: SlaPageProps): Promise<Metadata> {
-  return buildPolicyMetadata("sla", (await params).locale);
-}
+export const generateMetadata = policyMetadata("sla");
 
 export default function SlaPage() {
   return <PolicyPage policy="sla" />;

@@ -7,8 +7,8 @@ export interface ScrollablePillsProps {
 }
 
 /**
- * Centres a segmented pill track; on phones, where it is wider than the screen, it scrolls sideways from edge to
- * edge instead (auto margins drop to 0 on overflow, so the start of the track stays reachable).
+ * Centres a pill track; when it is wider than the screen it scrolls sideways edge to edge instead (auto margins drop
+ * to 0 on overflow, so the track's start stays reachable).
  */
 export function ScrollablePills({ children, className }: ScrollablePillsProps) {
   return (

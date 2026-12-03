@@ -8,7 +8,6 @@ import { usePricingConfig } from "../hooks/usePricingConfig";
 import { SectorOption } from "./SectorOption";
 import { StepLabel } from "./StepLabel";
 
-/** Step 1: the sector cards (one row at every width). The plans below follow the choice. */
 export function SectorPicker() {
   const t = useTranslations("albiruniPricing.sectors");
   const { sector, setSector } = usePricingConfig();

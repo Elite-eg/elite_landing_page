@@ -16,7 +16,7 @@ export interface PolicyTocProps {
   className?: string;
 }
 
-/** "On this page" links to the sections; the section being read is highlighted (sticky beside the content from lg). */
+/** "On this page" links to the sections; the section being read is highlighted. */
 export function PolicyToc({ title, items, className }: PolicyTocProps) {
   const titleId = useId();
   const [activeId, setActiveId] = useActiveSection(items.map(({ id }) => id));

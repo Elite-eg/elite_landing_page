@@ -14,11 +14,6 @@ export interface PlanCardProps {
   plan: PricingPlan;
 }
 
-/**
- * One plan (Figma "Plan"): name, price, who it is for, what it includes and its button.
- * The featured plan is the navy "most popular" card, and its copy follows the chosen sector.
- * A plan chosen for the apps step gets an orange border.
- */
 export function PlanCard({ plan }: PlanCardProps) {
   const t = useTranslations("albiruniPricing.plans");
   const { sector, plan: chosenPlan } = usePricingConfig();

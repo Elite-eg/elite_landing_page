@@ -6,11 +6,11 @@ import { Link } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { MORE_PLATFORM_APPS } from "../data/homeData";
-import { lineBreak } from "../utils/richText";
+import { lineBreak } from "@/app/components/shared/richText";
 import { SECTION_TITLE_LEADING } from "@/app/components/shared/sectionTitleClasses";
 import { AppsExplorer } from "./AppsExplorer";
 
-/** "Start with what you need today" (Figma "Albiruni apps"): filterable app grid, then the apps not shown. */
+/** Figma "Albiruni apps". */
 export function AppsSection() {
   const t = useTranslations("home.apps");
   const moreApps = MORE_PLATFORM_APPS.map((key) => t(`moreItems.${key}`)).join(t("listSeparator"));

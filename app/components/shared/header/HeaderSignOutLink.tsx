@@ -10,7 +10,7 @@ export interface HeaderSignOutLinkProps {
   className?: string;
 }
 
-/** "Sign out" among the drawer's small links (shaped like `HeaderTopBarLink`, red like the menu's); closes the drawer. */
+/** "Sign out" among the drawer's small links; closes the drawer. */
 export function HeaderSignOutLink({ className }: HeaderSignOutLinkProps) {
   const t = useTranslations("auth");
   const close = useClose();

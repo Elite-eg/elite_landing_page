@@ -9,6 +9,7 @@ import { log } from "@/app/services/logger";
 import { AUTH_LINK_CLASSES } from "@/app/components/shared/auth/authStyles";
 import { FormLayout } from "@/app/components/shared/form-handlers/FormLayout";
 import { InputField } from "@/app/components/shared/form-handlers/InputField";
+import { useErrorText } from "@/app/components/shared/form-handlers/useErrorText";
 import { whatsappUrl } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { EMPTY_PASSWORD_SIGN_IN, passwordSignInSchema, type PasswordSignInValues } from "../data/signInSchemas";
@@ -17,14 +18,11 @@ interface PasswordSignInFormProps {
   onSignedIn: () => void;
 }
 
-/**
- * P-04 · Sign in with an email (or mobile number) and password. A refused sign-in shows under the password.
- * "Forgot your password?" opens WhatsApp with a prefilled message until there is a reset flow (TBD).
- */
+/** P-04 · Password sign-in. TBD: "Forgot your password?" opens WhatsApp until there is a reset flow. */
 export function PasswordSignInForm({ onSignedIn }: PasswordSignInFormProps) {
   const t = useTranslations("login.password");
   const tAuth = useTranslations("auth");
-  const tValidation = useTranslations("validation");
+  const errorText = useErrorText();
   const {
     register,
     handleSubmit,
@@ -46,7 +44,6 @@ export function PasswordSignInForm({ onSignedIn }: PasswordSignInFormProps) {
     }
   };
 
-  const errorText = (key?: string) => (key ? tValidation(key) : undefined);
   const field = { disabled: isSubmitting } as const;
 
   return (

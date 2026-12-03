@@ -8,7 +8,6 @@ interface CheckoutPanelProps {
   className?: string;
 }
 
-/** White card that frames each checkout step. */
 export function CheckoutPanel({ title, subtitle, children, className }: CheckoutPanelProps) {
   return (
     <div className={cn("rounded-2xl border border-edge bg-surface p-6 shadow-card sm:p-8", className)}>

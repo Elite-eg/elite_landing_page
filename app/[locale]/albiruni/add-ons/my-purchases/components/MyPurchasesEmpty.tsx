@@ -3,7 +3,6 @@ import { FiShoppingBag } from "react-icons/fi";
 import { Button } from "@/app/components/shared/Button";
 import { ROUTES } from "@/lib/routes";
 
-/** Shown when the customer hasn't bought anything yet: what will appear here, and the way to the store. */
 export function MyPurchasesEmpty() {
   const t = useTranslations("addons.myPurchases.empty");
 

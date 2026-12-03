@@ -1,11 +1,10 @@
 "use client";
 
 import { Label, Radio, RadioGroup } from "@headlessui/react";
-import { useLocale } from "next-intl";
 import { FIELD_LABEL_CLASSES } from "@/app/components/shared/form-handlers/fieldStyles";
-import type { AppLocale } from "@/lib/constants";
 import { COUNTRIES, type CountryCode } from "@/lib/countries";
 import { cn } from "@/lib/utils";
+import { useAppLocale } from "@/lib/locale";
 
 interface CountryToggleProps {
   label: string;
@@ -13,9 +12,8 @@ interface CountryToggleProps {
   onChange: (value: CountryCode) => void;
 }
 
-/** Segmented country picker, one equal segment per entry of COUNTRIES (keyboard accessible radio group). */
 export function CountryToggle({ label, value, onChange }: CountryToggleProps) {
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
 
   return (
     <RadioGroup value={value} onChange={onChange}>

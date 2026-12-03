@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { FiChevronDown } from "react-icons/fi";
 import { SelectMenu } from "@/app/components/shared/form-handlers/SelectMenu";
 
-export interface FilterMenuOption<T extends string> {
+interface FilterMenuOption<T extends string> {
   value: T;
   /** Already-translated label. */
   label: string;
@@ -20,10 +20,7 @@ export interface FilterMenuProps<T extends string> {
   alwaysShowValue?: boolean;
 }
 
-/**
- * Toolbar dropdown (Figma "Filter/…", "Sort"): a white pill naming the filter and its value ("Compatibility: 2.4"),
- * opening the shared SelectMenu list (keyboard: arrows, type-ahead, Enter, Escape).
- */
+/** Figma "Filter/…" and "Sort": names the filter and its value ("Compatibility: 2.4"). */
 export function FilterMenu<T extends string>({ label, value, options, onChange, alwaysShowValue = false }: FilterMenuProps<T>) {
   const t = useTranslations("addons.filters");
   const selected = options.find((option) => option.value === value);

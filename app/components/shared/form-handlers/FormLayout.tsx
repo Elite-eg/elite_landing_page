@@ -24,9 +24,8 @@ export interface FormLayoutProps {
 }
 
 /**
- * The one layout of every page form (the contact form): title, fields on an 18px grid, the full-width orange
- * submit with its arrow, and a note under it. Put it in a `FormCard`. Enters and exits with fadeInUp, so it can
- * swap with its SuccessPanel inside <AnimatePresence>.
+ * The one layout of every page form: title, fields, submit and note. Put it in a `FormCard`. Enters and exits with
+ * fadeInUp, so it can swap with its SuccessPanel inside <AnimatePresence>.
  */
 export function FormLayout({
   title,

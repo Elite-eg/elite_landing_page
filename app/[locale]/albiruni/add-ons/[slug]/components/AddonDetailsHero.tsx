@@ -9,7 +9,7 @@ import { fadeInUp, heroStagger, heroTextReveal } from "@/lib/animations";
 import { AddonBreadcrumb } from "./AddonBreadcrumb";
 import { AddonMetaLine } from "./AddonMetaLine";
 
-export type AddonHeroData = Pick<
+type AddonHeroData = Pick<
   AddonDetails,
   "name" | "category" | "icon" | "developer" | "rating" | "reviewCount" | "installs" | "version" | "versions"
 >;
@@ -18,10 +18,6 @@ export interface AddonDetailsHeroProps {
   addon: AddonHeroData;
 }
 
-/**
- * Grey band (Figma "Top"): breadcrumb, then the add-on's icon beside its name, developer and meta line.
- * The page's one orchestrated entrance.
- */
 export function AddonDetailsHero({ addon }: AddonDetailsHeroProps) {
   return (
     <section className="bg-surface-alt py-8">

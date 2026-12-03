@@ -8,7 +8,7 @@ export interface Sector {
   icon: IconType;
 }
 
-/** Sector cards in display order (home, solutions), each opening the solutions page on its sector's workday. */
+/** Sector cards in display order (home, solutions). */
 export const SECTORS: readonly Sector[] = [
   { key: "distribution", icon: FiTruck },
   { key: "fieldSales", icon: FiMapPin },

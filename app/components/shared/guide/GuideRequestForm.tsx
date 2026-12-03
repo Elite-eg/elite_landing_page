@@ -6,18 +6,17 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import toast from "react-hot-toast";
 import { useTranslations } from "next-intl";
-import ApiService from "@/app/services/ApiService";
-import { log } from "@/app/services/logger";
+import { postRequest } from "@/app/services/ApiService";
 import { useCountry } from "@/app/store/useCountry";
 import { FormCard } from "@/app/components/shared/form-handlers/FormCard";
 import { FormLayout } from "@/app/components/shared/form-handlers/FormLayout";
 import { InputField } from "@/app/components/shared/form-handlers/InputField";
+import { useErrorText } from "@/app/components/shared/form-handlers/useErrorText";
 import { usePhoneField } from "@/app/components/shared/form-handlers/usePhoneField";
-import { API_ENDPOINTS } from "@/lib/constants";
 import type { CountryCode } from "@/lib/countries";
-import { internationalPhone } from "@/lib/phone";
 import { mobileNumberCheck, phoneFieldsSchema } from "@/lib/validation";
 import type { GuideKey } from "./guidesData";
+import { API_ENDPOINTS } from "@/app/services/endpoints";
 
 /**
  * Error messages are message keys inside the "validation" namespace. Built per country: the WhatsApp number is
@@ -39,13 +38,10 @@ interface GuideRequestFormProps {
   guide: GuideKey;
 }
 
-/**
- * Name + WhatsApp number (the shared phone field: dial code from the visitor's country, checked per country), in the
- * shared form card and layout.
- */
+/** Guide request: name + WhatsApp number. */
 export function GuideRequestForm({ guide }: GuideRequestFormProps) {
   const t = useTranslations("guides.common.form");
-  const tValidation = useTranslations("validation");
+  const errorText = useErrorText();
   const { country } = useCountry();
   const schema = useMemo(() => guideRequestSchema(country.code), [country]);
   const form = useForm<GuideRequestValues>({ resolver: zodResolver(schema), defaultValues: EMPTY_REQUEST });
@@ -57,27 +53,14 @@ export function GuideRequestForm({ guide }: GuideRequestFormProps) {
   } = form;
   const phone = usePhoneField({ form, codeName: "phoneCountry", numberName: "phone" });
 
-  const onSubmit = async ({ phoneCountry: pickedCode, phone: number, ...values }: GuideRequestValues) => {
-    try {
-      const response = await ApiService.post(API_ENDPOINTS.guideRequest, {
-        guide,
-        ...values,
-        phone: internationalPhone(pickedCode || phone.code, number),
-      });
-      if (response.status >= 200 && response.status < 300) {
-        toast.success(t("success"));
-        reset();
-        return;
-      }
-      log.warn("Guide request rejected", response.status);
+  const onSubmit = async ({ phoneCountry, phone: number, ...values }: GuideRequestValues) => {
+    if (!(await postRequest(API_ENDPOINTS.guideRequest, { guide, ...values, phone: phone.international(number) }))) {
       toast.error(t("error"));
-    } catch (error) {
-      log.error("Guide request failed", error);
-      toast.error(t("error"));
+      return;
     }
+    toast.success(t("success"));
+    reset();
   };
-
-  const errorText = (key?: string) => (key ? tValidation(key) : undefined);
 
   return (
     <FormCard>

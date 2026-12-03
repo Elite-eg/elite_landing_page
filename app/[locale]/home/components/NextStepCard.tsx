@@ -8,10 +8,7 @@ export interface NextStepCardProps {
   step: NextStep;
 }
 
-/**
- * A free offer on the navy band (Figma "Magnet"): icon tile and a badge (time it takes or "PDF"), title, what you
- * get and the action, which is the link and covers the whole card. The featured card is solid orange.
- */
+/** Figma "Magnet". */
 export function NextStepCard({ step: { key, icon: Icon, href, featured = false } }: NextStepCardProps) {
   const t = useTranslations(`home.nextSteps.items.${key}`);
   const titleId = `next-step-${key}`;

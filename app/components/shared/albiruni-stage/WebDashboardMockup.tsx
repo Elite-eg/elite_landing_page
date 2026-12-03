@@ -6,7 +6,7 @@ import { DashboardTopBar } from "./DashboardTopBar";
 import { RecentOrders } from "./RecentOrders";
 import { WeeklySalesChart } from "./WeeklySalesChart";
 
-/** Albiruni web dashboard (Figma "Web · Albiruni dashboard"): top bar, stat tiles, weekly sales and latest orders. */
+/** Albiruni web dashboard (Figma "Web · Albiruni dashboard"). */
 export function WebDashboardMockup() {
   const t = useTranslations("albiruni.mockup.dashboard");
 

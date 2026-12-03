@@ -4,10 +4,6 @@ import { motion } from "framer-motion";
 import { FiKey, FiLock } from "react-icons/fi";
 import { floatLoop } from "@/lib/animations";
 
-/**
- * Code-drawn lock (the page's one bold moment): navy gradient tile over white dots with an orange key badge, a soft
- * orange glow and a slow ping ring behind it; the tile floats gently. Decorative.
- */
 export function ForbiddenEmblem() {
   return (
     <div aria-hidden="true" className="relative isolate">

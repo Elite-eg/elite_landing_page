@@ -23,10 +23,7 @@ export interface InfoTileProps {
   tone?: InfoTileTone;
 }
 
-/**
- * Figma "Tile": optional lead, title and one line of detail. Rests on a small shadow; hover: border, bigger shadow
- * and title tint. It is a `group/tile`, so a lead can react to the hover too (StepNumber turns orange).
- */
+/** Figma "Tile": optional lead, title and detail. A `group/tile`, so a lead can react to the hover (StepNumber). */
 export function InfoTile({ title, text, lead, tone = "surface" }: InfoTileProps) {
   return (
     <article

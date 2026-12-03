@@ -1,7 +1,8 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { FiFile } from "react-icons/fi";
 import type { AddonFile } from "@/lib/addons";
-import { intlLocale } from "@/lib/locale";
+import { formatNumber } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 export interface AddonFileCardProps {
   file: Pick<AddonFile, "name" | "sizeBytes">;
@@ -9,11 +10,11 @@ export interface AddonFileCardProps {
 
 const MEGABYTE = 1024 * 1024;
 
-/** A bought add-on's file (Figma "File"): file icon tile, file name, "Full source code · 6.4 MB". */
+/** A bought add-on's file (Figma "File") with its size. */
 export function AddonFileCard({ file }: AddonFileCardProps) {
   const t = useTranslations("addons.file");
-  const locale = useLocale();
-  const size = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: 1 }).format(file.sizeBytes / MEGABYTE);
+  const locale = useAppLocale();
+  const size = formatNumber(file.sizeBytes / MEGABYTE, locale, { maximumFractionDigits: 1 });
 
   return (
     <div className="flex items-center gap-3 rounded-xl border border-edge px-4 py-3.5">

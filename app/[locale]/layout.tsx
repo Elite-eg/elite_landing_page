@@ -15,7 +15,7 @@ import { Footer } from "@/app/components/shared/footer/Footer";
 import { WhatsAppButton } from "@/app/components/shared/WhatsAppButton";
 import { CountryAutoDetect } from "@/app/components/shared/country/CountryAutoDetect";
 import { COMPANY_INFO } from "@/lib/constants";
-import { toAppLocale } from "@/lib/locale";
+import { isRtlLocale, toAppLocale } from "@/lib/locale";
 import { DEFAULT_OG_IMAGE, OG_LOCALES, SITE_KEYWORDS, SITE_URL } from "@/lib/metadata";
 import { visitorCountry } from "@/lib/visitorCountry";
 import { hasSession } from "@/app/services/auth/serverSession";
@@ -136,7 +136,7 @@ export default async function LocaleLayout({
 
   return (
     <html
-      dir={locale === "ar" ? "rtl" : "ltr"}
+      dir={isRtlLocale(locale) ? "rtl" : "ltr"}
       lang={locale}
       className={`${alexandria.variable} ${readexPro.variable} ${poppins.variable} overflow-x-hidden max-w-full w-full`}
     >

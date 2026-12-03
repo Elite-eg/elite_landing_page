@@ -1,22 +1,22 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { AddonDetailList } from "@/app/components/shared/addons/AddonDetailList";
 import { useAddonAmount } from "@/app/components/shared/addons/useAddonAmount";
 import { usePaymentLabel } from "@/app/components/shared/addons/usePaymentLabel";
 import type { AddonPurchase } from "@/lib/addons";
-import { formatLongDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { PurchasePanel } from "./PurchasePanel";
+import { formatLongDate } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 export interface PurchaseOrderCardProps {
   purchase: AddonPurchase;
   className?: string;
 }
 
-/** "Order summary" (Figma "Order"): the order's details, the amounts paid with VAT, and how long updates are free. */
 export function PurchaseOrderCard({ purchase, className }: PurchaseOrderCardProps) {
   const t = useTranslations("addons.purchaseComplete");
   const tOrder = useTranslations("addons.order");
-  const locale = useLocale();
+  const locale = useAppLocale();
   const formatAmount = useAddonAmount();
   const paymentLabel = usePaymentLabel();
   const { addon, amounts } = purchase;

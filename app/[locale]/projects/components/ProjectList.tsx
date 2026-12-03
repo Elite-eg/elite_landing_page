@@ -9,15 +9,11 @@ import { ProjectCard } from "./ProjectCard";
 
 export interface ProjectListProps {
   projects: Project[];
-  /** Changes with the filter: the current list fades out, then the new cards rise in. */
+  /** A change swaps the whole list (old one fades out, new cards rise in). */
   filterKey: string;
 }
 
-/**
- * Cards rise in as they scroll into view (Figma motion). A filter change swaps the whole list, and the height
- * follows smoothly, so the CTA below glides instead of jumping. The list's bottom padding (cancelled by the
- * negative margin) keeps the last card's hover shadow inside AnimatedHeight's vertical clip.
- */
+/** Bottom padding (cancelled by the negative margin) keeps the last card's hover shadow inside AnimatedHeight's clip. */
 export function ProjectList({ projects, filterKey }: ProjectListProps) {
   return (
     <AnimatedHeight className="-mb-12">

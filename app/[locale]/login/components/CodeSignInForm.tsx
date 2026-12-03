@@ -12,17 +12,15 @@ import { FormLayout } from "@/app/components/shared/form-handlers/FormLayout";
 import { InputField } from "@/app/components/shared/form-handlers/InputField";
 import { usePhoneField } from "@/app/components/shared/form-handlers/usePhoneField";
 import { CODE_LENGTH, type CodeVerification } from "@/lib/auth";
-import { internationalPhone } from "@/lib/phone";
 import { codeSignInSchema, type CodeSignInValues } from "../data/signInSchemas";
 
 interface CodeSignInFormProps {
-  /** The empty form, or the number typed before (back from the code to change it). */
+  /** The empty form, or the number typed before (back from the code step to change it). */
   defaultValues: CodeSignInValues;
-  /** A code went to the account's number. */
   onCodeSent: (values: CodeSignInValues, verification: CodeVerification) => void;
 }
 
-/** Sign in with a code (P-04 "Sign in with a code on your phone"): the account's mobile number, then a code on WhatsApp. */
+/** P-04 "Sign in with a code on your phone": the code goes to the number on WhatsApp. */
 export function CodeSignInForm({ defaultValues, onCodeSent }: CodeSignInFormProps) {
   const t = useTranslations("login.code");
   const tAuth = useTranslations("auth");
@@ -38,7 +36,7 @@ export function CodeSignInForm({ defaultValues, onCodeSent }: CodeSignInFormProp
 
   const onSubmit = async (values: CodeSignInValues) => {
     try {
-      const result = await requestSignInCode(internationalPhone(values.phoneCountry || phone.code, values.phone));
+      const result = await requestSignInCode(phone.international(values.phone));
       if (result.ok) {
         onCodeSent(values, result.verification);
         return;

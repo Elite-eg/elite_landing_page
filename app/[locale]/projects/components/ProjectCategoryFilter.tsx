@@ -9,7 +9,6 @@ export interface ProjectCategoryFilterProps {
   onChange: (value: ProjectFilterValue) => void;
 }
 
-/** Project type pills under the hero copy. */
 export function ProjectCategoryFilter({ value, onChange }: ProjectCategoryFilterProps) {
   const t = useTranslations("projects.filter");
 

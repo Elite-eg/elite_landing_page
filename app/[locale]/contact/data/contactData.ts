@@ -3,16 +3,15 @@ import { FaWhatsapp } from "react-icons/fa6";
 import { FiMail, FiMapPin, FiMessageSquare, FiPhone } from "react-icons/fi";
 import type { ContactChannelTone } from "@/app/components/shared/ContactChannelCard";
 
-/** Copy: `contact.channels.<key>.title` (+ `.value` for maher). Values and links come from COMPANY_INFO. */
+/** Copy: `contact.channels.<key>.title` (+ `.value` for maher). */
 export type ContactChannelKey = "whatsapp" | "maher" | "phone" | "email" | "address";
 
-export interface ContactChannel {
+interface ContactChannel {
   key: ContactChannelKey;
   icon: IconType;
   tone: ContactChannelTone;
 }
 
-/** Channels beside the form, in display order. */
 export const CONTACT_CHANNELS: ContactChannel[] = [
   { key: "whatsapp", icon: FaWhatsapp, tone: "whatsapp" },
   { key: "maher", icon: FiMessageSquare, tone: "warm" },
@@ -21,10 +20,10 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   { key: "address", icon: FiMapPin, tone: "muted" },
 ];
 
-/** Employee ranges ("Number of employees"). Labels: `contact.form.companySizes.<key>`. TBD: owner to confirm the ranges. */
+/** Labels: `contact.form.companySizes.<key>`. TBD: owner to confirm the ranges. */
 export const COMPANY_SIZES = ["micro", "small", "medium", "large", "enterprise"] as const;
 
-/** "What do you need?" options: Albiruni per sector, then each service. Labels: `contact.form.needs.<key>`. */
+/** Labels: `contact.form.needs.<key>`. */
 export const CONTACT_NEEDS = [
   "albiruniDistribution",
   "albiruniFieldSales",

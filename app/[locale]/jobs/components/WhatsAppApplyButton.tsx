@@ -4,7 +4,7 @@ import { Button, type ButtonSize } from "@/app/components/shared/Button";
 import { cn } from "@/lib/utils";
 
 export interface WhatsAppApplyButtonProps {
-  /** wa.me link, usually with a prefilled message (whatsappUrl). */
+  /** wa.me link (whatsappUrl). */
   href: string;
   children: ReactNode;
   size?: ButtonSize;
@@ -12,10 +12,7 @@ export interface WhatsAppApplyButtonProps {
   className?: string;
 }
 
-/**
- * WhatsApp-green outline link: the jobs page's alternative to the application form. Hover changes colour only
- * (no lift), so the green label stays crisp.
- */
+/** No lift on hover, so the green label stays crisp. */
 export function WhatsAppApplyButton({ href, children, size, fullWidth, className }: WhatsAppApplyButtonProps) {
   return (
     <Button

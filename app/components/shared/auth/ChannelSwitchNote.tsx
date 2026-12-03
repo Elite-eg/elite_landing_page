@@ -14,8 +14,8 @@ export interface ChannelSwitchNoteProps {
 }
 
 /**
- * Grey note under the code form (Figma "Note"): "Didn't get the code? We can send it by SMS instead." The offer is a
- * button that sends the code again on the other channel. Swaps with the form (fadeInUp in and out).
+ * Note under the code form offering to send the code again on the other channel (Figma "Note"). Swaps with the form
+ * (fadeInUp in and out).
  */
 export function ChannelSwitchNote({ channel, onSwitch, disabled }: ChannelSwitchNoteProps) {
   const t = useTranslations("auth.verify");

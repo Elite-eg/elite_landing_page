@@ -7,7 +7,7 @@ export interface TeamPanelProps {
   panel: TeamPanelData;
 }
 
-/** Half of the team split (Figma "Half"): operations experts on white, developers on the navy gradient. */
+/** Figma "Half". */
 export function TeamPanel({ panel: { key, tone, points } }: TeamPanelProps) {
   const t = useTranslations(`home.team.panels.${key}`);
   const isDark = tone === "dark";

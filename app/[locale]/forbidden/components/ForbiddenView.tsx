@@ -12,14 +12,10 @@ import { ROUTES, loginHref } from "@/lib/routes";
 import { ForbiddenEmblem } from "./ForbiddenEmblem";
 
 interface ForbiddenViewProps {
-  /** The protected path the visitor asked for: "Sign in" brings them back there. */
+  /** The protected path asked for; "Sign in" returns there. */
   next?: string;
 }
 
-/**
- * What a signed-out visitor sees instead of a signed-in-only page: the lock pops in, then the copy rises line by
- * line (heroStagger), with "Sign in" (orange, back to the page they wanted) and "Back to home".
- */
 export function ForbiddenView({ next }: ForbiddenViewProps) {
   const t = useTranslations("forbidden");
   const tLogin = useTranslations("login");

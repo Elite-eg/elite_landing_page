@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 import { HOME_PROOF_PROJECTS } from "@/lib/projects";
 
-/** "From our projects:" and the client names as chips, in the visitor's language (Figma "Proof"). */
 export function HeroProof() {
   const t = useTranslations("home.hero");
   const tProjects = useTranslations("projects.list");

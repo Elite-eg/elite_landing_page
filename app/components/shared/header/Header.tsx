@@ -5,7 +5,7 @@ import { HeaderMobileDrawer } from "./HeaderMobileDrawer";
 import { HeaderNavbar } from "./HeaderNavbar";
 import { HeaderTopBar } from "./HeaderTopBar";
 
-/** Fixed site header (identity v4): ink top bar + white navbar with mega menus + mobile drawer. */
+/** Fixed site header: top bar, navbar with mega menus, mobile drawer. */
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);

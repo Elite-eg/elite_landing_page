@@ -11,7 +11,6 @@ export interface FaqItemProps {
   defaultOpen?: boolean;
 }
 
-/** One question (Figma FAQ row): white card, plus / minus on the end side, orange border while open. */
 export function FaqItem({ question, answer, defaultOpen = false }: FaqItemProps) {
   const reduceMotion = useReducedMotion();
 
@@ -34,7 +33,7 @@ export function FaqItem({ question, answer, defaultOpen = false }: FaqItemProps)
             </DisclosureButton>
           </h3>
 
-          {/* The motion wrapper animates (Headless UI's own `transition` prop would clash); the panel stays static inside. */}
+          {/* motion animates the wrapper (Headless UI's `transition` prop would clash); the panel stays static. */}
           <AnimatePresence initial={false}>
             {open && (
               <motion.div

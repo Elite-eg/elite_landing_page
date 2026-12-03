@@ -1,16 +1,15 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { AddonDetailList } from "@/app/components/shared/addons/AddonDetailList";
 import type { AddonDetails } from "@/lib/addons";
-import { formatLongDate } from "@/lib/dates";
-import { intlLocale } from "@/lib/locale";
+import { formatLongDate, formatList } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 export type AddonFactsProps = Pick<AddonDetails, "developer" | "updatedAt" | "version" | "versions" | "license" | "languages">;
 
-/** Label / value rows in the purchase card (Figma "Row/…"): developer, last update, version, compatibility, license, languages. */
+/** Figma "Row/…". */
 export function AddonFacts({ developer, updatedAt, version, versions, license, languages }: AddonFactsProps) {
   const t = useTranslations("addons.details");
-  const locale = useLocale();
-  const listFormat = new Intl.ListFormat(intlLocale(locale), { type: "conjunction" });
+  const locale = useAppLocale();
 
   return (
     <AddonDetailList
@@ -22,7 +21,7 @@ export function AddonFacts({ developer, updatedAt, version, versions, license, l
         { label: t("facts.license"), value: t(`licenses.${license}`) },
         {
           label: t("facts.languages"),
-          value: listFormat.format(languages.map((language) => t(`languages.${language}`))),
+          value: formatList(languages.map((language) => t(`languages.${language}`)), locale),
         },
       ]}
     />

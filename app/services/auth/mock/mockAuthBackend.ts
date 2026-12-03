@@ -3,16 +3,15 @@ import { toLatinDigits } from "@/lib/phone";
 import { MOCK_ACCOUNTS, MOCK_CODE, MOCK_LATENCY_MS, type MockAccount } from "./accountsMockData";
 
 /**
- * DRAFT: what the backend will answer, built from the demo accounts. Stateless: a verification carries its number,
- * so a verified code signs in the account with that number, or a new trial account. Delete with this folder.
+ * DRAFT: what the backend will answer, built from the demo accounts. Delete with this folder. Stateless: a verification
+ * carries its number, so a verified code signs in that number's account, or a new trial account.
  */
 
-/** Session the backend issues on sign-in. */
 export interface MockSession {
   token: string;
 }
 
-/** Shortest number typed into the sign-in field that is matched against the accounts' numbers. */
+/** Shorter typed numbers never match an account's number. */
 const MIN_PHONE_DIGITS = 9;
 
 const delay = () => new Promise<void>((resolve) => setTimeout(resolve, MOCK_LATENCY_MS));

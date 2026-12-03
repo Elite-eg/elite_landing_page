@@ -1,18 +1,18 @@
-import { useLocale, useTranslations } from "next-intl";
-import { intlLocale } from "@/lib/locale";
+import { useTranslations } from "next-intl";
 import { RatingStars } from "./RatingStars";
+import { formatNumber } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 export interface RatingSummaryProps {
   rating: number;
   reviewCount: number;
 }
 
-/** Grey tile with the average, its stars and the number of ratings (Figma "Summary"). */
 export function RatingSummary({ rating, reviewCount }: RatingSummaryProps) {
   const t = useTranslations("addons");
-  const locale = useLocale();
-  const average = new Intl.NumberFormat(intlLocale(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(rating);
-  const count = new Intl.NumberFormat(intlLocale(locale)).format(reviewCount);
+  const locale = useAppLocale();
+  const average = formatNumber(rating, locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const count = formatNumber(reviewCount, locale);
 
   return (
     <div className="flex shrink-0 flex-col items-center gap-1.5 rounded-2xl bg-surface-alt px-6 py-5 text-center sm:min-w-36">

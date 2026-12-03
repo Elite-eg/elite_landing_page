@@ -10,7 +10,7 @@ import { HeaderTopBarLink } from "./HeaderTopBarLink";
 
 const LINK_CLASS = "hover:text-surface";
 
-/** Thin ink bar above the navbar (desktop only): utility links on the start side, country, language + account links on the end side. */
+/** Utility bar above the navbar (desktop only). */
 export function HeaderTopBar() {
   const t = useTranslations("nav");
 

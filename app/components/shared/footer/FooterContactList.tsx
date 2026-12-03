@@ -1,12 +1,13 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
-import { COMPANY_INFO, EMAIL_URL, telUrl, type AppLocale } from "@/lib/constants";
+import { COMPANY_INFO, EMAIL_URL, telUrl } from "@/lib/constants";
 import { FooterContactItem } from "./FooterContactItem";
 import { FooterLink } from "./FooterLink";
+import { useAppLocale } from "@/lib/locale";
 
 export function FooterContactList() {
   const t = useTranslations("footer");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
 
   return (
     <address className="not-italic">

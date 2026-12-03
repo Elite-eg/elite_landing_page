@@ -11,7 +11,7 @@ export interface SearchableTopic {
  * marks (NFKD splits أ / إ / آ / ؤ / ئ into a base letter + mark), tatweel, and maps taa marbuta → haa,
  * alif maqsura → yaa. Latin accents go too.
  */
-export function normalizeSearchText(text: string): string {
+function normalizeSearchText(text: string): string {
   return text
     .toLocaleLowerCase()
     .normalize("NFKD")

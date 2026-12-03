@@ -11,7 +11,6 @@ export interface AddonGridProps {
   filterKey: string;
 }
 
-/** The result cards in the shared filterable grid (cards swap when the results change); faded while new ones load. */
 export function AddonGrid({ items, filterKey }: AddonGridProps) {
   const { isPending } = useAddonsQuery();
 

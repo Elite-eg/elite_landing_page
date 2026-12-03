@@ -9,7 +9,7 @@ import { AppCard } from "./AppCard";
 import { CartSummary } from "./CartSummary";
 import { StepLabel } from "./StepLabel";
 
-/** Step 3 (Figma "Add-on apps store"): title + cart summary, the app cards, the add-ons store note and the price note. */
+/** Figma "Add-on apps store". */
 export function AppsSection() {
   const t = useTranslations("albiruniPricing.apps");
 

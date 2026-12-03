@@ -15,7 +15,7 @@ import { LuFileDown } from "react-icons/lu";
 /* ── 1. Paths ─────────────────────────────────────────────────────────── */
 
 /** One route: its path, and whether only a signed-in customer may open it (guarded by middleware.ts). */
-export interface RouteDefinition<Path extends string = string> {
+interface RouteDefinition<Path extends string = string> {
   readonly path: Path;
   readonly isProtected: boolean;
 }
@@ -54,7 +54,6 @@ const ROUTE_TREE = {
   register: route("/register"),
   /** Shown to a signed-out visitor who opened a protected route (middleware), with `?next=` (`forbiddenHref`). */
   forbidden: route("/forbidden"),
-  /** The signed-in customer's pages. */
   account: {
     profile: route("/profile", { isProtected: true }),
     invoices: route("/profile/invoices", { isProtected: true }),
@@ -81,7 +80,7 @@ const ROUTE_TREE = {
   learn: {
     collections: route("/learn/collections-guide"),
     eInvoicing: route("/learn/e-invoicing-guide"),
-    /** Guide "How to build a service app in Saudi Arabia" (home next steps, footer). */
+    /** Guide "How to build a service app in Saudi Arabia". */
     serviceAppGuide: route("/learn/service-app-guide"),
     videos: route("/learn/videos"),
     knowledgeBase: route("/learn/knowledge-base"),
@@ -152,10 +151,9 @@ export const forbiddenHref = (next: string): string => withNext(ROUTES.forbidden
 /* ── 3. Links that depend on the visitor ──────────────────────────────── */
 
 /**
- * Where a "14-day free trial" link leads: the customer's account when signed in (they open their Albiruni sub-domains
- * there), otherwise the sign-up, with the pricing page's choices (`query`) when given. In components use
- * `useTrialHref` (signed-in state from the store). The sign-in page's "Don't have an account?" link always opens the
- * sign-up instead: a signed-in customer may register another account.
+ * Where a free-trial link leads: the account when signed in, else the sign-up (with the pricing page's `query`).
+ * Components use `useTrialHref`. The sign-in page's "Don't have an account?" link always opens the sign-up: a
+ * signed-in customer may register another account.
  */
 export function trialHref(isSignedIn: boolean, query?: string): string {
   if (isSignedIn) return ROUTES.account.profile;
@@ -205,7 +203,7 @@ export type HeaderNavEntry =
   | ({ type: "link" } & NavItem)
   | { type: "mega"; labelKey: string; menu: MegaMenu };
 
-export const ALBIRUNI_NAV_ITEMS: readonly NavItem[] = [
+const ALBIRUNI_NAV_ITEMS: readonly NavItem[] = [
   { labelKey: "albiruniSystem", descriptionKey: "productsDescriptions.albiruni", href: ROUTES.albiruni.platform },
   { labelKey: "pricing", descriptionKey: "productsDescriptions.pricing", href: ROUTES.albiruni.pricing },
   { labelKey: "addonsStore", descriptionKey: "productsDescriptions.addons", href: ROUTES.albiruni.addons },
@@ -244,13 +242,13 @@ export const LEARN_NAV_ITEMS: readonly NavItem[] = [
   { labelKey: "learnItems.articles", descriptionKey: "learnDescriptions.articles", href: ROUTES.learn.articles, icon: FiFileText },
 ];
 
-export const PROJECTS_NAV_ITEMS: readonly NavItem[] = [
+const PROJECTS_NAV_ITEMS: readonly NavItem[] = [
   { labelKey: "projectsItems.bareeq", descriptionKey: "projectsDescriptions.bareeq", href: ROUTES.projects.bareeq },
   { labelKey: "projectsItems.amanCar", descriptionKey: "projectsDescriptions.amanCar", href: ROUTES.projects.amanCar },
   { labelKey: "projectsItems.arfa", descriptionKey: "projectsDescriptions.arfa", href: ROUTES.projects.arfa },
 ];
 
-export const PRODUCTS_MEGA_MENU: MegaMenu = {
+const PRODUCTS_MEGA_MENU: MegaMenu = {
   sections: [
     { titleKey: "megaMenu.ourProducts", items: ALBIRUNI_NAV_ITEMS },
     {
@@ -275,23 +273,18 @@ export const NAV_LINKS: readonly HeaderNavEntry[] = [
   { type: "link", labelKey: "about", href: ROUTES.about },
 ];
 
-/** Primary header CTA (the only orange action in the header). */
 export const HEADER_CTA: NavItem = { labelKey: "bookDiagnosticCta", href: ROUTES.bookSession };
 
-/** Header top bar utility links (start side). */
 export const HEADER_UTILITY_LINKS: readonly NavItem[] = [
   { labelKey: "community", href: ROUTES.community },
   { labelKey: "jobs", href: ROUTES.jobs },
   { labelKey: "contact", href: ROUTES.contact },
 ];
 
-/** Header account links for a signed-out visitor (top bar end side, after the language toggle; drawer footer). */
+/** Header account links for a signed-out visitor. */
 export const HEADER_GUEST_LINKS: readonly NavItem[] = [{ labelKey: "login", href: ROUTES.login, icon: FiLogIn }];
 
-/**
- * The signed-in customer's account menu (in place of the guest links), in display order; "Sign out" ends it.
- * Every entry is a protected route.
- */
+/** The signed-in customer's account menu, in display order ("Sign out" follows). Every entry is a protected route. */
 export const ACCOUNT_MENU_LINKS: readonly (NavItem & { icon: IconType })[] = [
   { labelKey: "accountMenu.invoices", href: ROUTES.account.invoices, icon: FiFileText },
   { labelKey: "accountMenu.subDomains", href: ROUTES.account.subDomains, icon: FiGlobe },
@@ -314,6 +307,7 @@ export const FOOTER_NAV_GROUPS: readonly FooterNavGroup[] = [
     ],
   },
   { key: "learn", items: LEARN_NAV_ITEMS },
+  // TBD: the developers group, hidden until its pages are built.
   // {
   //   key: "developers",
   //   items: [

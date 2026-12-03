@@ -7,15 +7,11 @@ import { cn } from "@/lib/utils";
 interface SetupProgressBarProps {
   /** Done part, 0 to 1. */
   share: number;
-  /** Already-translated name of the bar. */
   label: string;
   className?: string;
 }
 
-/**
- * Figma "progress": grey track with an orange fill growing from the start side (the track is mirrored in RTL, so the
- * fill's left origin is the right edge in Arabic).
- */
+/** Figma "progress". The track is mirrored in RTL, so the fill's left origin grows from the start side. */
 export function SetupProgressBar({ share, label, className }: SetupProgressBarProps) {
   return (
     <div

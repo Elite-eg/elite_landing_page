@@ -10,7 +10,7 @@ export interface FormSectionProps {
   children: ReactNode;
 }
 
-/** Grey band with the page's form card centred in it (720px). Agents, partners. */
+/** Section holding a page's form card (agents, partners). */
 export function FormSection({ id, children }: FormSectionProps) {
   return (
     <section id={id} className="bg-surface-alt py-20 sm:py-24">

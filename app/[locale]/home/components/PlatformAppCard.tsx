@@ -7,7 +7,6 @@ export interface PlatformAppCardProps {
   app: PlatformApp;
 }
 
-/** One Albiruni app (Figma "App"): icon tile, name and what it covers. Hover = the Figma's highlighted tile. */
 export function PlatformAppCard({ app: { key, icon: Icon } }: PlatformAppCardProps) {
   const t = useTranslations(`home.apps.items.${key}`);
 

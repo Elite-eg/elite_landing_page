@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { useController, type FieldValues, type Path, type PathValue, type UseFormReturn } from "react-hook-form";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useCountry } from "@/app/store/useCountry";
-import type { AppLocale } from "@/lib/constants";
 import { countryByCode, type CountryCode } from "@/lib/countries";
-import { canBecomeMobileNumber, formatNationalNumber, isMobileNumberComplete, mobileHint } from "@/lib/phone";
+import { canBecomeMobileNumber, formatNationalNumber, internationalPhone, isMobileNumberComplete, mobileHint } from "@/lib/phone";
 import type { PhoneCountryCode } from "./PhoneCountryPicker";
+import { useAppLocale } from "@/lib/locale";
 
 export interface UsePhoneFieldOptions<T extends FieldValues> {
   form: Pick<
@@ -36,12 +36,12 @@ export interface UsePhoneFieldOptions<T extends FieldValues> {
  * @example
  * const phone = usePhoneField({ form, codeName: "phoneCountry", numberName: "phone" });
  * <InputField as="phone" label={t("phone")} {...phone.fieldProps} />
- * // on submit: internationalPhone(values.phoneCountry || phone.code, values.phone)
+ * // on submit: phone.international(values.phone)
  */
 export function usePhoneField<T extends FieldValues>({ form, codeName, numberName, fallback }: UsePhoneFieldOptions<T>) {
   const t = useTranslations("phoneField");
   const tValidation = useTranslations("validation");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
   const { country } = useCountry();
   const { control, register, trigger, clearErrors, getValues, setValue, getFieldState, formState } = form;
   const { field } = useController({ control, name: codeName });
@@ -89,6 +89,8 @@ export function usePhoneField<T extends FieldValues>({ form, codeName, numberNam
   return {
     /** The code in use (picked or automatic). */
     code,
+    /** The number to send: dial code + national number ("+20 1122999933"). */
+    international: (nationalNumber: string) => internationalPhone(code, nationalNumber),
     /** Spread on `<InputField as="phone">`: number field, code picker, error, and the "set automatically" hint until picked. */
     fieldProps: {
       ...number,

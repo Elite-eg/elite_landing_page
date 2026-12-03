@@ -1,4 +1,3 @@
-import type { AppLocale } from "@/lib/constants";
 import {
   ADDON_CATEGORIES,
   ADDON_RATING_MINIMUM,
@@ -21,21 +20,22 @@ import {
   type MockAddon,
   type MockDeveloperId,
 } from "./addonsMockData";
+import type { AppLocale } from "@/lib/locale";
 
 /**
- * DRAFT: what the backend will do for the store, run over the sample catalog: search, filter, sort, paginate and
- * return texts in the visitor's language. Delete with the rest of this folder once the API exists.
+ * DRAFT: what the backend will do for the store (search, filter, sort, paginate, localize), run over the sample
+ * catalog. Delete with this folder once the API exists.
  */
+
+const reviewCount = (breakdown: AddonRatingBreakdown) => breakdown.reduce((sum, value) => sum + value, 0);
 
 /** Average of a 5→1 star breakdown, one decimal (0 without reviews). */
 function averageRating(breakdown: AddonRatingBreakdown): number {
-  const count = breakdown.reduce((sum, value) => sum + value, 0);
+  const count = reviewCount(breakdown);
   if (count === 0) return 0;
   const total = breakdown.reduce((sum, value, index) => sum + value * (5 - index), 0);
   return Math.round((total / count) * 10) / 10;
 }
-
-const reviewCount = (addon: MockAddon) => addon.ratingBreakdown.reduce((sum, value) => sum + value, 0);
 
 export function toDeveloper(id: MockDeveloperId, locale: AppLocale): AddonDeveloper {
   const { name, official } = MOCK_DEVELOPERS[id];
@@ -52,7 +52,7 @@ function toSummary(addon: MockAddon, locale: AppLocale): AddonSummary {
     icon: addon.icon,
     price: addon.price,
     rating: averageRating(addon.ratingBreakdown),
-    reviewCount: reviewCount(addon),
+    reviewCount: reviewCount(addon.ratingBreakdown),
     installs: addon.installs,
   };
 }

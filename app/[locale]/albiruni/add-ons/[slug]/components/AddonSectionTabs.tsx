@@ -7,7 +7,7 @@ import { useActiveSection } from "@/app/components/shared/useActiveSection";
 import { layoutTransition } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
-export interface AddonSectionTab {
+interface AddonSectionTab {
   /** Anchor id of the section. */
   id: string;
   label: string;
@@ -17,10 +17,6 @@ export interface AddonSectionTabsProps {
   items: readonly AddonSectionTab[];
 }
 
-/**
- * Tab bar over the page's sections (Figma "Tabs"): each tab jumps to its section, and the section being read gets
- * the orange underline, which glides between tabs. Scrolls sideways on narrow screens.
- */
 export function AddonSectionTabs({ items }: AddonSectionTabsProps) {
   const t = useTranslations("addons.details.tabs");
   const [activeId, setActiveId] = useActiveSection(items.map(({ id }) => id));

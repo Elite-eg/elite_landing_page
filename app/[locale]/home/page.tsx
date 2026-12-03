@@ -1,10 +1,6 @@
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { DiagnosticSessionCta } from "@/app/components/shared/cta/DiagnosticSessionCta";
-import { COMPANY_INFO } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
-import { toAppLocale } from "@/lib/locale";
-import { buildPageMetadata } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/metadata";
 import { AppsSection } from "./components/AppsSection";
 import { HomeHero } from "./components/HomeHero";
 import { NextStepsSection } from "./components/NextStepsSection";
@@ -17,23 +13,9 @@ import { ServicesSection } from "./components/ServicesSection";
 import { StatsStrip } from "./components/StatsStrip";
 import { TeamSection } from "./components/TeamSection";
 
-interface HomePageProps {
-  params: Promise<{ locale: string }>;
-}
+export const generateMetadata = pageMetadata({ namespace: "home.meta", path: ROUTES.home });
 
-export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
-  const locale = toAppLocale((await params).locale);
-  const t = await getTranslations({ locale, namespace: "home.meta" });
-
-  return buildPageMetadata({
-    locale,
-    path: ROUTES.home,
-    title: t("title"),
-    description: t("description", { brand: COMPANY_INFO.brandName[locale] }),
-  });
-}
-
-/** Home (Figma v4 "Home · الرئيسية"). The Figma's hidden Maher and testimonials sections are not built. */
+/** Figma v4 "Home · الرئيسية". Its hidden Maher and testimonials sections are not built. */
 export default function HomePage() {
   return (
     <>

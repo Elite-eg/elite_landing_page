@@ -6,7 +6,6 @@ import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { PRICING_FAQ, planByKey } from "../data/pricingData";
 import { FaqItem } from "./FaqItem";
 
-/** "Frequently asked questions" on the grey band: title on the start side, the questions beside it (stacked below lg). */
 export function PricingFaqSection() {
   const t = useTranslations("albiruniPricing.faq");
 

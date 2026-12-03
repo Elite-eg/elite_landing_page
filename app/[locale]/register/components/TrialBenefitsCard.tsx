@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { PlanFeatureList } from "@/app/components/shared/PlanFeatureList";
 import { TRIAL_BENEFITS, TRIAL_DAYS } from "../data/trialData";
 
-/** Side card of the sign-up step (Figma "Card/ما الذي تحصل عليه"): what the trial includes, and what happens after it. */
+/** Figma "Card/ما الذي تحصل عليه". */
 export function TrialBenefitsCard() {
   const t = useTranslations("trial.benefits");
   const titleId = useId();

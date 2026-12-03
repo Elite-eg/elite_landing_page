@@ -37,7 +37,7 @@ export interface BaseInputFieldProps {
   inputClassName?: string;
   /**
    * Input only, controlled: a clear (×) button at the end while the field has a value (in place of the browser's own
-   * search mark). Called on click, then the field gets the focus back. Search fields (add-ons store).
+   * search mark). Called on click, then the field gets the focus back.
    */
   onClear?: () => void;
   /** Already-translated name of the clear button ("Clear search"). Needed with `onClear`. */

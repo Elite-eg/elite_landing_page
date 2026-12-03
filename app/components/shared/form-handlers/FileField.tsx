@@ -1,16 +1,15 @@
 "use client";
 
 import { useId, useState, type ChangeEvent, type DragEvent } from "react";
-import { useLocale } from "next-intl";
 import { FiFileText, FiUpload, FiX } from "react-icons/fi";
-import { intlLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 import { FieldFeedback, fieldDescribedBy } from "./FieldFeedback";
+import { formatFileSize } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
 
 export interface FileFieldProps {
   /** Already-translated prompt shown in the drop zone; also the input's label. */
   label: string;
-  /** Picked file, or null. */
   value: File | null;
   onChange: (file: File | null) => void;
   /** Native `accept` list, e.g. ".pdf,.png". The schema still checks the file (accept is only a hint to the picker). */
@@ -25,18 +24,9 @@ export interface FileFieldProps {
   className?: string;
 }
 
-/** "2.4 MB" / "2.4 ميجابايت", Latin digits in both languages. */
-const formatFileSize = (bytes: number, locale: string) =>
-  new Intl.NumberFormat(intlLocale(locale), {
-    style: "unit",
-    unit: bytes < 1024 * 1024 ? "kilobyte" : "megabyte",
-    unitDisplay: "short",
-    maximumFractionDigits: 1,
-  }).format(bytes < 1024 * 1024 ? bytes / 1024 : bytes / (1024 * 1024));
-
 /**
- * One optional attachment (Figma "Upload": dashed box, upload icon + prompt). Click or drop a file; once picked, the
- * box shows its name and size with a remove button. Controlled, so with react-hook-form use a Controller.
+ * One optional attachment (Figma "Upload"): click or drop a file; once picked, it shows with a remove button.
+ * Controlled, so with react-hook-form use a Controller.
  */
 export function FileField({
   label,
@@ -50,7 +40,7 @@ export function FileField({
   className,
 }: FileFieldProps) {
   const inputId = useId();
-  const locale = useLocale();
+  const locale = useAppLocale();
   const describedBy = fieldDescribedBy(inputId, error, hint);
   const [isDragging, setIsDragging] = useState(false);
 

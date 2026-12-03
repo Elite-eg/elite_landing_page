@@ -1,22 +1,20 @@
 "use client";
 
 import { Listbox, ListboxButton, ListboxOptions } from "@headlessui/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { FiChevronDown, FiMapPin } from "react-icons/fi";
 import { useCountry } from "@/app/store/useCountry";
-import type { AppLocale } from "@/lib/constants";
 import { COUNTRIES } from "@/lib/countries";
-import { currencyName } from "@/lib/locale";
+import { useAppLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 import { CountryOption } from "./CountryOption";
+import { currencyName } from "@/lib/format";
 
 /**
- * The switcher's looks, all defined here so every page shows the same one (pages pick a variant, never restyle):
- * - compact: "📍 مصر · ج.م ▾", a pill tinted with its own text colour (7%, 15% on hover / open), so it fits any
- *   background; the caller sets that colour (`className="text-surface"` on the ink header top bar). Header top bar,
- *   mobile menu.
- * - field: "📍 مصر · جنيه مصري (ج.م) ▾", a white pill with a light border and the currency spelled out, beside page
- *   content. Albiruni pricing hero, home pricing teaser.
+ * Pages pick a variant, never restyle:
+ * - compact: a pill tinted with its own text colour, so it fits any background; the caller sets that colour
+ *   (`className="text-surface"` on the header top bar).
+ * - field: a white pill with the currency spelled out, beside page content (pricing).
  */
 export type CountrySwitcherVariant = "compact" | "field";
 
@@ -38,13 +36,12 @@ export interface CountrySwitcherProps {
 }
 
 /**
- * Country picker (Figma "Geo" button + "Country menu"): the button opens the list of COUNTRIES. The choice is the
- * visitor's country for the whole site (useCountry): currency, prices, phone codes and payment methods follow it at
- * once. The list opens below the button, or above it when there is no room (mobile drawer).
+ * Country picker (Figma "Geo" button + "Country menu"). The choice is the visitor's country for the whole site
+ * (useCountry): currency, prices, phone codes and payment methods follow it at once.
  */
 export function CountrySwitcher({ variant = "compact", className }: CountrySwitcherProps) {
   const t = useTranslations("nav.countrySwitcher");
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
   const { country, changeCountry } = useCountry();
   const current = t(VARIANTS[variant].label, {
     country: country.name[locale],

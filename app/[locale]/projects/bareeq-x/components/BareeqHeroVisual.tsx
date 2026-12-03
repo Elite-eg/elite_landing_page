@@ -4,11 +4,7 @@ import { motion } from "framer-motion";
 import { PhoneMockup } from "@/app/components/shared/PhoneMockup";
 import { fadeInUp, floatLoop, floatLoopOffset, withDelay } from "@/lib/animations";
 
-/**
- * Two app screens that rise in after the hero copy, then drift apart gently, on a stage of soft rings
- * (the same ring language as the CTA banner). The dashed ring turns very slowly.
- * The smaller, lower screen sits on the start side (next to the copy), so the pair mirrors in RTL.
- */
+/** The smaller, lower screen sits on the start side (next to the copy), so the pair mirrors in RTL. */
 export function BareeqHeroVisual() {
   return (
     <div

@@ -7,7 +7,7 @@ import { fadeInUp } from "@/lib/animations";
 
 const OUTCOME_KEYS = ["one", "two", "three"] as const;
 
-/** "What you get" heading + check list. Children of the hero stagger, so they reveal one by one. */
+/** A fragment, so each item is a direct child of the hero stagger and reveals in turn. */
 export function SessionOutcomes() {
   const t = useTranslations("booking");
 

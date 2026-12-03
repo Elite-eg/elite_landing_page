@@ -32,11 +32,8 @@ import {
 import { ROUTES } from "@/lib/routes";
 
 /*
- * Home page (Figma v4 "Home · الرئيسية", node 14:25 in the copy). Keys, icons, links and config only: the copy
- * lives in messages under `home.*`. Lists run start → end (right → left in Arabic). Projects (cards, hero chips, the
- * stats count) come from `lib/projects.ts`.
- * Icons: Feather (react-icons/fi) where it has the Figma's Lucide glyph; Lucide (react-icons/lu) where Feather has
- * none (building, lightbulb, sparkles, wallet, bot, calculator, file-down, column chart, kanban, car, store).
+ * Keys, icons and links only: the copy lives under `home.*`. Icons: Feather where it has the Figma's Lucide glyph,
+ * Lucide where Feather has none.
  */
 
 /* ── Hero ────────────────────────────────────────────────────────────────────────────────── */
@@ -46,11 +43,9 @@ export interface HeroPath {
   key: "company" | "appIdea";
   icon: IconType;
   href: string;
-  /** The orange card (the hero's main action). */
   featured?: boolean;
 }
 
-/** "Where do you start?" cards. */
 export const HERO_PATHS: readonly HeroPath[] = [
   { key: "company", icon: LuBuilding2, href: ROUTES.register, featured: true },
   { key: "appIdea", icon: LuLightbulb, href: ROUTES.projectRequest },
@@ -67,7 +62,6 @@ export interface TeamPanel {
   points: readonly { key: string; icon: IconType }[];
 }
 
-/** Operations experts (white) and developers (navy), joined in the middle by "a system that fits your procedures". */
 export const TEAM_PANELS: readonly TeamPanel[] = [
   {
     key: "operations",
@@ -93,10 +87,9 @@ export const TEAM_JOIN_ICON: IconType = FiTrendingUp;
 
 /* ── Problems → solutions ────────────────────────────────────────────────────────────────── */
 
-/** Where an Albiruni feature runs: the mobile app (reps, employees) or the web dashboard (management). */
+/** Where an Albiruni feature runs: the mobile app or the web dashboard. */
 export type AppSurface = "mobile" | "web";
 
-/** Legend chips beside the section title, start → end. */
 export const APP_SURFACES: readonly AppSurface[] = ["mobile", "web"];
 
 export interface PainPoint {
@@ -123,7 +116,7 @@ export interface HomeService {
   icon: IconType;
 }
 
-/** Service cards: four on the first row, three on the second (desktop). Their count feeds the stats strip. */
+/** Their count feeds the stats strip. */
 export const HOME_SERVICES: readonly HomeService[] = [
   { key: "consulting", icon: FiLayers },
   { key: "web", icon: FiMonitor },
@@ -134,14 +127,13 @@ export const HOME_SERVICES: readonly HomeService[] = [
   { key: "data", icon: LuChartColumn },
 ];
 
-/** Cards on the first row from lg (the rest share the second row). */
 export const SERVICES_FIRST_ROW = 4;
 
 /* ── Albiruni apps ───────────────────────────────────────────────────────────────────────── */
 
-/** Filter pills, after "all". Labels: `home.apps.filters.<key>`. */
-export const APP_CATEGORIES = ["sales", "operations", "team", "finance"] as const;
-export type AppCategory = (typeof APP_CATEGORIES)[number];
+/** Labels: `home.apps.filters.<key>`. */
+const APP_CATEGORIES = ["sales", "operations", "team", "finance"] as const;
+type AppCategory = (typeof APP_CATEGORIES)[number];
 export type AppFilter = AppCategory | "all";
 export const APP_FILTERS: readonly AppFilter[] = ["all", ...APP_CATEGORIES];
 
@@ -149,7 +141,7 @@ export interface PlatformApp {
   /** Copy: `home.apps.items.<key>` (name, description). */
   key: string;
   icon: IconType;
-  /** TBD: the Figma has the filter pills but doesn't say which apps each one shows; this grouping is a proposal. */
+  /** TBD: the Figma doesn't say which apps each filter shows; this grouping is a proposal. */
   category: AppCategory;
 }
 
@@ -181,7 +173,6 @@ export interface NextStep {
   featured?: boolean;
 }
 
-/** Three offers, then three PDF guides. The orange card is the section's main action. */
 export const NEXT_STEPS: readonly NextStep[] = [
   { key: "projectRequest", icon: LuCalculator, href: ROUTES.projectRequest, featured: true },
   { key: "diagnosticSession", icon: FiCalendar, href: ROUTES.bookSession },
@@ -193,12 +184,12 @@ export const NEXT_STEPS: readonly NextStep[] = [
 
 /* ── Process ─────────────────────────────────────────────────────────────────────────────── */
 
-/** Steps in order, numbered 01–04 from their position. Copy: `home.process.steps.<key>`. */
+/** Copy: `home.process.steps.<key>`. */
 export const PROCESS_STEPS = ["diagnosis", "design", "build", "operate"] as const;
 
 /* ── Pricing teaser ──────────────────────────────────────────────────────────────────────── */
 
-/** Feature lines per plan card, top → bottom. Copy: `home.pricing.plans.<plan>.features.<key>`. */
+/** Copy: `home.pricing.plans.<plan>.features.<key>`. */
 export const TEASER_PLAN_FEATURES = {
   basic: ["apps", "platforms", "support"],
   business: ["sectorApps", "expert", "prioritySupport"],
@@ -207,6 +198,6 @@ export const TEASER_PLAN_FEATURES = {
 
 /* ── Stats strip ─────────────────────────────────────────────────────────────────────────── */
 
-/** Stats after the intro line, start → end. Values come from data (founding year, service and project counts). */
+/** Labels: `home.stats.items.<key>`; values are computed in StatsStrip. */
 export const HOME_STATS = ["founded", "services", "projects", "codeOwnership"] as const;
 export type HomeStatKey = (typeof HOME_STATS)[number];

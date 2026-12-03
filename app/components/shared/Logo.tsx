@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { COMPANY_INFO, type AppLocale } from "@/lib/constants";
+import { COMPANY_INFO } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
+import { useAppLocale } from "@/lib/locale";
 
 export interface LogoProps {
   /** "dark" = placed on a navy/photo background, "light" = placed on a light background. */
@@ -16,7 +16,7 @@ export interface LogoProps {
 }
 
 export function Logo({ tone = "light", withWordMark = false, priority = false, className }: LogoProps) {
-  const locale = useLocale() as AppLocale;
+  const locale = useAppLocale();
   const logoSrc =
     tone === "dark" ? "/images/logo-light.png" : "/images/logo.png";
   const brandName = COMPANY_INFO.brandName[locale];

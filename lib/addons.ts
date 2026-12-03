@@ -1,11 +1,12 @@
-import { type AppLocale } from "./constants";
 import { ROUTES } from "./routes";
-import type { CountryCode, PaymentMethodKey } from "./countries";
+import type { CountryCode } from "./countries";
 import { SECTOR_KEYS, type SectorKey } from "./sectors";
+import type { AppLocale } from "./locale";
+import type { PaymentMethodKey } from "./payments";
 
 /**
- * Albiruni add-ons store: the shapes the store and add-on pages work with, the store's taxonomy and its URL query.
- * The data itself comes from `app/services/addons/addonsService.ts` (sample data until the backend exists).
+ * Albiruni add-ons store: the shapes its pages use, its taxonomy and its URL query. The data comes from
+ * `app/services/addons/addonsService.ts`.
  */
 
 /* ── Taxonomy ───────────────────────────────────────────────────────────────────────────── */
@@ -20,7 +21,6 @@ export const ALBIRUNI_VERSIONS = ["2.4", "2.3"] as const;
 
 export type AlbiruniVersion = (typeof ALBIRUNI_VERSIONS)[number];
 
-/** Sectors an add-on is made for: the sectors in lib/sectors.ts (names: `nav.sectorsItems.<key>`). */
 export type AddonSector = SectorKey;
 
 export const ADDON_SECTORS: AddonSector[] = [...SECTOR_KEYS];
@@ -63,7 +63,7 @@ export interface AddonSummary {
   installs: number;
 }
 
-/** A gallery item. No files yet: the frames are drawn as placeholders. */
+/** A gallery item. No files yet: frames are drawn as placeholders. */
 export type AddonMedia = { kind: "video"; /** Seconds. */ duration: number } | { kind: "image" };
 
 /** Number of reviews per star rating, 5 stars first. */
@@ -184,7 +184,6 @@ export type AddonRatingFilter = (typeof ADDON_RATING_FILTERS)[number];
 export const ADDON_RATING_MINIMUM: Record<Exclude<AddonRatingFilter, "all">, number> = { above45: 4.5, above4: 4 };
 
 export interface AddonsQuery {
-  /** Search text. */
   q: string;
   category: AddonCategory | "all";
   sector: AddonSector | "all";
@@ -209,7 +208,7 @@ export const DEFAULT_ADDONS_QUERY: AddonsQuery = {
   page: 1,
 };
 
-/** Cards per store page (three rows of three, as in the Figma). */
+/** Cards per store page (three rows of three). */
 export const ADDONS_PAGE_SIZE = 9;
 
 /** Longest search text kept from the URL. */
@@ -254,7 +253,6 @@ export function addonsStoreHref(query: Partial<AddonsQuery> = {}): string {
   return search ? `${ROUTES.albiruni.addons}?${search}` : ROUTES.albiruni.addons;
 }
 
-/** Path of an add-on's page. */
 export const addonPath = (slug: string) => `${ROUTES.albiruni.addons}/${encodeURIComponent(slug)}`;
 
 /** The add-on page's "How to install" section. */

@@ -7,7 +7,6 @@ import { Button } from "@/app/components/shared/Button";
 import { fadeInUp, heroStagger, heroTextReveal } from "@/lib/animations";
 import { ROUTES } from "@/lib/routes";
 
-/** Page title and what the page holds, with a way back to the store on the end side. */
 export function MyPurchasesHeader() {
   const t = useTranslations("addons.myPurchases");
 

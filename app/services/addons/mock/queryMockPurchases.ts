@@ -1,15 +1,13 @@
-import { API_ENDPOINTS, type AppLocale } from "@/lib/constants";
 import type { AddonPurchase } from "@/lib/addons";
 import { countryByCode } from "@/lib/countries";
-import { todayIsoDate } from "@/lib/dates";
 import { MOCK_ADDONS } from "./addonsMockData";
 import { MOCK_FREE_UPDATE_MONTHS, MOCK_PURCHASES, type MockPurchase } from "./purchasesMockData";
 import { toDeveloper } from "./queryMockAddons";
+import { API_ENDPOINTS } from "@/app/services/endpoints";
+import type { AppLocale } from "@/lib/locale";
+import { todayIsoDate } from "@/lib/format";
 
-/**
- * DRAFT: what the backend will return for the customer's purchases, built from the sample orders: texts in the
- * visitor's language, amounts with VAT, the end of free updates. Delete with the rest of this folder.
- */
+/** DRAFT: the customer's purchases as the backend will return them, from the sample orders. Delete with this folder. */
 
 /** "2026-10-11" + 12 months → "2027-10-11". */
 function addMonths(isoDate: string, months: number): string {
@@ -34,7 +32,7 @@ function toPurchase(purchase: MockPurchase, locale: AppLocale): AddonPurchase | 
     updatesActive: updatesUntil >= todayIsoDate(),
     addon: { slug: addon.slug, name: addon.name[locale], developer: toDeveloper(addon.developer, locale), icon: addon.icon },
     // TBD: the backend's signed download link.
-    file: { ...purchase.file, url: `${API_ENDPOINTS.addonPurchases}/${purchase.orderNumber}/download` },
+    file: { ...purchase.file, url: API_ENDPOINTS.addons.download(purchase.orderNumber) },
     licenseKey: purchase.licenseKey,
     payment: purchase.payment,
     amounts: { country: purchase.country, price, vatRate, vat, total: price + vat },

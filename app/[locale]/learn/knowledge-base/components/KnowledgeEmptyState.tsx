@@ -8,7 +8,6 @@ export interface KnowledgeEmptyStateProps {
   query: string;
 }
 
-/** No article matches: ask support on WhatsApp, with the question prefilled. */
 export function KnowledgeEmptyState({ query }: KnowledgeEmptyStateProps) {
   const t = useTranslations("learn.knowledgeBase.empty");
 

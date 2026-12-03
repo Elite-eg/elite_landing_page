@@ -5,11 +5,10 @@ import type { PROCESS_STEPS } from "../data/homeData";
 
 export interface ProcessStepProps {
   step: (typeof PROCESS_STEPS)[number];
-  /** Position in the sequence, from 0: shown as 01, 02, …; the first step is orange (where everyone starts). */
   index: number;
 }
 
-/** One stage of how we work (reveals with the list's RevealGroup) (Figma "Step"): numbered circle on the line, title, what happens, how long it takes. */
+/** Reveals with the parent list's RevealGroup. */
 export function ProcessStep({ step, index }: ProcessStepProps) {
   const t = useTranslations(`home.process.steps.${step}`);
   const isFirst = index === 0;

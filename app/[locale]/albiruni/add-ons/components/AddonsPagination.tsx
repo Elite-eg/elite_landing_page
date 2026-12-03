@@ -11,10 +11,7 @@ export interface AddonsPaginationProps {
   total: number;
 }
 
-/**
- * The shared Pagination on the store's URL query: a page click swaps the results in place (the pill moves at once,
- * from the optimistic query) and scrolls back up to them.
- */
+/** Pages through the URL query: a click swaps the results in place and scrolls back up to them. */
 export function AddonsPagination({ pageCount, total }: AddonsPaginationProps) {
   const { query, setQuery } = useAddonsQuery();
 

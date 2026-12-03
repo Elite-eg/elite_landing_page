@@ -15,12 +15,11 @@ import {
 } from "./mock/mockAuthBackend";
 
 /**
- * Customer accounts: the only place the sign-in and free-trial pages talk to the account backend. Called from the
- * browser; a successful sign-in keeps the session token (`authSession`), which ApiService then sends.
+ * Customer accounts, called from the browser. A successful sign-in saves the session token, which ApiService sends.
  *
- * DRAFT: answers from the demo accounts in `./mock` until the backend exists (TBD: its endpoints in `API_ENDPOINTS`).
- * To connect the API, replace each mock call with an `ApiService` call returning the same data, then delete `mock/`.
- * The pages don't change. A failed request (network) throws, as ApiService does.
+ * DRAFT: answers from the demo accounts in `./mock` until the backend exists (TBD: `API_ENDPOINTS.auth`). To connect
+ * the API, replace each mock call with an `ApiService` call returning the same data, then delete `./mock`.
+ * A network failure throws, as ApiService does.
  */
 
 type VerificationResult<Error extends "accountNotFound" | "accountExists"> = AuthResult<
@@ -28,7 +27,6 @@ type VerificationResult<Error extends "accountNotFound" | "accountExists"> = Aut
   { verification: CodeVerification }
 >;
 
-/** Signs in with an email (or mobile number) and password. */
 export async function signIn(credentials: SignInCredentials): Promise<AuthResult<"credentialsInvalid">> {
   const session = await mockSignIn(credentials);
   if (!session) return { ok: false, error: "credentialsInvalid" };
@@ -51,15 +49,11 @@ export async function startTrial(signup: TrialSignup): Promise<VerificationResul
   return verification ? { ok: true, verification } : { ok: false, error: "accountExists" };
 }
 
-/** Sends the code again, on WhatsApp or by SMS. */
 export async function resendCode(verification: CodeVerification, channel: CodeChannel): Promise<CodeVerification> {
   return mockResendCode(verification, channel);
 }
 
-/**
- * Signs out on this device: the session token is forgotten. Never fails, so the visitor is always signed out here.
- * TBD: with the backend, also revoke the token (best effort, before clearing it).
- */
+/** Never fails, so the visitor is always signed out on this device. TBD: also revoke the token (best effort). */
 export async function signOut(): Promise<void> {
   clearSessionToken();
 }

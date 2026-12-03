@@ -22,7 +22,6 @@ const LINK_TONES: Partial<Record<string, AccountMenuTone>> = { [ROUTES.account.s
 /**
  * The top bar's account entry: "Sign in" for a signed-out visitor; once signed in, "My account" opening a menu with
  * the account pages (`ACCOUNT_MENU_LINKS`) and a red "Sign out" (Headless UI Menu: arrow keys, Escape, type-ahead).
- * The panel drops open and its rows follow one after another.
  */
 export function HeaderAccountMenu({ className }: HeaderAccountMenuProps) {
   const t = useTranslations("nav");

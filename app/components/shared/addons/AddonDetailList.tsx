@@ -13,10 +13,7 @@ export interface AddonDetailListProps {
   className?: string;
 }
 
-/**
- * Label / value rows (Figma "Row/…"): muted label on the start side, value on the end side.
- * Add-on page facts, order summary, My purchases cards.
- */
+/** Label / value rows (Figma "Row/…"): add-on facts, order summaries. */
 export function AddonDetailList({ items, className }: AddonDetailListProps) {
   return (
     <dl className={cn("flex flex-col gap-3 text-caption", className)}>

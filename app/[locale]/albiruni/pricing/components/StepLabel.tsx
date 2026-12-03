@@ -12,7 +12,7 @@ export interface StepLabelProps {
   className?: string;
 }
 
-/** Numbered step of the pricing flow ("1 · Choose your sector"): navy, semibold, heading font. */
+/** Numbered step of the pricing flow ("1 · Choose your sector"). */
 export function StepLabel({ step, children, as: Tag = "p", id, className }: StepLabelProps) {
   const t = useTranslations("albiruniPricing");
 

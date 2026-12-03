@@ -691,6 +691,21 @@
     "countryCode": "Country code",
     "countryCodeDetected": "Country code set automatically"
   },
+  "cities": {
+    "cairo": "Cairo",
+    "giza": "Giza",
+    "alexandria": "Alexandria",
+    "mansoura": "Mansoura",
+    "tanta": "Tanta",
+    "assiut": "Assiut",
+    "riyadh": "Riyadh",
+    "jeddah": "Jeddah",
+    "makkah": "Makkah",
+    "madinah": "Madinah",
+    "dammam": "Dammam",
+    "khobar": "Khobar",
+    "other": "Another city"
+  },
   "pagination": {
     "label": "Results pages",
     "previous": "Previous",
@@ -900,7 +915,7 @@
   "contact": {
     "meta": {
       "title": "Contact us",
-      "description": "Talk to a {brand} expert and get a clear recommendation within one business day, through the form, WhatsApp, phone or email."
+      "description": "Talk to an {brand} expert and get a clear recommendation within one business day, through the form, WhatsApp, phone or email."
     },
     "eyebrow": "Contact us",
     "title": "Talk to an expert,<br></br>get a clear recommendation.",
@@ -1172,21 +1187,6 @@
       "emailPlaceholder": "name@office.com",
       "city": "City",
       "cityPlaceholder": "Choose your city",
-      "cities": {
-        "cairo": "Cairo",
-        "giza": "Giza",
-        "alexandria": "Alexandria",
-        "mansoura": "Mansoura",
-        "tanta": "Tanta",
-        "assiut": "Assiut",
-        "riyadh": "Riyadh",
-        "jeddah": "Jeddah",
-        "makkah": "Makkah",
-        "madinah": "Madinah",
-        "dammam": "Dammam",
-        "khobar": "Khobar",
-        "other": "Another city"
-      },
       "clientCount": "Approximate number of clients",
       "clientCountPlaceholder": "Choose a range",
       "clientCounts": {

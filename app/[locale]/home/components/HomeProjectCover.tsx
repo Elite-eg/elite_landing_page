@@ -16,10 +16,6 @@ const TONE_CLASSES: Record<ProjectTone, string> = {
   midnight: "from-primary-dark to-primary-deep",
 };
 
-/**
- * Project cover (Figma "Cover"): the project's colour over its photo (when it has one), a glass badge on the start
- * side and the project's name in the visitor's language at the bottom, also on the start side.
- */
 export function HomeProjectCover({ project: { key, cover, images }, badge }: HomeProjectCoverProps) {
   return (
     <div

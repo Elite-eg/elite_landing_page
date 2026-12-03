@@ -6,7 +6,6 @@ import { FilterPills } from "@/app/components/shared/FilterPills";
 import { BILLING_CYCLES, YEARLY_DISCOUNT, type BillingCycle } from "../data/pricingData";
 import { usePricingConfig } from "../hooks/usePricingConfig";
 
-/** Yearly / monthly switch (Figma "Billing toggle"); the yearly pill carries the "Save 20%" chip. */
 export function BillingToggle() {
   const t = useTranslations("albiruniPricing.billing");
   const { billing, setBilling } = usePricingConfig();

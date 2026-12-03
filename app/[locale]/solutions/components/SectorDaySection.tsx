@@ -8,15 +8,10 @@ import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { listSwap } from "@/lib/animations";
 import { useSolutionsSector } from "../hooks/useSolutionsSector";
 import { SectorDayFlow } from "./SectorDayFlow";
+import { lineBreak } from "@/app/components/shared/richText";
 
-/** Titles keep the Figma's line break from sm up; on phones they wrap on their own (a space precedes every <br>). */
-const lineBreak = () => <br className="max-sm:hidden" />;
 
-/**
- * "A day in the life" (Figma "Day in the life"): the workday of the sector picked in the hero. Picking another
- * sector fades this one out and plays the new day in (title, then the steps along the line); the height follows,
- * so the sections below glide instead of jumping.
- */
+/** Figma "Day in the life": the workday of the sector picked in the hero. */
 export function SectorDaySection() {
   const t = useTranslations("solutions.day");
   const { sector } = useSolutionsSector();

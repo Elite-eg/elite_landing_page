@@ -4,9 +4,8 @@ import { useEffect, useState } from "react";
 import { SETUP_TASK_MS } from "../data/trialData";
 
 /**
- * How many of the account setup's tasks are done, and whether all are.
- * DRAFT: steps through the tasks on a timer (the setup is simulated with the demo accounts). With the backend (TBD),
- * read the real progress of the new account instead; the setup card doesn't change.
+ * DRAFT: steps through the tasks on a timer (the setup is simulated). With the backend (TBD), read the new account's
+ * real progress instead; the setup card doesn't change.
  */
 export function useSetupProgress(taskCount: number) {
   const [doneCount, setDoneCount] = useState(0);

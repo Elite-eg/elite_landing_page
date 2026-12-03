@@ -31,8 +31,8 @@ export interface SuccessPanelProps {
 }
 
 /**
- * Confirmation shown in place of a finished flow (book-session step 3, contact form): green check, title, text,
- * a summary box and the next actions. Enters and exits with fadeInUp, so it can swap inside <AnimatePresence>.
+ * Confirmation shown in place of a finished flow (booking, forms). Enters and exits with fadeInUp, so it can swap
+ * inside <AnimatePresence>.
  */
 export function SuccessPanel({ title, subtitle, details, children, as: Heading = "h3", focusTitle = false }: SuccessPanelProps) {
   const titleRef = useRef<HTMLHeadingElement>(null);

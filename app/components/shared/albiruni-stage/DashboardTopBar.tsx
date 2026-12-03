@@ -5,7 +5,7 @@ import { PROJECTS } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import { DASHBOARD_NAV } from "./stageData";
 
-/** Dashboard header: Albiruni mark, module tabs (the first one active), then notifications and the user's initials. */
+/** Dashboard header with the module tabs (the first one active). */
 export function DashboardTopBar() {
   const t = useTranslations("albiruni.mockup.dashboard");
 

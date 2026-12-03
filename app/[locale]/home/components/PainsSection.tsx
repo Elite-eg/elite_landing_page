@@ -8,11 +8,11 @@ import { RevealGroup } from "@/app/components/shared/RevealGroup";
 import { SectionHeadingWithAside } from "@/app/components/shared/SectionHeadingWithAside";
 import { ROUTES } from "@/lib/routes";
 import { APP_SURFACES, PAIN_POINTS } from "../data/homeData";
-import { lineBreak } from "../utils/richText";
+import { lineBreak } from "@/app/components/shared/richText";
 import { PainCard } from "./PainCard";
 import { SurfaceChip } from "./SurfaceChip";
 
-/** "Problems every field company faces, and how Albiruni solves them" (Figma "Pain → Solution"). */
+/** Figma "Pain → Solution". */
 export function PainsSection() {
   const t = useTranslations("home.pains");
 

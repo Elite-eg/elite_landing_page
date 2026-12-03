@@ -16,10 +16,7 @@ interface SetupStepProps {
   sector: SectorKey;
 }
 
-/**
- * T-03 · Set up account: progress bar and the setup's tasks, the sample data note, and the way into the account.
- * The button waits (outline, disabled) until every task is done, then turns into the screen's orange action.
- */
+/** T-03 · Set up account. */
 export function SetupStep({ companyName, sector }: SetupStepProps) {
   const t = useTranslations("trial.setup");
   const tSectors = useTranslations("nav.sectorsItems");

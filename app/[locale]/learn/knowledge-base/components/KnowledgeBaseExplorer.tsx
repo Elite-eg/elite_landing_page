@@ -13,11 +13,6 @@ import { KnowledgeEmptyState } from "./KnowledgeEmptyState";
 import { KnowledgeSearch } from "./KnowledgeSearch";
 import { KnowledgeTopicCard } from "./KnowledgeTopicCard";
 
-/**
- * Hero with the search box, and the topic cards it narrows: while searching, only topics with matching articles
- * stay, each listing just those articles; no match shows the WhatsApp fallback. The height follows the results, so
- * the sections below glide.
- */
 export function KnowledgeBaseExplorer() {
   const t = useTranslations("learn");
   const [query, setQuery] = useState("");

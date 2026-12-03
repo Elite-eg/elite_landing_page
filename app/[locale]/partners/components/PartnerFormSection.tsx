@@ -8,10 +8,6 @@ import type { SentPartnerApplication } from "../data/partnerSchema";
 import { PartnerForm } from "./PartnerForm";
 import { PartnerSuccess } from "./PartnerSuccess";
 
-/**
- * Join form ("Join the program" in the hero scrolls here). The card swaps in place for the confirmation once the
- * backend accepted the application (2xx).
- */
 export function PartnerFormSection() {
   const [sent, setSent] = useState<SentPartnerApplication | null>(null);
 

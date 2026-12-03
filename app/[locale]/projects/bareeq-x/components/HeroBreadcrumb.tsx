@@ -3,11 +3,9 @@ import { Link } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/routes";
 
 interface HeroBreadcrumbProps {
-  /** Name of the current case study. */
   current: string;
 }
 
-/** "Our work / <project>" trail on the teal hero. */
 export function HeroBreadcrumb({ current }: HeroBreadcrumbProps) {
   const t = useTranslations("caseStudies.breadcrumb");
 

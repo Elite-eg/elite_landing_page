@@ -52,7 +52,7 @@ export const toLatinDigits = (value: string) =>
   value.replace(/[٠-٩۰-۹]/g, (digit) => String((digit.charCodeAt(0) - 0x0660) % (0x06f0 - 0x0660)));
 
 /** Latin digits only ("٠١١ 2299-9933" → "01122999933"). */
-const digitsOf =(value: string) => toLatinDigits(value).replace(/\D/g, "");
+const digitsOf = (value: string) => toLatinDigits(value).replace(/\D/g, "");
 
 /** "1122999933" in groups [2, 4, 4] → "11 2299 9933"; digits past the groups stay together at the end. */
 const groupDigits = (digits: string, groups: readonly number[]) => {
@@ -78,7 +78,6 @@ export function canBecomeMobileNumber(code: CountryCode, value: string): boolean
   return typed.length <= length && [...typed].every((digit, index) => digits[index].test(digit));
 }
 
-/** A complete mobile number of the country. */
 export const isMobileNumber = (code: CountryCode, value: string) =>
   digitsOf(value).length === MOBILE_FORMATS[code].length && canBecomeMobileNumber(code, value);
 

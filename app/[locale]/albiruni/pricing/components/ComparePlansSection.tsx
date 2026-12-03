@@ -4,7 +4,6 @@ import { Reveal } from "@/app/components/shared/Reveal";
 import { SectionHeading } from "@/app/components/shared/SectionHeading";
 import { CompareTable } from "./CompareTable";
 
-/** "Compare plans" (Figma "Compare plans"): start-aligned title over the comparison table. */
 export function ComparePlansSection() {
   const t = useTranslations("albiruniPricing.compare");
 
