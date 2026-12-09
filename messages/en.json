@@ -105,7 +105,8 @@
     "accountMenu": {
       "label": "My account",
       "invoices": "Invoices",
-      "subDomains": "Sub-domains"
+      "subDomains": "Sub-domains",
+      "overview": "Overview"
     }
   },
   "booking": {
@@ -685,7 +686,15 @@
     "codeRequired": "Enter the code we sent you.",
     "codeIncomplete": "Enter every digit of the code.",
     "codeInvalid": "The code is wrong. Check it and try again, or ask for a new one.",
-    "sectorRequired": "Choose your sector."
+    "sectorRequired": "Choose your sector.",
+    "legalNameRequired": "Enter the company's legal name.",
+    "taxIdRequired": "Enter the company's tax ID.",
+    "addressRequired": "Enter the company address.",
+    "userCountInvalid": "Enter a number of users from 1 to {max}.",
+    "cardNameRequired": "Enter the name as printed on the card.",
+    "receiptRequired": "Upload the transfer receipt.",
+    "receiptTypeInvalid": "Upload the receipt as an image (JPG, PNG) or a PDF.",
+    "userRangeRequired": "Choose the number of users."
   },
   "phoneField": {
     "countryCode": "Country code",
@@ -1910,118 +1919,198 @@
   },
   "checkout": {
     "meta": {
-      "title": "Complete your subscription",
-      "description": "Add your company details and choose a payment method to activate your Albiruni subscription."
+      "title": "Subscribe to Albiruni",
+      "description": "Choose your Albiruni plan, add your company's invoicing details and pay securely."
     },
     "steps": {
       "label": "Subscription steps",
+      "done": "done",
+      "plan": "Plan",
       "company": "Company details",
       "payment": "Payment",
-      "activation": "Activation"
+      "confirmation": "Confirmation"
+    },
+    "billing": {
+      "label": "Billing",
+      "monthly": "Monthly",
+      "yearly": "Yearly · save {percent}%"
+    },
+    "plan": {
+      "title": "Pick a plan and keep going",
+      "subtitle": "You now have {users, plural, one {# user} other {# users}} and {apps, plural, one {# active app} other {# active apps}}.",
+      "label": "Plan",
+      "recommended": "{plan} · recommended",
+      "descriptions": {
+        "basic": "Up to {users, plural, one {# user} other {# users}} · {apps, plural, one {# app} other {# apps}}",
+        "business": "Up to {users, plural, one {# user} other {# users}} · all apps. You use {used, plural, one {# app} other {# apps}} today.",
+        "enterprise": "{users}+ users · integrations and private hosting"
+      },
+      "perMonth": "{price} / mo",
+      "custom": "Custom",
+      "submit": "Continue",
+      "note": "Introductory prices · VAT not included",
+      "keep": {
+        "title": "What you keep",
+        "items": {
+          "data": "All your data from the trial",
+          "team": "Your team, roles and settings",
+          "apps": "The apps you turned on"
+        }
+      }
     },
     "company": {
-      "title": "Company details",
-      "subtitle": "We use these details to create your company account and issue your tax invoice.",
-      "country": "Company country",
-      "companyName": "Company name",
-      "companyNamePlaceholder": "e.g. Al Nour Distribution",
-      "taxNumber": "Tax number (optional)",
-      "taxNumberPlaceholder": "Shown on the invoice",
-      "contactName": "Contact person",
-      "contactNamePlaceholder": "Full name",
-      "phone": "Mobile number",
-      "email": "Email",
-      "emailPlaceholder": "name@company.com",
+      "title": "Company details for invoicing",
+      "subtitle": "Shown on your e-invoice. You can edit them later in settings.",
+      "legalName": "Legal company name",
+      "legalNamePlaceholder": "As on the commercial register",
+      "commercialRegister": "Commercial register no.",
+      "commercialRegisterPlaceholder": "e.g. 290259",
+      "taxId": "Tax ID",
+      "taxIdPlaceholder": "{country, select, SA {3XXXXXXXXXXXXX3} other {XXX-XXX-XXX}}",
+      "address": "Company address",
+      "addressPlaceholder": "City, district, street",
+      "country": "Country",
+      "users": "Number of users",
+      "usersOf": "of {max}",
       "submit": "Continue to payment",
-      "note": "We never share your company details with anyone."
+      "back": "Back"
+    },
+    "summary": {
+      "title": "Order summary",
+      "plan": "Plan",
+      "planValue": "{plan} · {billing, select, yearly {yearly} other {monthly}}",
+      "users": "Users",
+      "usersValue": "Up to {count}",
+      "price": "{billing, select, yearly {Yearly price} other {Monthly price}}",
+      "vat": "VAT {rate}%",
+      "total": "{billing, select, yearly {Total per year} other {Total per month}}",
+      "note": "Introductory prices. Cancel any time under our <policy>cancellation policy</policy>.",
+      "changePlan": "Change plan"
     },
     "payment": {
       "title": "Payment method",
-      "subtitle": "Choose the payment method that works for you in {country}.",
+      "subtitle": "{country} · paying in {currency}",
       "methods": {
         "card": {
           "label": "Bank card",
-          "description": "{country, select, EG {Visa, Mastercard or Meeza} SA {mada, Visa or Mastercard} other {Visa or Mastercard}}"
+          "description": "{country, select, EG {Visa · Mastercard · Meeza} SA {mada · Visa · Mastercard} other {Visa · Mastercard}}"
         },
         "fawry": {
           "label": "Fawry",
-          "description": "Pay cash at any Fawry outlet with a reference number."
+          "description": "Pay with a reference code at any Fawry outlet within 48 hours"
         },
         "wallet": {
-          "label": "Mobile wallet",
-          "description": "Vodafone Cash, Etisalat Cash, Orange Cash or WE Pay."
+          "label": "Mobile wallets",
+          "description": "Vodafone Cash · Etisalat Cash · Orange Cash · WE Pay"
         },
         "instapay": {
           "label": "InstaPay",
-          "description": "Instant transfer from your banking app."
+          "description": "Instant transfer from the InstaPay app"
         },
         "applePay": {
           "label": "Apple Pay",
-          "description": "Pay with a tap from your phone."
+          "description": "Pay with a tap on your iPhone"
         },
         "stcPay": {
           "label": "STC Pay",
-          "description": "Pay from your STC Pay wallet."
+          "description": "Pay from your STC Pay wallet"
         },
         "bankTransfer": {
           "label": "Bank transfer",
-          "description": "Transfer the amount to our account; we activate once it arrives."
+          "description": "We send our account details; we activate after confirming"
         }
       },
       "card": {
         "number": "Card number",
-        "numberPlaceholder": "0000 0000 0000 0000",
-        "expiry": "Expiry date",
-        "expiryPlaceholder": "MM/YY",
-        "cvc": "Security code (CVC)",
-        "cvcPlaceholder": "123"
+        "numberPlaceholder": "XXXX XXXX XXXX XXXX",
+        "expiry": "Expiry",
+        "expiryPlaceholder": "MM / YY",
+        "cvc": "CVV",
+        "cvcPlaceholder": "123",
+        "name": "Name on card",
+        "namePlaceholder": "As printed on the card"
       },
       "pay": "Pay {amount}",
-      "confirmTransfer": "Confirm order and pay by transfer",
-      "processing": "Confirming...",
-      "secureNote": "Encrypted, secure payments. We never store your card details.",
-      "back": "Edit company details"
+      "continueTransfer": "Get the bank details",
+      "submitting": "Placing your order…",
+      "secureNote": "Payments are encrypted through a licensed gateway. We never store your card details.",
+      "errorToast": "We couldn't place your order. Check your connection and try again."
     },
-    "summary": {
-      "title": "Order summary",
-      "product": "Albiruni",
-      "plan": "Plan",
-      "planName": "Business plan",
-      "users": "Users",
-      "usersValue": "{count} users",
-      "billing": "Billing cycle",
-      "billingValue": "Yearly",
-      "subtotal": "Subtotal before VAT",
-      "vat": "VAT ({rate}%)",
-      "total": "Total"
-    },
-    "success": {
-      "title": "Your Albiruni subscription is active",
-      "text": "We sent your login details and invoice to {email}.",
+    "activated": {
+      "title": "Your {plan} plan is active",
+      "subtitle": "Thanks for subscribing. Everything from your trial is still there.",
       "amountPaid": "Amount paid",
       "orderNumber": "Order number",
-      "nextStepsTitle": "Next steps",
-      "nextSteps": {
-        "setup": "Sign in and finish setting up your company details.",
-        "team": "Add your reps and users and set their permissions.",
-        "onboarding": "Book an onboarding session with our team to get running fast."
+      "nextTitle": "What's next",
+      "next": {
+        "invoice": "Download your tax invoice from Invoices",
+        "team": "Invite your team and set their roles"
       },
-      "primary": "Book your onboarding session"
+      "primary": "Go to my account",
+      "invoices": "View invoices"
     },
-    "pending": {
+    "transfer": {
       "title": "Waiting for your bank transfer",
-      "text": "We've recorded your order. Transfer the amount to the account below and we'll activate your subscription once it arrives.",
+      "subtitle": "Transfer the amount to the account below and upload the receipt. We activate within one business day.",
       "bank": "Bank",
       "accountName": "Account name",
       "iban": "IBAN",
-      "reference": "Order number",
-      "amount": "Amount due",
-      "note": "Add the order number in the transfer notes so we can match your payment quickly.",
-      "primary": "Send the transfer receipt on WhatsApp",
-      "whatsappMessage": "Hello, I'm sending the bank transfer receipt for order {order}."
+      "amount": "Amount",
+      "reference": "Transfer reference",
+      "upload": "Upload the receipt",
+      "uploadHint": "Image or PDF · up to {maxSize} MB",
+      "remove": "Remove the receipt",
+      "submit": "Send receipt",
+      "submitting": "Sending…",
+      "note": "Your trial keeps running until we confirm the transfer.",
+      "sentToast": "Receipt sent. We'll activate your subscription once we confirm the transfer.",
+      "errorToast": "We couldn't send the receipt. Check your connection and try again."
     },
-    "result": {
-      "home": "Back to home"
+    "quote": {
+      "meta": {
+        "title": "Request an Enterprise quote",
+        "description": "Tell us about your team and what you need, and we'll send a detailed Albiruni Enterprise quote."
+      },
+      "title": "Request an Enterprise quote",
+      "subtitle": "For teams over {users} users, or if you need integrations or private hosting. We reply within one business day.",
+      "companyName": "Company name",
+      "companyNamePlaceholder": "e.g. Al Nour Distribution",
+      "fullName": "Your name",
+      "fullNamePlaceholder": "Full name",
+      "phone": "Mobile number",
+      "email": "Work email",
+      "emailPlaceholder": "name@company.com",
+      "users": "Number of users",
+      "userRanges": {
+        "upTo50": "26 – 50",
+        "upTo100": "51 – 100",
+        "upTo250": "101 – 250",
+        "over250": "More than 250"
+      },
+      "sector": "Sector",
+      "needsLabel": "You need",
+      "needs": {
+        "integration": "Odoo or ERPNext integration",
+        "privateHosting": "Private hosting",
+        "customApps": "Custom apps",
+        "dataMigration": "Data migration"
+      },
+      "details": "More details",
+      "detailsPlaceholder": "Tell us about your branches and current systems…",
+      "submit": "Send request",
+      "submitting": "Sending…",
+      "errorToast": "We couldn't send your request. Check your connection and try again.",
+      "nextTitle": "What happens next?",
+      "next": {
+        "review": "We review your request within one business day",
+        "session": "A 30-minute diagnosis session with an expert",
+        "quote": "A detailed quote within 3 business days"
+      },
+      "success": {
+        "title": "Request sent",
+        "subtitle": "We'll contact you within one business day to book your diagnosis session.",
+        "back": "Back to my account"
+      }
     }
   },
   "caseStudies": {
@@ -3188,13 +3277,195 @@
       "meta": {
         "title": "Invoices",
         "description": "Your Albiruni subscription invoices."
+      },
+      "title": "Invoices",
+      "subtitle": "Every invoice for your Albiruni systems, with its status and when it last changed.",
+      "summary": {
+        "balance": "Balance due",
+        "balanceNote": "{count, plural, =0 {All invoices are paid} one {# invoice to pay} other {# invoices to pay}}",
+        "nextDue": "Next due date",
+        "nextDueNote": "Invoice {number} · {amount}",
+        "noNextDue": "Nothing due",
+        "paid": "Paid in {year}",
+        "paidNote": "{count, plural, =0 {No payments yet} one {# invoice} other {# invoices}}"
+      },
+      "filter": {
+        "label": "Filter invoices by status",
+        "all": "All"
+      },
+      "count": "{count, plural, =0 {No invoices} one {# invoice} other {# invoices}}",
+      "columns": {
+        "invoice": "Invoice",
+        "issued": "Issued",
+        "amount": "Amount",
+        "status": "Status"
+      },
+      "empty": {
+        "title": "No invoices yet",
+        "text": "Invoices appear here once you subscribe to a plan."
       }
     },
     "subDomains": {
       "meta": {
         "title": "Sub-domains",
         "description": "Your Albiruni systems, each on its own sub-domain."
+      },
+      "title": "Your Albiruni systems",
+      "subtitle": "Each system runs on its own sub-domain. Open one to start working, or copy its link for your team.",
+      "empty": {
+        "title": "No systems yet",
+        "text": "Your Albiruni systems appear here once your free trial or subscription starts."
+      },
+      "help": {
+        "title": "Need a system for another branch?",
+        "text": "We set up a new sub-domain with its own users, apps and data.",
+        "action": "Ask on WhatsApp",
+        "message": "Hello, I'd like to add an Albiruni system for another branch."
       }
+    },
+    "nav": {
+      "label": "Account pages"
+    },
+    "overview": {
+      "eyebrow": "My account",
+      "title": "Welcome back, {name}",
+      "subtitle": "{company} · Customer since {date}",
+      "stats": {
+        "systems": "Systems running",
+        "systemsValue": "{running} of {total}",
+        "balance": "Balance due",
+        "nothingDue": "Nothing due",
+        "balanceNote": "{count, plural, =0 {All invoices are paid} one {# invoice to pay} other {# invoices to pay}}",
+        "nextPayment": "Next payment",
+        "nextPaymentNote": "Invoice {number}",
+        "noPayment": "None scheduled"
+      },
+      "systems": {
+        "title": "Your systems",
+        "viewAll": "All sub-domains ({count})"
+      },
+      "invoices": {
+        "title": "Recent invoices",
+        "viewAll": "All invoices"
+      },
+      "details": {
+        "title": "Account details",
+        "email": "Email",
+        "phone": "Mobile number",
+        "country": "Country",
+        "customerSince": "Customer since"
+      }
+    },
+    "subDomain": {
+      "status": {
+        "active": "Active",
+        "trial": "Free trial",
+        "provisioning": "Setting up",
+        "suspended": "Suspended"
+      },
+      "plan": "Plan",
+      "billing": "{billing, select, yearly {Yearly} other {Monthly}}",
+      "apps": "Apps",
+      "users": "Users",
+      "usersValue": "{used} / {limit}",
+      "usersMeter": "Users: {used} of {limit}",
+      "note": {
+        "active": "Renews on {date}",
+        "trial": "{days, plural, =0 {Your free trial ends today ({date})} one {# day left in your free trial, until {date}} other {# days left in your free trial, until {date}}}",
+        "provisioning": "We started setting it up on {date}. We'll message you once it's ready.",
+        "suspended": "Suspended on {date} because invoice {number} is overdue."
+      },
+      "lastActive": "Last activity on {date}",
+      "created": "Created on {date}",
+      "open": "Open system",
+      "newTab": "(opens in a new tab)",
+      "viewInvoice": "View invoice",
+      "copy": "Copy the link to {name}",
+      "copied": "Link copied",
+      "copyError": "We couldn't copy the link. Select the address and copy it instead."
+    },
+    "invoice": {
+      "status": {
+        "pending": "Awaiting payment",
+        "review": "Receipt under review",
+        "overdue": "Overdue",
+        "paid": "Paid",
+        "refunded": "Refunded"
+      },
+      "statusLine": "{status, select, paid {Paid on {date}} review {Receipt sent on {date}} refunded {Refunded on {date}} overdue {Was due on {date}} other {Due on {date}}}",
+      "rowDescription": "{system} · {plan} plan",
+      "back": "All invoices",
+      "title": "Invoice {number}",
+      "metaDescription": "Invoice for {system}: items, VAT, status history and payment.",
+      "issuedOn": "Issued on {date}",
+      "pay": "Pay on WhatsApp",
+      "payMessage": "Hello, I'd like to pay invoice {number} ({amount}).",
+      "print": "Print or save as PDF",
+      "document": {
+        "label": "Tax invoice",
+        "billTo": "Billed to",
+        "commercialRegister": "Commercial register {number}",
+        "taxId": "Tax ID {number}",
+        "issued": "Issue date",
+        "due": "Due date",
+        "period": "Billing period",
+        "periodValue": "{from} to {to}",
+        "system": "System"
+      },
+      "lines": {
+        "caption": "Invoice items",
+        "description": "Description",
+        "quantity": "Qty",
+        "unitPrice": "Unit price",
+        "amount": "Amount",
+        "quantityValue": "{quantity} × {price}"
+      },
+      "totals": {
+        "subtotal": "Subtotal",
+        "vat": "VAT {rate}%",
+        "total": "Total",
+        "paid": "Amount paid",
+        "refunded": "Amount refunded",
+        "balance": "Balance due"
+      },
+      "history": {
+        "title": "Status history",
+        "events": {
+          "issued": "Invoice issued",
+          "reminderSent": "Payment reminder sent",
+          "receiptSent": "Transfer receipt received",
+          "paid": "Payment received",
+          "overdue": "Marked as overdue",
+          "refunded": "Payment refunded"
+        },
+        "upcoming": {
+          "pending": "Payment due by {date}",
+          "review": "Confirming your transfer"
+        }
+      },
+      "payment": {
+        "title": "Payment",
+        "method": "Method",
+        "reference": "Reference",
+        "due": "Due date",
+        "at": "{event, select, paid {Paid on} receiptSent {Receipt sent} refunded {Refunded on} other {Date}}",
+        "note": {
+          "pending": "Pay by {date} to keep {system} running.",
+          "review": "We're checking your transfer receipt and will message you once it's confirmed.",
+          "overdue": "{system} is suspended until this invoice is paid."
+        }
+      },
+      "help": {
+        "title": "Questions about this invoice?",
+        "text": "Message us on WhatsApp. The invoice number is already in your message.",
+        "action": "Ask on WhatsApp",
+        "message": "Hello, I have a question about invoice {number}."
+      }
+    },
+    "overdueNotice": {
+      "title": "Invoice {number} is overdue",
+      "text": "{system} is suspended until it's paid. {amount} was due on {date}.",
+      "action": "View the invoice"
     }
   },
   "forbidden": {

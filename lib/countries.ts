@@ -1,15 +1,15 @@
 import type { AppLocale, LocalizedText } from "./locale";
-import type { PaymentMethodKey } from "./payments";
 
 /**
  * Countries the site serves: the single source of everything that changes with the visitor's country (components
  * read it through useCountry()).
  *
- * Adding a country = one line in COUNTRIES, its city names in the `cities` messages, and an entry in the sample data
- * keyed by country until the API provides it (plan prices, checkout, add-on prices…): TypeScript points to each.
+ * Adding a country = one line in COUNTRIES, its city names in the `cities` messages, its payment methods
+ * (COUNTRY_PAYMENT_METHODS in lib/payments.ts), and an entry in the sample data keyed by country until the API provides
+ * it (plan prices, bank accounts, add-on prices…): TypeScript points to each.
  *
  * @example United Arab Emirates
- * { code: "AE", name: { ar: "الإمارات", en: "UAE" }, flag: "/images/flags/ae.svg", currency: "AED", currencySymbol: { ar: "د.إ", en: "AED" }, dialCode: "+971", mobile: "5[024568] XXX XXXX", vatRate: 0.05, timeZones: ["Asia/Dubai"], paymentMethods: ["card", "applePay", "bankTransfer"], cities: ["dubai", "abuDhabi", "sharjah"] },
+ * { code: "AE", name: { ar: "الإمارات", en: "UAE" }, flag: "/images/flags/ae.svg", currency: "AED", currencySymbol: { ar: "د.إ", en: "AED" }, dialCode: "+971", mobile: "5[024568] XXX XXXX", vatRate: 0.05, timeZones: ["Asia/Dubai"], cities: ["dubai", "abuDhabi", "sharjah"] },
  */
 
 interface CountryConfig {
@@ -34,15 +34,13 @@ interface CountryConfig {
   vatRate: number;
   /** IANA time zones of the country: the browser's zone picks it when the host sends no geo header. */
   timeZones: readonly string[];
-  /** Checkout payment methods, in display order (lib/payments.ts). */
-  paymentMethods: readonly PaymentMethodKey[];
   /** City choices of city fields, in display order. Names: `cities.<key>`. DRAFT SAMPLE: owner to confirm. */
   cities: readonly string[];
 }
 
 export const COUNTRIES = [
-  { code: "EG", name: { ar: "مصر", en: "Egypt" }, flag: "/images/flags/eg.svg", currency: "EGP", currencySymbol: { ar: "ج.م", en: "EGP" }, dialCode: "+20", mobile: "1[0125] XXXX XXXX", vatRate: 0.14, timeZones: ["Africa/Cairo"], paymentMethods: ["card", "fawry", "wallet", "instapay", "bankTransfer"], cities: ["cairo", "giza", "alexandria", "mansoura", "tanta", "assiut"] },
-  { code: "SA", name: { ar: "السعودية", en: "Saudi Arabia" }, flag: "/images/flags/sa.svg", currency: "SAR", currencySymbol: { ar: "ر.س", en: "SAR" }, dialCode: "+966", mobile: "5[013-9] XXX XXXX", vatRate: 0.15, timeZones: ["Asia/Riyadh"], paymentMethods: ["card", "applePay", "stcPay", "bankTransfer"], cities: ["riyadh", "jeddah", "makkah", "madinah", "dammam", "khobar"] },
+  { code: "EG", name: { ar: "مصر", en: "Egypt" }, flag: "/images/flags/eg.svg", currency: "EGP", currencySymbol: { ar: "ج.م", en: "EGP" }, dialCode: "+20", mobile: "1[0125] XXXX XXXX", vatRate: 0.14, timeZones: ["Africa/Cairo"], cities: ["cairo", "giza", "alexandria", "mansoura", "tanta", "assiut"] },
+  { code: "SA", name: { ar: "السعودية", en: "Saudi Arabia" }, flag: "/images/flags/sa.svg", currency: "SAR", currencySymbol: { ar: "ر.س", en: "SAR" }, dialCode: "+966", mobile: "5[013-9] XXX XXXX", vatRate: 0.15, timeZones: ["Asia/Riyadh"], cities: ["riyadh", "jeddah", "makkah", "madinah", "dammam", "khobar"] },
 ] as const satisfies readonly CountryConfig[];
 
 export type CountryCode = (typeof COUNTRIES)[number]["code"];

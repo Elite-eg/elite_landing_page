@@ -56,6 +56,22 @@ export function formatWeekdayDate(isoDate: string, locale: string): string {
   );
 }
 
+const DATE_TIME_PARTS = {
+  both: { dateStyle: "long", timeStyle: "short" },
+  date: { dateStyle: "long" },
+  time: { timeStyle: "short" },
+} as const satisfies Record<string, Intl.DateTimeFormatOptions>;
+
+/**
+ * An instant in Cairo time: "2026-12-09T09:10:00Z" → "9 ديسمبر 2026 في 11:10 ص" / "December 9, 2026 at 11:10 AM";
+ * `part` keeps only its date or its time.
+ */
+export function formatDateTime(isoDateTime: string, locale: string, part: keyof typeof DATE_TIME_PARTS = "both"): string {
+  return new Intl.DateTimeFormat(intlLocale(locale), { ...DATE_TIME_PARTS[part], timeZone: APP_TIME_ZONE }).format(
+    new Date(isoDateTime)
+  );
+}
+
 /** Today in the company time zone as "YYYY-MM-DD", comparable with ISO dates as plain strings. */
 export function todayIsoDate(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: APP_TIME_ZONE }).format(new Date());

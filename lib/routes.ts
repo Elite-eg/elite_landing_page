@@ -9,7 +9,7 @@
  */
 
 import type { IconType } from "react-icons";
-import { FiBookOpen, FiFileText, FiGlobe, FiLogIn, FiPlayCircle } from "react-icons/fi";
+import { FiBookOpen, FiFileText, FiGlobe, FiGrid, FiLogIn, FiPlayCircle } from "react-icons/fi";
 import { LuFileDown } from "react-icons/lu";
 
 /* ── 1. Paths ─────────────────────────────────────────────────────────── */
@@ -56,9 +56,19 @@ const ROUTE_TREE = {
   forbidden: route("/forbidden"),
   account: {
     profile: route("/profile", { isProtected: true }),
+    /** `?status=<InvoiceStatus>` opens the list filtered. */
     invoices: route("/profile/invoices", { isProtected: true }),
-    /** The customer's Albiruni systems, each on its own sub-domain. TBD: content. */
+    /** One invoice: `invoicePath(number)` in lib/account.ts. */
+    invoice: route("/profile/invoices/[number]", { isProtected: true }),
+    /** The customer's Albiruni systems, each on its own sub-domain. */
     subDomains: route("/profile/sub-domains", { isProtected: true }),
+  },
+  /** Albiruni subscription for a signed-in customer. */
+  checkout: {
+    /** Plan → company details → payment → confirmation; `?plan=&billing=` preselect the plan step. */
+    subscription: route("/checkout", { isProtected: true }),
+    /** The Enterprise plan's last step: request a quote. */
+    quote: route("/checkout/quote", { isProtected: true }),
   },
   /** Solutions by sector; `?sector=<key>` opens a sector's workday (`solutionsSectorHref` in lib/sectors.ts). */
   solutions: route("/solutions"),
@@ -123,10 +133,25 @@ export function getProtectedRoutes(): string[] {
     .map((definition) => definition.path);
 }
 
-const PROTECTED_PATHS: ReadonlySet<string> = new Set(getProtectedRoutes());
+const PROTECTED_PATHS: readonly string[] = getProtectedRoutes();
 
-/** A path without its locale ("/profile/invoices") is one of the protected routes (exact match, no prefixes). */
-export const isProtectedPath = (path: string): boolean => PROTECTED_PATHS.has(path);
+/** A dynamic route's `[param]` segment, which stands for any one segment. */
+const DYNAMIC_SEGMENT = /^\[[^\]/]+\]$/;
+
+function matchesRoute(routePath: string, path: string): boolean {
+  const expected = routePath.split("/");
+  const actual = path.split("/");
+  return (
+    expected.length === actual.length &&
+    expected.every((segment, index) => (DYNAMIC_SEGMENT.test(segment) ? actual[index] !== "" : segment === actual[index]))
+  );
+}
+
+/**
+ * A path without its locale ("/profile/invoices") is one of the protected routes: exact match, no prefixes, except
+ * that a `[param]` segment matches any one segment ("/profile/invoices/[number]" covers "/profile/invoices/INV-1").
+ */
+export const isProtectedPath = (path: string): boolean => PROTECTED_PATHS.some((routePath) => matchesRoute(routePath, path));
 
 /** Query key carrying where the visitor was going: protected route → forbidden page → sign-in → back there. */
 export const NEXT_QUERY_KEY = "next";
@@ -284,8 +309,12 @@ export const HEADER_UTILITY_LINKS: readonly NavItem[] = [
 /** Header account links for a signed-out visitor. */
 export const HEADER_GUEST_LINKS: readonly NavItem[] = [{ labelKey: "login", href: ROUTES.login, icon: FiLogIn }];
 
-/** The signed-in customer's account menu, in display order ("Sign out" follows). Every entry is a protected route. */
+/**
+ * The signed-in customer's account pages, in display order: the header account menu ("Sign out" follows) and the
+ * account pages' tabs. Every entry is a protected route.
+ */
 export const ACCOUNT_MENU_LINKS: readonly (NavItem & { icon: IconType })[] = [
+  { labelKey: "accountMenu.overview", href: ROUTES.account.profile, icon: FiGrid },
   { labelKey: "accountMenu.invoices", href: ROUTES.account.invoices, icon: FiFileText },
   { labelKey: "accountMenu.subDomains", href: ROUTES.account.subDomains, icon: FiGlobe },
 ];

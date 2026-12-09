@@ -11,7 +11,7 @@ export function Footer() {
   const t = useTranslations("footer");
 
   return (
-    <footer className="bg-ink-900 text-content-dark">
+    <footer className="bg-ink-900 text-content-dark print:hidden">
       <Container className="py-14 lg:py-16">
         <RevealGroup className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
           <Reveal inGroup className="lg:col-span-4">

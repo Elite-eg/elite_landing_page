@@ -1,5 +1,6 @@
 import type { AddonFile, AddonPayment } from "@/lib/addons";
 import type { CountryCode } from "@/lib/countries";
+import { PaymentMethod } from "@/lib/payments";
 
 /**
  * DRAFT SAMPLE / TBD: the signed-in customer's orders until the backend exists. Delete with this folder. The first
@@ -31,7 +32,7 @@ export const MOCK_PURCHASES: readonly MockPurchase[] = [
     slug: "rep-routes-map",
     purchasedAt: "2026-10-11",
     country: "EG",
-    payment: { method: "card", last4: "4242" },
+    payment: { method: PaymentMethod.Card, last4: "4242" },
     file: { name: "route-planner-1.6.2.zip", version: "1.6.2", sizeBytes: Math.round(6.4 * MEGABYTE) },
     licenseKey: "ALB-7Q4K-M2RX-9TPL",
   },
@@ -40,7 +41,7 @@ export const MOCK_PURCHASES: readonly MockPurchase[] = [
     slug: "shipping-delivery",
     purchasedAt: "2026-07-02",
     country: "EG",
-    payment: { method: "instapay" },
+    payment: { method: PaymentMethod.InstaPay },
     file: { name: "shipping-delivery-1.4.0.zip", version: "1.4.0", sizeBytes: Math.round(4.1 * MEGABYTE) },
     licenseKey: "ALB-3HDW-8KQP-V6NE",
   },
@@ -49,7 +50,7 @@ export const MOCK_PURCHASES: readonly MockPurchase[] = [
     slug: "customer-loyalty",
     purchasedAt: "2025-09-14",
     country: "EG",
-    payment: { method: "fawry" },
+    payment: { method: PaymentMethod.Fawry },
     file: { name: "customer-loyalty-1.3.2.zip", version: "1.3.2", sizeBytes: Math.round(3.1 * MEGABYTE) },
     licenseKey: "ALB-K9TF-2WMC-5RJA",
   },

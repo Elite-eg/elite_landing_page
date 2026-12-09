@@ -42,6 +42,8 @@ export interface BaseInputFieldProps {
   onClear?: () => void;
   /** Already-translated name of the clear button ("Clear search"). Needed with `onClear`. */
   clearLabel?: string;
+  /** Input only: short muted text at the end of the box, e.g. a limit ("of 25"). */
+  suffix?: string;
 }
 
 type NativeInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "className">;
@@ -84,6 +86,7 @@ export const InputField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Inp
       inputClassName,
       onClear,
       clearLabel,
+      suffix,
       id,
       disabled,
       dir,
@@ -156,10 +159,22 @@ export const InputField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Inp
             <input
               ref={ref as Ref<HTMLInputElement>}
               dir={dir}
-              className={cn(boxClasses, FIELD_HEIGHT, "py-2.5", onClear && "pe-12 [&::-webkit-search-cancel-button]:hidden")}
+              className={cn(
+                boxClasses,
+                FIELD_HEIGHT,
+                "py-2.5",
+                onClear && "pe-12 [&::-webkit-search-cancel-button]:hidden",
+                suffix && "pe-20"
+              )}
               {...controlProps}
               {...(restProps as NativeInputProps)}
             />
+          )}
+
+          {suffix && as === "input" && (
+            <span className="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-4 text-caption text-content">
+              {suffix}
+            </span>
           )}
 
           {onClear && as === "input" && (

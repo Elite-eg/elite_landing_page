@@ -2,7 +2,7 @@ import { ROUTES } from "./routes";
 import type { CountryCode } from "./countries";
 import { SECTOR_KEYS, type SectorKey } from "./sectors";
 import type { AppLocale } from "./locale";
-import type { PaymentMethodKey } from "./payments";
+import type { PaymentMethod } from "./payments";
 
 /**
  * Albiruni add-ons store: the shapes its pages use, its taxonomy and its URL query. The data comes from
@@ -134,7 +134,7 @@ export interface AddonFile {
 
 /** How an order was paid; `last4` = the card's last four digits (card payments). */
 export interface AddonPayment {
-  method: PaymentMethodKey;
+  method: PaymentMethod;
   last4?: string;
 }
 

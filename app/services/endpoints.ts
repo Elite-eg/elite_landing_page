@@ -20,6 +20,20 @@ export const API_ENDPOINTS = {
     purchase: (orderNumber: string) => `/addons/purchases/${encodeURIComponent(orderNumber)}`,
     download: (orderNumber: string) => `/addons/purchases/${encodeURIComponent(orderNumber)}/download`,
   },
+  /** The signed-in customer's account pages (need the session). */
+  account: {
+    profile: "/account",
+    subDomains: "/account/sub-domains",
+    invoices: "/account/invoices",
+    invoice: (invoiceNumber: string) => `/account/invoices/${encodeURIComponent(invoiceNumber)}`,
+  },
+  /** Albiruni subscription checkout (needs the session). */
+  subscriptions: {
+    orders: "/subscriptions/orders",
+    /** Multipart: the bank transfer receipt of an order. */
+    receipt: (orderNumber: string) => `/subscriptions/orders/${encodeURIComponent(orderNumber)}/receipt`,
+    quote: "/subscriptions/quote",
+  },
   contactRequest: "/contact/request",
   /** Multipart: the answers plus an optional attachment. */
   projectRequest: "/projects/request",

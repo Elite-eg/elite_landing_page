@@ -12,7 +12,7 @@ import { PREFERENCE_COOKIE_MAX_AGE } from "@/lib/constants";
 /**
  * The visitor's country (its full entry in lib/countries.ts) and a setter that also saves it in the country cookie.
  *
- * @example const { country } = useCountry(); // country.currency, country.dialCode, country.paymentMethods
+ * @example const { country } = useCountry(); // country.currency, country.dialCode, country.vatRate
  */
 export function useCountry() {
   const code = useSelector((state: RootState) => state.app.country);

@@ -105,7 +105,8 @@
     "accountMenu": {
       "label": "حسابي",
       "invoices": "الفواتير",
-      "subDomains": "النطاقات الفرعية"
+      "subDomains": "النطاقات الفرعية",
+      "overview": "نظرة عامة"
     }
   },
   "booking": {
@@ -685,7 +686,15 @@
     "codeRequired": "أدخل الرمز الذي أرسلناه إليك.",
     "codeIncomplete": "أدخل كل أرقام الرمز.",
     "codeInvalid": "الرمز غير صحيح. تحقّق منه وحاول مرة أخرى، أو اطلب رمزاً جديداً.",
-    "sectorRequired": "اختر قطاعك."
+    "sectorRequired": "اختر قطاعك.",
+    "legalNameRequired": "أدخل الاسم القانوني للشركة.",
+    "taxIdRequired": "أدخل الرقم الضريبي للشركة.",
+    "addressRequired": "أدخل عنوان الشركة.",
+    "userCountInvalid": "أدخل عدد مستخدمين من 1 إلى {max}.",
+    "cardNameRequired": "أدخل الاسم كما هو مطبوع على البطاقة.",
+    "receiptRequired": "ارفع إيصال التحويل.",
+    "receiptTypeInvalid": "ارفع الإيصال صورةً (JPG أو PNG) أو ملف PDF.",
+    "userRangeRequired": "اختر عدد المستخدمين."
   },
   "phoneField": {
     "countryCode": "رمز الدولة",
@@ -1910,118 +1919,198 @@
   },
   "checkout": {
     "meta": {
-      "title": "إتمام الاشتراك",
-      "description": "أكمل بيانات شركتك واختر طريقة الدفع لتفعيل اشتراكك في البيروني."
+      "title": "الاشتراك في البيروني",
+      "description": "اختر باقة البيروني، وأضف بيانات فوترة شركتك، وادفع بأمان."
     },
     "steps": {
       "label": "خطوات الاشتراك",
+      "done": "مكتملة",
+      "plan": "الباقة",
       "company": "بيانات الشركة",
       "payment": "الدفع",
-      "activation": "التفعيل"
+      "confirmation": "التأكيد"
+    },
+    "billing": {
+      "label": "الفوترة",
+      "monthly": "شهري",
+      "yearly": "سنوي · وفّر {percent}%"
+    },
+    "plan": {
+      "title": "اختر باقتك وواصل العمل",
+      "subtitle": "لديك الآن {users, plural, one {مستخدم واحد} two {مستخدمان} few {# مستخدمين} other {# مستخدمًا}} و{apps, plural, one {تطبيق واحد مفعّل} two {تطبيقان مفعّلان} few {# تطبيقات مفعّلة} other {# تطبيقًا مفعّلًا}}.",
+      "label": "الباقة",
+      "recommended": "{plan} · موصى بها",
+      "descriptions": {
+        "basic": "حتى {users, plural, one {مستخدم واحد} two {مستخدمان} few {# مستخدمين} other {# مستخدمًا}} · {apps, plural, one {تطبيق واحد} two {تطبيقان} few {# تطبيقات} other {# تطبيقًا}}",
+        "business": "حتى {users, plural, one {مستخدم واحد} two {مستخدمان} few {# مستخدمين} other {# مستخدمًا}} · كل التطبيقات. تستخدم اليوم {used, plural, one {تطبيقًا واحدًا} two {تطبيقين} few {# تطبيقات} other {# تطبيقًا}}.",
+        "enterprise": "أكثر من {users} مستخدمًا · تكاملات واستضافة خاصة"
+      },
+      "perMonth": "{price} / شهريًا",
+      "custom": "حسب الطلب",
+      "submit": "متابعة",
+      "note": "أسعار تمهيدية · غير شاملة ضريبة القيمة المضافة",
+      "keep": {
+        "title": "ما الذي تحتفظ به",
+        "items": {
+          "data": "كل بياناتك من الفترة التجريبية",
+          "team": "فريقك وصلاحياته وإعداداتك",
+          "apps": "التطبيقات التي فعّلتها"
+        }
+      }
     },
     "company": {
-      "title": "بيانات الشركة",
-      "subtitle": "نستخدم هذه البيانات لإنشاء حساب شركتك وإصدار الفاتورة الضريبية.",
-      "country": "دولة الشركة",
-      "companyName": "اسم الشركة",
-      "companyNamePlaceholder": "مثال: شركة النور للتوزيع",
-      "taxNumber": "الرقم الضريبي (اختياري)",
-      "taxNumberPlaceholder": "يظهر على الفاتورة",
-      "contactName": "اسم المسؤول",
-      "contactNamePlaceholder": "الاسم الكامل",
-      "phone": "رقم الجوال",
-      "email": "البريد الإلكتروني",
-      "emailPlaceholder": "name@company.com",
+      "title": "بيانات الشركة للفوترة",
+      "subtitle": "تظهر على فاتورتك الإلكترونية، ويمكنك تعديلها لاحقًا من الإعدادات.",
+      "legalName": "الاسم القانوني للشركة",
+      "legalNamePlaceholder": "كما في السجل التجاري",
+      "commercialRegister": "رقم السجل التجاري",
+      "commercialRegisterPlaceholder": "مثال: 290259",
+      "taxId": "الرقم الضريبي",
+      "taxIdPlaceholder": "{country, select, SA {3XXXXXXXXXXXXX3} other {XXX-XXX-XXX}}",
+      "address": "عنوان الشركة",
+      "addressPlaceholder": "المدينة، الحي، الشارع",
+      "country": "الدولة",
+      "users": "عدد المستخدمين",
+      "usersOf": "من {max}",
       "submit": "متابعة إلى الدفع",
-      "note": "لا نشارك بيانات شركتك مع أي جهة."
+      "back": "رجوع"
+    },
+    "summary": {
+      "title": "ملخص الطلب",
+      "plan": "الباقة",
+      "planValue": "{plan} · {billing, select, yearly {سنوي} other {شهري}}",
+      "users": "المستخدمون",
+      "usersValue": "حتى {count}",
+      "price": "{billing, select, yearly {السعر السنوي} other {السعر الشهري}}",
+      "vat": "ضريبة القيمة المضافة {rate}%",
+      "total": "{billing, select, yearly {الإجمالي سنويًا} other {الإجمالي شهريًا}}",
+      "note": "أسعار تمهيدية. يمكنك الإلغاء في أي وقت وفق <policy>سياسة الإلغاء</policy>.",
+      "changePlan": "تغيير الباقة"
     },
     "payment": {
       "title": "طريقة الدفع",
-      "subtitle": "اختر طريقة الدفع المناسبة لك في {country}.",
+      "subtitle": "{country} · الدفع بعملة {currency}",
       "methods": {
         "card": {
           "label": "بطاقة بنكية",
-          "description": "{country, select, EG {فيزا أو ماستركارد أو ميزة} SA {مدى أو فيزا أو ماستركارد} other {فيزا أو ماستركارد}}"
+          "description": "{country, select, EG {فيزا · ماستركارد · ميزة} SA {مدى · فيزا · ماستركارد} other {فيزا · ماستركارد}}"
         },
         "fawry": {
           "label": "فوري",
-          "description": "ادفع نقداً من أي منفذ فوري برقم مرجعي."
+          "description": "ادفع برقم مرجعي من أي منفذ فوري خلال 48 ساعة"
         },
         "wallet": {
-          "label": "محفظة إلكترونية",
-          "description": "فودافون كاش أو اتصالات كاش أو أورنج كاش أو وي باي."
+          "label": "المحافظ الإلكترونية",
+          "description": "فودافون كاش · اتصالات كاش · أورنج كاش · وي باي"
         },
         "instapay": {
           "label": "إنستاباي",
-          "description": "تحويل فوري من تطبيق البنك."
+          "description": "تحويل فوري من تطبيق إنستاباي"
         },
         "applePay": {
           "label": "Apple Pay",
-          "description": "ادفع بلمسة من جوالك."
+          "description": "ادفع بلمسة من جهاز iPhone"
         },
         "stcPay": {
           "label": "STC Pay",
-          "description": "ادفع من محفظة STC Pay."
+          "description": "ادفع من محفظة STC Pay"
         },
         "bankTransfer": {
           "label": "تحويل بنكي",
-          "description": "حوّل المبلغ إلى حسابنا، ويتفعّل الاشتراك بعد استلامه."
+          "description": "نرسل لك بيانات حسابنا، ونفعّل الاشتراك بعد تأكيد التحويل"
         }
       },
       "card": {
         "number": "رقم البطاقة",
-        "numberPlaceholder": "0000 0000 0000 0000",
+        "numberPlaceholder": "XXXX XXXX XXXX XXXX",
         "expiry": "تاريخ الانتهاء",
-        "expiryPlaceholder": "MM/YY",
-        "cvc": "رمز الأمان (CVC)",
-        "cvcPlaceholder": "123"
+        "expiryPlaceholder": "MM / YY",
+        "cvc": "رمز التحقق (CVV)",
+        "cvcPlaceholder": "123",
+        "name": "الاسم على البطاقة",
+        "namePlaceholder": "كما هو مطبوع على البطاقة"
       },
       "pay": "ادفع {amount}",
-      "confirmTransfer": "تأكيد الطلب والدفع بالتحويل",
-      "processing": "جاري التأكيد...",
-      "secureNote": "مدفوعات مشفّرة وآمنة، ولا نحتفظ ببيانات بطاقتك.",
-      "back": "تعديل بيانات الشركة"
+      "continueTransfer": "اعرض بيانات التحويل",
+      "submitting": "جارٍ تنفيذ طلبك…",
+      "secureNote": "المدفوعات مشفّرة عبر بوابة دفع مرخّصة، ولا نحتفظ ببيانات بطاقتك.",
+      "errorToast": "تعذّر تنفيذ طلبك. تحقق من اتصالك وحاول مرة أخرى."
     },
-    "summary": {
-      "title": "ملخص الطلب",
-      "product": "البيروني",
-      "plan": "الباقة",
-      "planName": "باقة الأعمال",
-      "users": "عدد المستخدمين",
-      "usersValue": "{count} مستخدمين",
-      "billing": "دورة الفوترة",
-      "billingValue": "سنوية",
-      "subtotal": "المجموع قبل الضريبة",
-      "vat": "ضريبة القيمة المضافة ({rate}%)",
-      "total": "الإجمالي"
-    },
-    "success": {
-      "title": "تم تفعيل اشتراكك في البيروني",
-      "text": "أرسلنا تفاصيل الدخول والفاتورة إلى {email}.",
+    "activated": {
+      "title": "تم تفعيل اشتراكك في باقة {plan}",
+      "subtitle": "شكرًا لاشتراكك. كل بياناتك من الفترة التجريبية ما زالت كما هي.",
       "amountPaid": "المبلغ المدفوع",
       "orderNumber": "رقم الطلب",
-      "nextStepsTitle": "الخطوات التالية",
-      "nextSteps": {
-        "setup": "ادخل إلى حسابك وأكمل إعداد بيانات الشركة.",
-        "team": "أضف المناديب والمستخدمين وحدد صلاحياتهم.",
-        "onboarding": "احجز جلسة تهيئة مع فريقنا لتشغيل النظام بسرعة."
+      "nextTitle": "الخطوات التالية",
+      "next": {
+        "invoice": "نزّل فاتورتك الضريبية من صفحة الفواتير",
+        "team": "ادعُ فريقك وحدّد صلاحياتهم"
       },
-      "primary": "احجز جلسة التهيئة"
+      "primary": "اذهب إلى حسابي",
+      "invoices": "عرض الفواتير"
     },
-    "pending": {
+    "transfer": {
       "title": "بانتظار تحويلك البنكي",
-      "text": "سجّلنا طلبك. حوّل المبلغ إلى الحساب التالي، وسنفعّل اشتراكك بعد استلام التحويل.",
+      "subtitle": "حوّل المبلغ إلى الحساب التالي وارفع الإيصال، ونفعّل اشتراكك خلال يوم عمل واحد.",
       "bank": "البنك",
       "accountName": "اسم الحساب",
       "iban": "رقم الآيبان (IBAN)",
-      "reference": "رقم الطلب",
-      "amount": "المبلغ المطلوب",
-      "note": "اكتب رقم الطلب في خانة الملاحظات عند التحويل حتى نتعرف على دفعتك بسرعة.",
-      "primary": "أرسل إيصال التحويل على واتساب",
-      "whatsappMessage": "مرحباً، أرسل إيصال التحويل البنكي للطلب رقم {order}."
+      "amount": "المبلغ",
+      "reference": "مرجع التحويل",
+      "upload": "ارفع إيصال التحويل",
+      "uploadHint": "صورة أو PDF · حتى {maxSize} ميجابايت",
+      "remove": "إزالة الإيصال",
+      "submit": "أرسل الإيصال",
+      "submitting": "جارٍ الإرسال…",
+      "note": "تستمر فترتك التجريبية حتى نؤكد استلام التحويل.",
+      "sentToast": "أرسلنا الإيصال. سنفعّل اشتراكك بعد تأكيد التحويل.",
+      "errorToast": "تعذّر إرسال الإيصال. تحقق من اتصالك وحاول مرة أخرى."
     },
-    "result": {
-      "home": "العودة إلى الرئيسية"
+    "quote": {
+      "meta": {
+        "title": "اطلب عرض سعر لباقة المؤسسات",
+        "description": "أخبرنا عن فريقك وما تحتاجه، ونرسل لك عرض سعر مفصّلًا لباقة المؤسسات في البيروني."
+      },
+      "title": "اطلب عرض سعر لباقة المؤسسات",
+      "subtitle": "للفرق التي تزيد على {users} مستخدمًا، أو إذا كنت تحتاج تكاملات أو استضافة خاصة. نرد خلال يوم عمل واحد.",
+      "companyName": "اسم الشركة",
+      "companyNamePlaceholder": "مثال: شركة النور للتوزيع",
+      "fullName": "اسمك",
+      "fullNamePlaceholder": "الاسم الكامل",
+      "phone": "رقم الجوال",
+      "email": "البريد الإلكتروني للعمل",
+      "emailPlaceholder": "name@company.com",
+      "users": "عدد المستخدمين",
+      "userRanges": {
+        "upTo50": "26 – 50",
+        "upTo100": "51 – 100",
+        "upTo250": "101 – 250",
+        "over250": "أكثر من 250"
+      },
+      "sector": "القطاع",
+      "needsLabel": "تحتاج إلى",
+      "needs": {
+        "integration": "تكامل مع Odoo أو ERPNext",
+        "privateHosting": "استضافة خاصة",
+        "customApps": "تطبيقات مخصّصة",
+        "dataMigration": "نقل البيانات"
+      },
+      "details": "تفاصيل إضافية",
+      "detailsPlaceholder": "أخبرنا عن فروعك والأنظمة التي تستخدمها الآن…",
+      "submit": "أرسل الطلب",
+      "submitting": "جارٍ الإرسال…",
+      "errorToast": "تعذّر إرسال طلبك. تحقق من اتصالك وحاول مرة أخرى.",
+      "nextTitle": "ماذا يحدث بعد ذلك؟",
+      "next": {
+        "review": "نراجع طلبك خلال يوم عمل واحد",
+        "session": "جلسة تشخيص مدتها 30 دقيقة مع أحد خبرائنا",
+        "quote": "عرض سعر مفصّل خلال 3 أيام عمل"
+      },
+      "success": {
+        "title": "أرسلنا طلبك",
+        "subtitle": "سنتواصل معك خلال يوم عمل واحد لتحديد موعد جلسة التشخيص.",
+        "back": "العودة إلى حسابي"
+      }
     }
   },
   "caseStudies": {
@@ -3188,13 +3277,195 @@
       "meta": {
         "title": "الفواتير",
         "description": "فواتير اشتراكك في البيروني."
+      },
+      "title": "الفواتير",
+      "subtitle": "كل فواتير أنظمتك على البيروني، مع حالة كل فاتورة ووقت آخر تحديث لها.",
+      "summary": {
+        "balance": "المستحق عليك",
+        "balanceNote": "{count, plural, zero {كل الفواتير مدفوعة} one {فاتورة واحدة للدفع} two {فاتورتان للدفع} few {# فواتير للدفع} many {# فاتورة للدفع} other {# فاتورة للدفع}}",
+        "nextDue": "أقرب موعد سداد",
+        "nextDueNote": "الفاتورة {number} · {amount}",
+        "noNextDue": "لا مستحقات",
+        "paid": "المدفوع في {year}",
+        "paidNote": "{count, plural, zero {لا مدفوعات بعد} one {فاتورة واحدة} two {فاتورتان} few {# فواتير} many {# فاتورة} other {# فاتورة}}"
+      },
+      "filter": {
+        "label": "تصفية الفواتير حسب الحالة",
+        "all": "الكل"
+      },
+      "count": "{count, plural, zero {لا توجد فواتير} one {فاتورة واحدة} two {فاتورتان} few {# فواتير} many {# فاتورة} other {# فاتورة}}",
+      "columns": {
+        "invoice": "الفاتورة",
+        "issued": "تاريخ الإصدار",
+        "amount": "المبلغ",
+        "status": "الحالة"
+      },
+      "empty": {
+        "title": "لا توجد فواتير بعد",
+        "text": "تظهر فواتيرك هنا بمجرد اشتراكك في إحدى الباقات."
       }
     },
     "subDomains": {
       "meta": {
         "title": "النطاقات الفرعية",
         "description": "أنظمتك في البيروني، لكل نظام نطاقه الفرعي."
+      },
+      "title": "أنظمتك على البيروني",
+      "subtitle": "يعمل كل نظام على نطاقه الفرعي الخاص. افتح أي نظام لتبدأ العمل، أو انسخ رابطه لفريقك.",
+      "empty": {
+        "title": "لا توجد أنظمة بعد",
+        "text": "تظهر أنظمتك على البيروني هنا بمجرد بدء تجربتك المجانية أو اشتراكك."
+      },
+      "help": {
+        "title": "تحتاج نظاماً لفرع آخر؟",
+        "text": "نجهّز لك نطاقاً فرعياً جديداً بمستخدميه وتطبيقاته وبياناته.",
+        "action": "اسألنا على واتساب",
+        "message": "مرحباً، أريد إضافة نظام على البيروني لفرع آخر."
       }
+    },
+    "nav": {
+      "label": "صفحات الحساب"
+    },
+    "overview": {
+      "eyebrow": "حسابي",
+      "title": "أهلاً بعودتك، {name}",
+      "subtitle": "{company} · عميل منذ {date}",
+      "stats": {
+        "systems": "أنظمة تعمل",
+        "systemsValue": "{running} من {total}",
+        "balance": "المستحق عليك",
+        "nothingDue": "لا مستحقات",
+        "balanceNote": "{count, plural, zero {كل الفواتير مدفوعة} one {فاتورة واحدة للدفع} two {فاتورتان للدفع} few {# فواتير للدفع} many {# فاتورة للدفع} other {# فاتورة للدفع}}",
+        "nextPayment": "الدفعة القادمة",
+        "nextPaymentNote": "الفاتورة {number}",
+        "noPayment": "لا دفعات قادمة"
+      },
+      "systems": {
+        "title": "أنظمتك",
+        "viewAll": "كل النطاقات الفرعية ({count})"
+      },
+      "invoices": {
+        "title": "أحدث الفواتير",
+        "viewAll": "كل الفواتير"
+      },
+      "details": {
+        "title": "بيانات الحساب",
+        "email": "البريد الإلكتروني",
+        "phone": "رقم الجوال",
+        "country": "الدولة",
+        "customerSince": "عميل منذ"
+      }
+    },
+    "subDomain": {
+      "status": {
+        "active": "يعمل",
+        "trial": "تجربة مجانية",
+        "provisioning": "قيد التجهيز",
+        "suspended": "موقوف"
+      },
+      "plan": "الباقة",
+      "billing": "{billing, select, yearly {سنوي} other {شهري}}",
+      "apps": "التطبيقات",
+      "users": "المستخدمون",
+      "usersValue": "{used} / {limit}",
+      "usersMeter": "المستخدمون: {used} من {limit}",
+      "note": {
+        "active": "يتجدد يوم {date}",
+        "trial": "{days, plural, zero {تنتهي تجربتك المجانية اليوم ({date})} one {بقي يوم واحد في تجربتك المجانية، حتى {date}} two {بقي يومان في تجربتك المجانية، حتى {date}} few {بقيت # أيام في تجربتك المجانية، حتى {date}} many {بقي # يوماً في تجربتك المجانية، حتى {date}} other {بقي # يوم في تجربتك المجانية، حتى {date}}}",
+        "provisioning": "بدأنا تجهيزه يوم {date}، وسنراسلك فور جاهزيته.",
+        "suspended": "أُوقف يوم {date} لتأخر سداد الفاتورة {number}."
+      },
+      "lastActive": "آخر نشاط يوم {date}",
+      "created": "أُنشئ يوم {date}",
+      "open": "افتح النظام",
+      "newTab": "(يفتح في تبويب جديد)",
+      "viewInvoice": "اعرض الفاتورة",
+      "copy": "انسخ رابط {name}",
+      "copied": "نُسخ الرابط",
+      "copyError": "تعذّر نسخ الرابط. حدّد العنوان وانسخه يدوياً."
+    },
+    "invoice": {
+      "status": {
+        "pending": "بانتظار الدفع",
+        "review": "الإيصال قيد المراجعة",
+        "overdue": "متأخرة",
+        "paid": "مدفوعة",
+        "refunded": "مستردّة"
+      },
+      "statusLine": "{status, select, paid {دُفعت يوم {date}} review {أُرسل الإيصال يوم {date}} refunded {استُردّت يوم {date}} overdue {كان موعد سدادها {date}} other {تستحق يوم {date}}}",
+      "rowDescription": "{system} · {plan}",
+      "back": "كل الفواتير",
+      "title": "الفاتورة {number}",
+      "metaDescription": "فاتورة {system}: البنود والضريبة وسجل الحالة والدفع.",
+      "issuedOn": "صدرت يوم {date}",
+      "pay": "ادفع عبر واتساب",
+      "payMessage": "مرحباً، أريد دفع الفاتورة {number} بقيمة {amount}.",
+      "print": "اطبعها أو احفظها PDF",
+      "document": {
+        "label": "فاتورة ضريبية",
+        "billTo": "صادرة إلى",
+        "commercialRegister": "سجل تجاري {number}",
+        "taxId": "الرقم الضريبي {number}",
+        "issued": "تاريخ الإصدار",
+        "due": "تاريخ الاستحقاق",
+        "period": "فترة الاشتراك",
+        "periodValue": "من {from} إلى {to}",
+        "system": "النظام"
+      },
+      "lines": {
+        "caption": "بنود الفاتورة",
+        "description": "البيان",
+        "quantity": "الكمية",
+        "unitPrice": "سعر الوحدة",
+        "amount": "المبلغ",
+        "quantityValue": "{quantity} × {price}"
+      },
+      "totals": {
+        "subtotal": "المجموع قبل الضريبة",
+        "vat": "ضريبة القيمة المضافة {rate}%",
+        "total": "الإجمالي",
+        "paid": "المبلغ المدفوع",
+        "refunded": "المبلغ المسترد",
+        "balance": "المستحق"
+      },
+      "history": {
+        "title": "سجل الحالة",
+        "events": {
+          "issued": "صدرت الفاتورة",
+          "reminderSent": "أُرسل تذكير بالدفع",
+          "receiptSent": "استلمنا إيصال التحويل",
+          "paid": "استلمنا الدفعة",
+          "overdue": "تأخر السداد",
+          "refunded": "رُدّ المبلغ"
+        },
+        "upcoming": {
+          "pending": "السداد قبل {date}",
+          "review": "نراجع تحويلك الآن"
+        }
+      },
+      "payment": {
+        "title": "الدفع",
+        "method": "طريقة الدفع",
+        "reference": "المرجع",
+        "due": "تاريخ الاستحقاق",
+        "at": "{event, select, paid {تاريخ الدفع} receiptSent {إرسال الإيصال} refunded {تاريخ الاسترداد} other {التاريخ}}",
+        "note": {
+          "pending": "ادفع قبل {date} ليستمر {system} في العمل.",
+          "review": "نراجع إيصال تحويلك، وسنراسلك فور تأكيده.",
+          "overdue": "{system} موقوف حتى سداد هذه الفاتورة."
+        }
+      },
+      "help": {
+        "title": "لديك سؤال عن هذه الفاتورة؟",
+        "text": "راسلنا على واتساب، ورقم الفاتورة مكتوب في رسالتك مسبقاً.",
+        "action": "اسألنا على واتساب",
+        "message": "مرحباً، لدي سؤال عن الفاتورة {number}."
+      }
+    },
+    "overdueNotice": {
+      "title": "الفاتورة {number} متأخرة",
+      "text": "{system} موقوف حتى سدادها. كان موعد سداد {amount} يوم {date}.",
+      "action": "اعرض الفاتورة"
     }
   },
   "forbidden": {

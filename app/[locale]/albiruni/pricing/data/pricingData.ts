@@ -1,6 +1,6 @@
 import type { IconType } from "react-icons";
 import { FiShoppingBag, FiTool, FiTruck } from "react-icons/fi";
-import type { CountryCode } from "@/lib/countries";
+import type { PlanKey } from "@/lib/plans";
 import type { SectorKey } from "@/lib/sectors";
 
 /* ── Step 1: sector ─────────────────────────────────────────────────────────── */
@@ -22,67 +22,21 @@ export const PRICING_SECTORS: readonly PricingSector[] = [
   { key: "carService", icon: FiTool, appCount: 8 },
 ];
 
-/* ── Billing ────────────────────────────────────────────────────────────────── */
+/* ── Billing and plans (lib/plans.ts, shared with the checkout) ─────────────── */
 
-export type BillingCycle = "yearly" | "monthly";
-
-/** The first cycle is chosen when the page opens. */
-export const BILLING_CYCLES: readonly BillingCycle[] = ["yearly", "monthly"];
-
-/** Yearly billing saves this share of the monthly price (the "Save 20%" chip). */
-export const YEARLY_DISCOUNT = 0.2;
-
-/* ── Step 2: plan ───────────────────────────────────────────────────────────── */
-
-export type PlanKey = "basic" | "business" | "enterprise";
-
-/** Plans with a listed price, which visitors can pick on this page (enterprise is priced on request). */
-export type PricedPlanKey = Exclude<PlanKey, "enterprise">;
-
-export const isPricedPlan = (key: PlanKey): key is PricedPlanKey => key !== "enterprise";
-
-/**
- * One plan card. Its button follows from the data: priced on request → request a quote (contact page),
- * featured → start the free trial, otherwise → choose it and go on to the apps step.
- */
-export interface PricingPlan {
-  /** Copy: `albiruniPricing.plans.<key>`. */
-  key: PlanKey;
-  /** Users included ("up to"); for enterprise the number it starts above. */
-  users: number;
-  /** Apps the plan includes. No limit = every app. */
-  appLimit?: number;
-  /** "Most popular" plan: its description and features change with the sector (`plans.<key>.sectors.<sector>`). */
-  featured?: boolean;
-}
-
-export const PRICING_PLANS: readonly PricingPlan[] = [
-  { key: "basic", users: 5, appLimit: 3 },
-  { key: "business", users: 25, featured: true },
-  { key: "enterprise", users: 25 },
-];
-
-/** The plan the apps step starts with (Figma: the cart shows Business). */
-export const DEFAULT_PLAN: PricedPlanKey = "business";
-
-export const planByKey = (key: PlanKey): PricingPlan =>
-  PRICING_PLANS.find((plan) => plan.key === key) ?? PRICING_PLANS[0];
-
-/**
- * DRAFT SAMPLE / TBD: Albiruni pricing is not confirmed yet (open item 3 in elite-design-rules.txt).
- * Monthly price per plan when billed yearly, before VAT, in the country's currency.
- * EG = the Figma's preliminary prices; SA = placeholder at the draft checkout's EG:SA ratio (5:1).
- */
-const SAMPLE_PLAN_PRICES: Record<CountryCode, Record<PricedPlanKey, number>> = {
-  EG: { basic: 1500, business: 4500 },
-  SA: { basic: 300, business: 900 },
-};
-
-/** Monthly price of a plan: yearly billing as listed, monthly billing without the yearly discount. */
-export function planMonthlyPrice(country: CountryCode, plan: PricedPlanKey, billing: BillingCycle): number {
-  const yearlyPrice = SAMPLE_PLAN_PRICES[country][plan];
-  return billing === "yearly" ? yearlyPrice : Math.round(yearlyPrice / (1 - YEARLY_DISCOUNT));
-}
+export {
+  BILLING_CYCLES,
+  DEFAULT_PLAN,
+  PRICING_PLANS,
+  YEARLY_DISCOUNT,
+  isPricedPlan,
+  planByKey,
+  planMonthlyPrice,
+  type BillingCycle,
+  type PlanKey,
+  type PricedPlanKey,
+  type PricingPlan,
+} from "@/lib/plans";
 
 /* ── Step 3: apps ───────────────────────────────────────────────────────────── */
 
