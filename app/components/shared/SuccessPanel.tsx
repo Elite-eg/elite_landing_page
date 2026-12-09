@@ -24,8 +24,8 @@ export interface SuccessPanelProps {
   details?: SuccessDetail[];
   /** Actions under the summary (e.g. "Back to home"). */
   children?: ReactNode;
-  /** Heading level: h3 inside a widget step, h2 when it replaces a page section's form. */
-  as?: "h2" | "h3";
+  /** Heading level: h3 inside a widget step, h2 when it replaces a page section's form, h1 when it is the page's content. */
+  as?: "h1" | "h2" | "h3";
   /** Move focus to the title when shown (the panel replaced the focused form). */
   focusTitle?: boolean;
 }

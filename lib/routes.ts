@@ -60,6 +60,13 @@ const ROUTE_TREE = {
     /** The customer's Albiruni systems, each on its own sub-domain. TBD: content. */
     subDomains: route("/profile/sub-domains", { isProtected: true }),
   },
+  /** Albiruni subscription for a signed-in customer. */
+  checkout: {
+    /** Plan → company details → payment → confirmation; `?plan=&billing=` preselect the plan step. */
+    subscription: route("/checkout", { isProtected: true }),
+    /** The Enterprise plan's last step: request a quote. */
+    quote: route("/checkout/quote", { isProtected: true }),
+  },
   /** Solutions by sector; `?sector=<key>` opens a sector's workday (`solutionsSectorHref` in lib/sectors.ts). */
   solutions: route("/solutions"),
   projects: {

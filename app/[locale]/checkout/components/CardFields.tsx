@@ -3,8 +3,8 @@
 import type { FieldErrors, UseFormRegister } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { InputField } from "@/app/components/shared/form-handlers/InputField";
-import type { PaymentValues } from "../data/paymentSchema";
 import { useErrorText } from "@/app/components/shared/form-handlers/useErrorText";
+import type { PaymentValues } from "../data/paymentSchema";
 
 interface CardFieldsProps {
   register: UseFormRegister<PaymentValues>;
@@ -12,13 +12,14 @@ interface CardFieldsProps {
   disabled?: boolean;
 }
 
+/** Figma "Card form", under the bank card option. */
 export function CardFields({ register, errors, disabled }: CardFieldsProps) {
   const t = useTranslations("checkout.payment.card");
   const errorText = useErrorText();
   const ltrInput = { dir: "ltr", inputClassName: "rtl:text-end", disabled } as const;
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid gap-3.5 sm:grid-cols-2">
       <InputField
         className="sm:col-span-2"
         label={t("number")}
@@ -46,6 +47,15 @@ export function CardFields({ register, errors, disabled }: CardFieldsProps) {
         error={errorText(errors.cardCvc?.message)}
         {...ltrInput}
         {...register("cardCvc")}
+      />
+      <InputField
+        className="sm:col-span-2"
+        label={t("name")}
+        placeholder={t("namePlaceholder")}
+        autoComplete="cc-name"
+        error={errorText(errors.cardName?.message)}
+        disabled={disabled}
+        {...register("cardName")}
       />
     </div>
   );
