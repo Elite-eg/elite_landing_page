@@ -105,7 +105,8 @@
     "accountMenu": {
       "label": "My account",
       "invoices": "Invoices",
-      "subDomains": "Sub-domains"
+      "subDomains": "Sub-domains",
+      "overview": "Overview"
     }
   },
   "booking": {
@@ -3276,13 +3277,195 @@
       "meta": {
         "title": "Invoices",
         "description": "Your Albiruni subscription invoices."
+      },
+      "title": "Invoices",
+      "subtitle": "Every invoice for your Albiruni systems, with its status and when it last changed.",
+      "summary": {
+        "balance": "Balance due",
+        "balanceNote": "{count, plural, =0 {All invoices are paid} one {# invoice to pay} other {# invoices to pay}}",
+        "nextDue": "Next due date",
+        "nextDueNote": "Invoice {number} · {amount}",
+        "noNextDue": "Nothing due",
+        "paid": "Paid in {year}",
+        "paidNote": "{count, plural, =0 {No payments yet} one {# invoice} other {# invoices}}"
+      },
+      "filter": {
+        "label": "Filter invoices by status",
+        "all": "All"
+      },
+      "count": "{count, plural, =0 {No invoices} one {# invoice} other {# invoices}}",
+      "columns": {
+        "invoice": "Invoice",
+        "issued": "Issued",
+        "amount": "Amount",
+        "status": "Status"
+      },
+      "empty": {
+        "title": "No invoices yet",
+        "text": "Invoices appear here once you subscribe to a plan."
       }
     },
     "subDomains": {
       "meta": {
         "title": "Sub-domains",
         "description": "Your Albiruni systems, each on its own sub-domain."
+      },
+      "title": "Your Albiruni systems",
+      "subtitle": "Each system runs on its own sub-domain. Open one to start working, or copy its link for your team.",
+      "empty": {
+        "title": "No systems yet",
+        "text": "Your Albiruni systems appear here once your free trial or subscription starts."
+      },
+      "help": {
+        "title": "Need a system for another branch?",
+        "text": "We set up a new sub-domain with its own users, apps and data.",
+        "action": "Ask on WhatsApp",
+        "message": "Hello, I'd like to add an Albiruni system for another branch."
       }
+    },
+    "nav": {
+      "label": "Account pages"
+    },
+    "overview": {
+      "eyebrow": "My account",
+      "title": "Welcome back, {name}",
+      "subtitle": "{company} · Customer since {date}",
+      "stats": {
+        "systems": "Systems running",
+        "systemsValue": "{running} of {total}",
+        "balance": "Balance due",
+        "nothingDue": "Nothing due",
+        "balanceNote": "{count, plural, =0 {All invoices are paid} one {# invoice to pay} other {# invoices to pay}}",
+        "nextPayment": "Next payment",
+        "nextPaymentNote": "Invoice {number}",
+        "noPayment": "None scheduled"
+      },
+      "systems": {
+        "title": "Your systems",
+        "viewAll": "All sub-domains ({count})"
+      },
+      "invoices": {
+        "title": "Recent invoices",
+        "viewAll": "All invoices"
+      },
+      "details": {
+        "title": "Account details",
+        "email": "Email",
+        "phone": "Mobile number",
+        "country": "Country",
+        "customerSince": "Customer since"
+      }
+    },
+    "subDomain": {
+      "status": {
+        "active": "Active",
+        "trial": "Free trial",
+        "provisioning": "Setting up",
+        "suspended": "Suspended"
+      },
+      "plan": "Plan",
+      "billing": "{billing, select, yearly {Yearly} other {Monthly}}",
+      "apps": "Apps",
+      "users": "Users",
+      "usersValue": "{used} / {limit}",
+      "usersMeter": "Users: {used} of {limit}",
+      "note": {
+        "active": "Renews on {date}",
+        "trial": "{days, plural, =0 {Your free trial ends today ({date})} one {# day left in your free trial, until {date}} other {# days left in your free trial, until {date}}}",
+        "provisioning": "We started setting it up on {date}. We'll message you once it's ready.",
+        "suspended": "Suspended on {date} because invoice {number} is overdue."
+      },
+      "lastActive": "Last activity on {date}",
+      "created": "Created on {date}",
+      "open": "Open system",
+      "newTab": "(opens in a new tab)",
+      "viewInvoice": "View invoice",
+      "copy": "Copy the link to {name}",
+      "copied": "Link copied",
+      "copyError": "We couldn't copy the link. Select the address and copy it instead."
+    },
+    "invoice": {
+      "status": {
+        "pending": "Awaiting payment",
+        "review": "Receipt under review",
+        "overdue": "Overdue",
+        "paid": "Paid",
+        "refunded": "Refunded"
+      },
+      "statusLine": "{status, select, paid {Paid on {date}} review {Receipt sent on {date}} refunded {Refunded on {date}} overdue {Was due on {date}} other {Due on {date}}}",
+      "rowDescription": "{system} · {plan} plan",
+      "back": "All invoices",
+      "title": "Invoice {number}",
+      "metaDescription": "Invoice for {system}: items, VAT, status history and payment.",
+      "issuedOn": "Issued on {date}",
+      "pay": "Pay on WhatsApp",
+      "payMessage": "Hello, I'd like to pay invoice {number} ({amount}).",
+      "print": "Print or save as PDF",
+      "document": {
+        "label": "Tax invoice",
+        "billTo": "Billed to",
+        "commercialRegister": "Commercial register {number}",
+        "taxId": "Tax ID {number}",
+        "issued": "Issue date",
+        "due": "Due date",
+        "period": "Billing period",
+        "periodValue": "{from} to {to}",
+        "system": "System"
+      },
+      "lines": {
+        "caption": "Invoice items",
+        "description": "Description",
+        "quantity": "Qty",
+        "unitPrice": "Unit price",
+        "amount": "Amount",
+        "quantityValue": "{quantity} × {price}"
+      },
+      "totals": {
+        "subtotal": "Subtotal",
+        "vat": "VAT {rate}%",
+        "total": "Total",
+        "paid": "Amount paid",
+        "refunded": "Amount refunded",
+        "balance": "Balance due"
+      },
+      "history": {
+        "title": "Status history",
+        "events": {
+          "issued": "Invoice issued",
+          "reminderSent": "Payment reminder sent",
+          "receiptSent": "Transfer receipt received",
+          "paid": "Payment received",
+          "overdue": "Marked as overdue",
+          "refunded": "Payment refunded"
+        },
+        "upcoming": {
+          "pending": "Payment due by {date}",
+          "review": "Confirming your transfer"
+        }
+      },
+      "payment": {
+        "title": "Payment",
+        "method": "Method",
+        "reference": "Reference",
+        "due": "Due date",
+        "at": "{event, select, paid {Paid on} receiptSent {Receipt sent} refunded {Refunded on} other {Date}}",
+        "note": {
+          "pending": "Pay by {date} to keep {system} running.",
+          "review": "We're checking your transfer receipt and will message you once it's confirmed.",
+          "overdue": "{system} is suspended until this invoice is paid."
+        }
+      },
+      "help": {
+        "title": "Questions about this invoice?",
+        "text": "Message us on WhatsApp. The invoice number is already in your message.",
+        "action": "Ask on WhatsApp",
+        "message": "Hello, I have a question about invoice {number}."
+      }
+    },
+    "overdueNotice": {
+      "title": "Invoice {number} is overdue",
+      "text": "{system} is suspended until it's paid. {amount} was due on {date}.",
+      "action": "View the invoice"
     }
   },
   "forbidden": {

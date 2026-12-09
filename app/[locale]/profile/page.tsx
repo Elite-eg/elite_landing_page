@@ -1,9 +1,20 @@
 import { getTranslations } from "next-intl/server";
-import { Container } from "@/app/components/shared/Container";
-import { ROUTES } from "@/lib/routes";
+import { OverdueNotice } from "@/app/components/shared/account/OverdueNotice";
+import { SubDomainGrid } from "@/app/components/shared/account/SubDomainGrid";
+import { getAccountProfile, getInvoices, getSubDomains } from "@/app/services/account/accountService";
+import { summarizeInvoices } from "@/lib/account";
+import { formatNumber } from "@/lib/format";
 import { toAppLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
-import { SignOutButton } from "./components/SignOutButton";
+import { ROUTES } from "@/lib/routes";
+import { AccountDetailsCard } from "./components/AccountDetailsCard";
+import { OverviewSection } from "./components/OverviewSection";
+import { RecentInvoices } from "./components/RecentInvoices";
+import { WelcomeCard } from "./components/WelcomeCard";
+
+/** How many systems and invoices the overview previews before its "See all" links. */
+const PREVIEW_SYSTEMS = 2;
+const PREVIEW_INVOICES = 3;
 
 interface ProfilePageProps {
   params: Promise<{ locale: string }>;
@@ -11,15 +22,39 @@ interface ProfilePageProps {
 
 export const generateMetadata = pageMetadata({ namespace: "profile.meta", path: ROUTES.account.profile, noIndex: true });
 
-/** TBD (owner): the rest of the account, e.g. the Albiruni sub-domains. Only the sign-out for now. */
+/** Where sign-in and the free trial end: the account at a glance, with ways into its systems and invoices. */
 export default async function ProfilePage({ params }: ProfilePageProps) {
   const locale = toAppLocale((await params).locale);
-  const t = await getTranslations({ locale, namespace: "profile.meta" });
+  const [t, profile, subDomains, invoices] = await Promise.all([
+    getTranslations({ locale, namespace: "profile.overview" }),
+    getAccountProfile(locale),
+    getSubDomains(locale),
+    getInvoices(locale),
+  ]);
+  const summary = summarizeInvoices(invoices);
 
   return (
-    <Container className="flex justify-end py-10 sm:py-14">
-      <h1 className="sr-only">{t("title")}</h1>
-      <SignOutButton />
-    </Container>
+    <>
+      <WelcomeCard profile={profile} subDomains={subDomains} summary={summary} />
+      {summary?.overdue && <OverdueNotice invoice={summary.overdue} />}
+
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_21rem]">
+        <OverviewSection
+          title={t("systems.title")}
+          link={{ href: ROUTES.account.subDomains, label: t("systems.viewAll", { count: formatNumber(subDomains.length, locale) }) }}
+        >
+          <SubDomainGrid subDomains={subDomains.slice(0, PREVIEW_SYSTEMS)} columns={1} titleAs="h3" />
+        </OverviewSection>
+        <div className="lg:pt-12">
+          <AccountDetailsCard profile={profile} />
+        </div>
+      </div>
+
+      {invoices.length > 0 && (
+        <OverviewSection title={t("invoices.title")} link={{ href: ROUTES.account.invoices, label: t("invoices.viewAll") }}>
+          <RecentInvoices invoices={invoices.slice(0, PREVIEW_INVOICES)} />
+        </OverviewSection>
+      )}
+    </>
   );
 }

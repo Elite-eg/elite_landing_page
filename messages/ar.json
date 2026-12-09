@@ -105,7 +105,8 @@
     "accountMenu": {
       "label": "حسابي",
       "invoices": "الفواتير",
-      "subDomains": "النطاقات الفرعية"
+      "subDomains": "النطاقات الفرعية",
+      "overview": "نظرة عامة"
     }
   },
   "booking": {
@@ -3276,13 +3277,195 @@
       "meta": {
         "title": "الفواتير",
         "description": "فواتير اشتراكك في البيروني."
+      },
+      "title": "الفواتير",
+      "subtitle": "كل فواتير أنظمتك على البيروني، مع حالة كل فاتورة ووقت آخر تحديث لها.",
+      "summary": {
+        "balance": "المستحق عليك",
+        "balanceNote": "{count, plural, zero {كل الفواتير مدفوعة} one {فاتورة واحدة للدفع} two {فاتورتان للدفع} few {# فواتير للدفع} many {# فاتورة للدفع} other {# فاتورة للدفع}}",
+        "nextDue": "أقرب موعد سداد",
+        "nextDueNote": "الفاتورة {number} · {amount}",
+        "noNextDue": "لا مستحقات",
+        "paid": "المدفوع في {year}",
+        "paidNote": "{count, plural, zero {لا مدفوعات بعد} one {فاتورة واحدة} two {فاتورتان} few {# فواتير} many {# فاتورة} other {# فاتورة}}"
+      },
+      "filter": {
+        "label": "تصفية الفواتير حسب الحالة",
+        "all": "الكل"
+      },
+      "count": "{count, plural, zero {لا توجد فواتير} one {فاتورة واحدة} two {فاتورتان} few {# فواتير} many {# فاتورة} other {# فاتورة}}",
+      "columns": {
+        "invoice": "الفاتورة",
+        "issued": "تاريخ الإصدار",
+        "amount": "المبلغ",
+        "status": "الحالة"
+      },
+      "empty": {
+        "title": "لا توجد فواتير بعد",
+        "text": "تظهر فواتيرك هنا بمجرد اشتراكك في إحدى الباقات."
       }
     },
     "subDomains": {
       "meta": {
         "title": "النطاقات الفرعية",
         "description": "أنظمتك في البيروني، لكل نظام نطاقه الفرعي."
+      },
+      "title": "أنظمتك على البيروني",
+      "subtitle": "يعمل كل نظام على نطاقه الفرعي الخاص. افتح أي نظام لتبدأ العمل، أو انسخ رابطه لفريقك.",
+      "empty": {
+        "title": "لا توجد أنظمة بعد",
+        "text": "تظهر أنظمتك على البيروني هنا بمجرد بدء تجربتك المجانية أو اشتراكك."
+      },
+      "help": {
+        "title": "تحتاج نظاماً لفرع آخر؟",
+        "text": "نجهّز لك نطاقاً فرعياً جديداً بمستخدميه وتطبيقاته وبياناته.",
+        "action": "اسألنا على واتساب",
+        "message": "مرحباً، أريد إضافة نظام على البيروني لفرع آخر."
       }
+    },
+    "nav": {
+      "label": "صفحات الحساب"
+    },
+    "overview": {
+      "eyebrow": "حسابي",
+      "title": "أهلاً بعودتك، {name}",
+      "subtitle": "{company} · عميل منذ {date}",
+      "stats": {
+        "systems": "أنظمة تعمل",
+        "systemsValue": "{running} من {total}",
+        "balance": "المستحق عليك",
+        "nothingDue": "لا مستحقات",
+        "balanceNote": "{count, plural, zero {كل الفواتير مدفوعة} one {فاتورة واحدة للدفع} two {فاتورتان للدفع} few {# فواتير للدفع} many {# فاتورة للدفع} other {# فاتورة للدفع}}",
+        "nextPayment": "الدفعة القادمة",
+        "nextPaymentNote": "الفاتورة {number}",
+        "noPayment": "لا دفعات قادمة"
+      },
+      "systems": {
+        "title": "أنظمتك",
+        "viewAll": "كل النطاقات الفرعية ({count})"
+      },
+      "invoices": {
+        "title": "أحدث الفواتير",
+        "viewAll": "كل الفواتير"
+      },
+      "details": {
+        "title": "بيانات الحساب",
+        "email": "البريد الإلكتروني",
+        "phone": "رقم الجوال",
+        "country": "الدولة",
+        "customerSince": "عميل منذ"
+      }
+    },
+    "subDomain": {
+      "status": {
+        "active": "يعمل",
+        "trial": "تجربة مجانية",
+        "provisioning": "قيد التجهيز",
+        "suspended": "موقوف"
+      },
+      "plan": "الباقة",
+      "billing": "{billing, select, yearly {سنوي} other {شهري}}",
+      "apps": "التطبيقات",
+      "users": "المستخدمون",
+      "usersValue": "{used} / {limit}",
+      "usersMeter": "المستخدمون: {used} من {limit}",
+      "note": {
+        "active": "يتجدد يوم {date}",
+        "trial": "{days, plural, zero {تنتهي تجربتك المجانية اليوم ({date})} one {بقي يوم واحد في تجربتك المجانية، حتى {date}} two {بقي يومان في تجربتك المجانية، حتى {date}} few {بقيت # أيام في تجربتك المجانية، حتى {date}} many {بقي # يوماً في تجربتك المجانية، حتى {date}} other {بقي # يوم في تجربتك المجانية، حتى {date}}}",
+        "provisioning": "بدأنا تجهيزه يوم {date}، وسنراسلك فور جاهزيته.",
+        "suspended": "أُوقف يوم {date} لتأخر سداد الفاتورة {number}."
+      },
+      "lastActive": "آخر نشاط يوم {date}",
+      "created": "أُنشئ يوم {date}",
+      "open": "افتح النظام",
+      "newTab": "(يفتح في تبويب جديد)",
+      "viewInvoice": "اعرض الفاتورة",
+      "copy": "انسخ رابط {name}",
+      "copied": "نُسخ الرابط",
+      "copyError": "تعذّر نسخ الرابط. حدّد العنوان وانسخه يدوياً."
+    },
+    "invoice": {
+      "status": {
+        "pending": "بانتظار الدفع",
+        "review": "الإيصال قيد المراجعة",
+        "overdue": "متأخرة",
+        "paid": "مدفوعة",
+        "refunded": "مستردّة"
+      },
+      "statusLine": "{status, select, paid {دُفعت يوم {date}} review {أُرسل الإيصال يوم {date}} refunded {استُردّت يوم {date}} overdue {كان موعد سدادها {date}} other {تستحق يوم {date}}}",
+      "rowDescription": "{system} · {plan}",
+      "back": "كل الفواتير",
+      "title": "الفاتورة {number}",
+      "metaDescription": "فاتورة {system}: البنود والضريبة وسجل الحالة والدفع.",
+      "issuedOn": "صدرت يوم {date}",
+      "pay": "ادفع عبر واتساب",
+      "payMessage": "مرحباً، أريد دفع الفاتورة {number} بقيمة {amount}.",
+      "print": "اطبعها أو احفظها PDF",
+      "document": {
+        "label": "فاتورة ضريبية",
+        "billTo": "صادرة إلى",
+        "commercialRegister": "سجل تجاري {number}",
+        "taxId": "الرقم الضريبي {number}",
+        "issued": "تاريخ الإصدار",
+        "due": "تاريخ الاستحقاق",
+        "period": "فترة الاشتراك",
+        "periodValue": "من {from} إلى {to}",
+        "system": "النظام"
+      },
+      "lines": {
+        "caption": "بنود الفاتورة",
+        "description": "البيان",
+        "quantity": "الكمية",
+        "unitPrice": "سعر الوحدة",
+        "amount": "المبلغ",
+        "quantityValue": "{quantity} × {price}"
+      },
+      "totals": {
+        "subtotal": "المجموع قبل الضريبة",
+        "vat": "ضريبة القيمة المضافة {rate}%",
+        "total": "الإجمالي",
+        "paid": "المبلغ المدفوع",
+        "refunded": "المبلغ المسترد",
+        "balance": "المستحق"
+      },
+      "history": {
+        "title": "سجل الحالة",
+        "events": {
+          "issued": "صدرت الفاتورة",
+          "reminderSent": "أُرسل تذكير بالدفع",
+          "receiptSent": "استلمنا إيصال التحويل",
+          "paid": "استلمنا الدفعة",
+          "overdue": "تأخر السداد",
+          "refunded": "رُدّ المبلغ"
+        },
+        "upcoming": {
+          "pending": "السداد قبل {date}",
+          "review": "نراجع تحويلك الآن"
+        }
+      },
+      "payment": {
+        "title": "الدفع",
+        "method": "طريقة الدفع",
+        "reference": "المرجع",
+        "due": "تاريخ الاستحقاق",
+        "at": "{event, select, paid {تاريخ الدفع} receiptSent {إرسال الإيصال} refunded {تاريخ الاسترداد} other {التاريخ}}",
+        "note": {
+          "pending": "ادفع قبل {date} ليستمر {system} في العمل.",
+          "review": "نراجع إيصال تحويلك، وسنراسلك فور تأكيده.",
+          "overdue": "{system} موقوف حتى سداد هذه الفاتورة."
+        }
+      },
+      "help": {
+        "title": "لديك سؤال عن هذه الفاتورة؟",
+        "text": "راسلنا على واتساب، ورقم الفاتورة مكتوب في رسالتك مسبقاً.",
+        "action": "اسألنا على واتساب",
+        "message": "مرحباً، لدي سؤال عن الفاتورة {number}."
+      }
+    },
+    "overdueNotice": {
+      "title": "الفاتورة {number} متأخرة",
+      "text": "{system} موقوف حتى سدادها. كان موعد سداد {amount} يوم {date}.",
+      "action": "اعرض الفاتورة"
     }
   },
   "forbidden": {

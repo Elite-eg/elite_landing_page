@@ -19,7 +19,7 @@ export function Header() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[100] w-full">
+    <header className="fixed inset-x-0 top-0 z-[100] w-full print:hidden">
       <HeaderTopBar />
       <HeaderNavbar isScrolled={isScrolled} onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />
       <HeaderMobileDrawer isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
