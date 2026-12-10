@@ -11,7 +11,7 @@ export interface PolicyPageProps {
   policy: PolicyKey;
 }
 
-/** Policy page template (Figma "SLA", "Refund"): hero, then the sections with an "On this page" list. */
+/** Policy page template (Figma "SLA", "Refund"; every legal page): hero, then the sections with an "On this page" list. */
 export function PolicyPage({ policy }: PolicyPageProps) {
   const t = useTranslations(`policies.${policy}`);
   const tCommon = useTranslations("policies.common");

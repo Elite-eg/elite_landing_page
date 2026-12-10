@@ -59,7 +59,10 @@ export const COMMUNITY_WHATSAPP_GROUP_URL = WHATSAPP_URL;
  */
 export const SESSION_COOKIE = "session_token";
 
-/** Lifetime of the visitor's saved choices (language, country), in seconds. */
+/** The visitor's cookie choices (lib/cookieConsent.ts), saved on the cookie settings page. */
+export const COOKIE_CONSENT_COOKIE = "cookie_consent";
+
+/** Lifetime of the visitor's saved choices (language, country, cookie choices), in seconds. */
 export const PREFERENCE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 /** Site-wide media. Project images live in lib/projects.ts. */
