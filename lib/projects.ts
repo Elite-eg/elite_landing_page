@@ -11,10 +11,12 @@ import type { IconType } from "react-icons";
 import { FaWhatsapp } from "react-icons/fa6";
 import {
   FiBarChart2,
+  FiBriefcase,
   FiClipboard,
   FiCreditCard,
   FiFileText,
   FiGlobe,
+  FiLayers,
   FiMap,
   FiMapPin,
   FiMonitor,
@@ -22,13 +24,13 @@ import {
   FiSmartphone,
   FiTool,
 } from "react-icons/fi";
-import { LuBot, LuCar } from "react-icons/lu";
+import { LuBot, LuBuilding2, LuCar } from "react-icons/lu";
 import { ROUTES } from "./routes";
 import type { LocalizedText } from "./locale";
 
 /* ── Types ───────────────────────────────────────────────────────────────────────────────── */
 
-export type ProjectKey = "bareeq" | "amanCar" | "arfa" | "tursa" | "albiruni";
+export type ProjectKey = "bareeq" | "amanCar" | "arfa" | "tursa" | "imdad" | "albiruni";
 
 export type AppLinkKind = "website" | "googlePlay" | "appStore";
 
@@ -46,7 +48,7 @@ export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 export type ProjectFilterValue = ProjectCategory | "all";
 
 /** Cover and project page colour: the client's brand colour where the design system has one, Albiruni orange, else midnight navy. */
-export type ProjectTone = "bareeq" | "aman" | "tursa" | "midnight" | "brand";
+export type ProjectTone = "bareeq" | "aman" | "tursa" | "imdad" | "midnight" | "brand";
 
 /** Case study timeline; "current" = the ongoing phase. */
 export type MilestoneStatus = "done" | "current";
@@ -90,6 +92,7 @@ export interface Project {
 const BAREEQ_LOGO = "/images/Bareeq.svg";
 const TURSA_LOGO = "/images/tursa-logo.png";
 const ARFA_LOGO = "/images/arfa-logo.png";
+const IMDAD_LOGO = "/images/imdad-logo.svg";
 
 export const PROJECTS = {
   bareeq: {
@@ -202,6 +205,33 @@ export const PROJECTS = {
       tech: ["nextjs", "tailwind", "i18n", "rtl", "forms", "whatsapp"],
     },
   },
+  imdad: {
+    key: "imdad",
+    href: ROUTES.projects.imdad,
+    categories: ["websites"],
+    tone: "imdad",
+    /** From imdadconstgroup.com (hero photo, brand symbol). */
+    images: { photo: "/images/hero-imdad.jpeg", logo: IMDAD_LOGO },
+    links: [{ kind: "website", href: "https://imdadconstgroup.com/en", logo: IMDAD_LOGO }],
+    /**
+     * TBD: blank until the site deploys `feat/allow-elite-framing` (~/jazira: this site added to its frame-ancestors).
+     * /ar opens English until Arabic is switched on in its CMS (site settings, `arabicEnabled`).
+     */
+    preview: { ar: "https://imdadconstgroup.com/ar", en: "https://imdadconstgroup.com/en" },
+    caseStudy: {
+      tags: ["website", "mep", "city", "live"],
+      facts: ["steps", "materials", "systems"],
+      interfaces: [
+        { key: "website", icon: FiMonitor },
+        { key: "quote", icon: FiFileText },
+        { key: "catalog", icon: FiLayers },
+        { key: "explorer", icon: LuBuilding2 },
+        { key: "portfolio", icon: FiBriefcase },
+        { key: "whatsapp", icon: FaWhatsapp },
+      ],
+      tech: ["nextjs", "responsive", "forms", "uploads", "seo", "whatsapp"],
+    },
+  },
   albiruni: {
     key: "albiruni",
     href: ROUTES.albiruni.platform,
@@ -243,7 +273,7 @@ export const caseStudyProject = (key: CaseStudyKey): CaseStudyProject => PROJECT
 /* ── Where each project appears ──────────────────────────────────────────────────────────── */
 
 /** Projects page, in display order. */
-export const WORK_PROJECTS: readonly ProjectKey[] = ["bareeq", "amanCar", "arfa", "tursa", "albiruni"];
+export const WORK_PROJECTS: readonly ProjectKey[] = ["bareeq", "amanCar", "arfa", "tursa", "imdad", "albiruni"];
 
 /** Home stats figure ("projects we launched"): the projects page without Albiruni, until it launches. */
 export const LAUNCHED_PROJECT_COUNT = WORK_PROJECTS.filter((key) => key !== "albiruni").length;
@@ -257,7 +287,7 @@ export const WORK_PROJECT_FILTERS: readonly ProjectFilterValue[] = [
 ];
 
 /**
- * Home project cards, in display order: the first two wide, then rows of three. `linkTo` sets the card's bottom row:
+ * Home project cards, in display order (rows of three on large screens). `linkTo` sets the card's bottom row:
  * "public" lists the project's public links, "page" links its page (label `home.projects.items.<key>.link`).
  */
 export const HOME_PROJECTS: readonly { key: ProjectKey; linkTo: "public" | "page" }[] = [
@@ -265,8 +295,9 @@ export const HOME_PROJECTS: readonly { key: ProjectKey; linkTo: "public" | "page
   { key: "amanCar", linkTo: "page" },
   { key: "arfa", linkTo: "public" },
   { key: "tursa", linkTo: "public" },
+  { key: "imdad", linkTo: "public" },
   { key: "albiruni", linkTo: "page" },
 ];
 
 /** Client wordmarks in the home hero ("From our projects:"). */
-export const HOME_PROOF_PROJECTS: readonly ProjectKey[] = ["bareeq", "arfa", "amanCar", "tursa"];
+export const HOME_PROOF_PROJECTS: readonly ProjectKey[] = ["bareeq", "arfa", "amanCar", "tursa", "imdad"];

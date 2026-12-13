@@ -22,6 +22,21 @@ export interface CaseStudyTheme {
 }
 
 export const CASE_STUDY_THEMES: Record<CaseStudyTone, CaseStudyTheme> = {
+  imdad: {
+    heroBand: "bg-imdad-950",
+    heroOverlay: "from-imdad/85 to-imdad-950/95",
+    heroEdges: "from-imdad-950 to-imdad-950",
+    heroMuted: "text-white/70",
+    heroTagline: "text-imdad-gold",
+    solid: "bg-imdad",
+    solidHover: "group-hover:bg-imdad-950",
+    textHover: "group-hover:text-imdad",
+    cardHover: "hover:border-imdad/30 hover:bg-imdad/5",
+    chipHover: "hover:border-imdad/30 hover:bg-imdad/5 hover:text-imdad",
+    mark: "bg-imdad-gold/20 text-imdad",
+    connector: "bg-imdad/30",
+    linkHover: "hover:border-imdad/30 hover:text-imdad",
+  },
   bareeq: {
     heroBand: "bg-bareeq-950",
     heroOverlay: "from-bareeq/85 to-bareeq-950/95",

@@ -78,6 +78,7 @@ const ROUTE_TREE = {
     amanCar: route("/projects/aman-car"),
     arfa: route("/projects/arfa"),
     tursa: route("/projects/tursa"),
+    imdad: route("/projects/imdad"),
   },
   albiruni: {
     platform: route("/albiruni"),

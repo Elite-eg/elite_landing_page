@@ -54,6 +54,12 @@ module.exports = {
           700: token("aman-700"),
           900: token("aman-900"),
         },
+        /** Al Jazira for Imdad project covers and its project page only (client identity: navy and gold). */
+        imdad: {
+          DEFAULT: token("imdad-800"),
+          950: token("imdad-950"),
+          gold: token("imdad-gold"),
+        },
         primary: {
           DEFAULT: token("primary"),
           dark: token("primary-dark"),

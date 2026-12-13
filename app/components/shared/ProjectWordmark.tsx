@@ -13,6 +13,7 @@ export interface ProjectWordmarkProps {
 
 const TONE_TEXT_CLASSES: Partial<Record<ProjectTone, string>> = {
   tursa: "text-tursa-gold",
+  imdad: "text-imdad-gold",
 };
 
 /**

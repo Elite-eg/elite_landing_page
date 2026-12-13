@@ -10,9 +10,18 @@ import { HOME_PROJECTS, PROJECTS } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import { HomeProjectCard } from "./HomeProjectCard";
 
-/** Two wide cards, then rows of three on large screens; on tablets a last odd card takes the whole row. */
+/** Wide first cards when the count isn't a multiple of three. */
+const WIDE_CARDS = [0, 4, 2] as const;
+
+/**
+ * Rows of three on large screens, the cards left over (count not a multiple of three) sharing the first rows two by
+ * two; on tablets a last odd card takes the whole row.
+ */
 const cardSpan = (index: number, count: number) =>
-  cn(index < 2 ? "lg:col-span-3" : "lg:col-span-2", index === count - 1 && count % 2 === 1 && "md:col-span-2");
+  cn(
+    index < WIDE_CARDS[count % 3] ? "lg:col-span-3" : "lg:col-span-2",
+    index === count - 1 && count % 2 === 1 && "md:col-span-2"
+  );
 
 export function ProjectsSection() {
   const t = useTranslations("home.projects");

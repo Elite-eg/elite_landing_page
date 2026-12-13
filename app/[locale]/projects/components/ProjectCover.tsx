@@ -12,6 +12,7 @@ export interface ProjectCoverProps {
 }
 
 const TONE_CLASSES: Record<ProjectTone, string> = {
+  imdad: "from-imdad from-15% to-imdad-950 to-85%",
   aman: "from-aman from-15% to-aman-900 to-85%",
   bareeq: "from-bareeq from-15% to-bareeq-950 to-85%",
   tursa: "from-tursa from-15% to-tursa-950 to-85%",

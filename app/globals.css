@@ -11,7 +11,8 @@
  *   - Albiruni teal (#0E4D57) is used only for the Albiruni product (temporary name),
  *     matching the mobile app.
  *   - Bareeq teal (#0E7490) is the client identity of the Bareeq X case study only.
- *   - Aman blue (#2563EB) and TURSA emerald (#0F4A38) are client identities for their project covers and pages.
+ *   - Aman blue (#2563EB), TURSA emerald (#0F4A38) and Al Jazira for Imdad navy and gold (#002854, #DFA82A) are
+ *     client identities for their project covers and pages.
  *
  * Fonts: Alexandria for headings, Readex Pro for body text, Poppins for the fixed
  * "Elite Tech" wordmark (loaded with next/font in app/[locale]/layout.tsx).
@@ -56,6 +57,11 @@
     --aman-600: 37 99 235;     /* #2563EB · cover gradient start, icon tiles, timeline */
     --aman-700: 29 78 216;     /* #1D4ED8 · hover, hero overlay */
     --aman-900: 30 58 138;     /* #1E3A8A · cover gradient end, hero band */
+
+    /* Al Jazira for Imdad (client identity from imdadconstgroup.com: navy and gold, its covers and /projects/imdad only) */
+    --imdad-800: 0 40 84;      /* #002854 · cover gradient start, icon tiles */
+    --imdad-950: 1 16 37;      /* #011025 · cover gradient end, hero band */
+    --imdad-gold: 223 168 42;  /* #DFA82A · wordmark and hero tagline on navy */
 
     /* ── Semantic aliases (names used across the codebase) ───────── */
     --primary: var(--navy-700);

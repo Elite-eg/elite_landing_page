@@ -9,6 +9,7 @@ export interface HomeProjectCoverProps {
 }
 
 const TONE_CLASSES: Record<ProjectTone, string> = {
+  imdad: "from-imdad to-imdad-950",
   aman: "from-aman to-aman-900",
   brand: "from-secondary to-secondary-dark",
   bareeq: "from-bareeq to-bareeq-950",

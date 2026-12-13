@@ -352,6 +352,18 @@
             "Payment gateway"
           ]
         },
+        "imdad": {
+          "badge": "Company website · Makkah",
+          "description": "The website of an MEP contractor with 45 years in the Gulf: its services, landmark projects and approved brands, and a quote request that takes drawings and BOQs.",
+          "credit": "Built by {brand} for Al Jazira for Imdad",
+          "tags": [
+            "UX/UI",
+            "Web development",
+            "Next.js",
+            "Quote requests",
+            "File uploads"
+          ]
+        },
         "tursa": {
           "badge": "Company website · Makkah",
           "description": "The website of an import, export and global sourcing company: its services, industries and markets, and a two-step quote request, in Arabic, English and Turkish.",
@@ -2675,6 +2687,83 @@
       "cta": {
         "title": "Need a website like TURSA's?"
       }
+    },
+    "imdad": {
+      "meta": {
+        "title": "Al Jazira for Imdad case study",
+        "description": "How the {brand} team built the website of Al Jazira for Imdad Smart Company, an MEP contractor in Makkah: services, landmark projects, a catalog of approved brands and a three-step quote request that takes drawings."
+      },
+      "hero": {
+        "name": "Al Jazira for Imdad",
+        "tagline": "How we built the website of an MEP contractor with 45 years in the Gulf, from its landmark projects to a quote request that takes drawings.",
+        "tags": {
+          "website": "Company website",
+          "mep": "MEP contracting",
+          "city": "Makkah",
+          "live": "Live now"
+        },
+        "facts": {
+          "steps": {
+            "value": "3",
+            "label": "Steps in the quote request, with drawings or a BOQ attached"
+          },
+          "materials": {
+            "value": "73",
+            "label": "Approved materials and brands in the catalog"
+          },
+          "systems": {
+            "value": "5",
+            "label": "Building systems in the interactive explorer"
+          }
+        }
+      },
+      "challenge": {
+        "title": "A contractor is chosen on its track record.",
+        "text": "<highlight>Al Jazira for Imdad Smart Company</highlight> has delivered MEP, firefighting and smart systems across the Gulf since 1979. It needed a website that shows consultants and developers that track record, with its projects, its in-house engineers and the brands it installs, and turns a visit into a quote request with the drawings attached."
+      },
+      "solution": {
+        "title": "A website that shows the track record, and a quote request that takes the drawings.",
+        "interfaces": {
+          "website": {
+            "title": "Company website",
+            "text": "Services, the company's story, mission and vision, and its partner brands"
+          },
+          "quote": {
+            "title": "Three-step quote request",
+            "text": "Project type, stage, services and location with up to three drawings or BOQ files, then contact details"
+          },
+          "catalog": {
+            "title": "Approved materials catalog",
+            "text": "73 materials with their brand and origin, filtered by system"
+          },
+          "explorer": {
+            "title": "Interactive building",
+            "text": "Pick a system, from the chillers on the roof to the fire pumps, to see how it is built and tested"
+          },
+          "portfolio": {
+            "title": "Project portfolio",
+            "text": "Hotels, towers, universities and data centers, filtered by discipline"
+          },
+          "whatsapp": {
+            "title": "Chat with an engineer",
+            "text": "WhatsApp and a direct call from every page"
+          }
+        },
+        "tech": {
+          "nextjs": "Next.js",
+          "responsive": "Responsive web design",
+          "forms": "Multi-step forms",
+          "uploads": "Drawing and BOQ uploads",
+          "seo": "Structured data for search",
+          "whatsapp": "WhatsApp"
+        }
+      },
+      "result": {
+        "title": "45 years of MEP work, one click from a quote request."
+      },
+      "cta": {
+        "title": "Need a website like Al Jazira's?"
+      }
     }
   },
   "projects": {
@@ -2805,6 +2894,31 @@
           "WhatsApp"
         ],
         "meta": "Client: TURSA Trading · Makkah, Saudi Arabia"
+      },
+      "imdad": {
+        "wordmark": "ALJAZIRA",
+        "name": "Al Jazira for Imdad",
+        "tagline": "The website of Al Jazira for Imdad, an MEP, firefighting and smart systems contractor",
+        "description": "A company website for an MEP contractor in Makkah with 45 years in the Gulf that presents its services, landmark projects and approved brands, and turns visitors into quote requests.",
+        "tags": [
+          "Company website",
+          "MEP contractor",
+          "Makkah"
+        ],
+        "features": [
+          "A three-step quote request: project type, stage, services and location with drawings or a BOQ, then contact details",
+          "Landmark projects filtered by discipline, each with its own page",
+          "A catalog of 73 approved materials and brands, grouped by system",
+          "An interactive building to explore each system, and a chat with an engineer on WhatsApp"
+        ],
+        "tech": [
+          "Next.js",
+          "Web design & development",
+          "Multi-step forms",
+          "File uploads",
+          "WhatsApp"
+        ],
+        "meta": "Client: Al Jazira for Imdad Smart Company · Makkah, Saudi Arabia"
       },
       "albiruni": {
         "wordmark": "Albiruni",

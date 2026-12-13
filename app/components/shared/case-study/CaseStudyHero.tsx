@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Container } from "@/app/components/shared/Container";
 import { fadeInUp, heroStagger, heroTextReveal } from "@/lib/animations";
 import { caseStudyProject, type CaseStudyKey } from "@/lib/projects";
-import { cn } from "@/lib/utils";
+import { cn, hasArabicScript } from "@/lib/utils";
 import { CaseStudyHeroBackdrop } from "./CaseStudyHeroBackdrop";
 import { caseStudyTheme } from "./caseStudyThemes";
 import { HeroBreadcrumb } from "./HeroBreadcrumb";
@@ -20,6 +20,7 @@ export function CaseStudyHero({ projectKey }: CaseStudyHeroProps) {
   const t = useTranslations(`caseStudies.${projectKey}.hero`);
   const project = caseStudyProject(projectKey);
   const theme = caseStudyTheme(projectKey);
+  const name = t("name");
 
   return (
     <section className={cn("relative isolate overflow-hidden py-16 sm:py-24 lg:py-28", theme.heroBand)}>
@@ -28,15 +29,21 @@ export function CaseStudyHero({ projectKey }: CaseStudyHeroProps) {
       <Container>
         <motion.div className="max-w-3xl" variants={heroStagger} initial="hidden" animate="visible">
           <motion.div variants={fadeInUp}>
-            <HeroBreadcrumb current={t("name")} className={theme.heroMuted} />
+            <HeroBreadcrumb current={name} className={theme.heroMuted} />
           </motion.div>
 
           <motion.div variants={fadeInUp} className="mt-5">
             <HeroTags projectKey={projectKey} tags={project.caseStudy.tags} />
           </motion.div>
 
-          <motion.h1 variants={heroTextReveal} className="mt-5 font-logo text-display font-semibold text-white">
-            {t("name")}
+          <motion.h1
+            variants={heroTextReveal}
+            className={cn(
+              "mt-5 text-display font-semibold text-white",
+              hasArabicScript(name) ? "font-heading" : "font-logo"
+            )}
+          >
+            {name}
           </motion.h1>
 
           <motion.p
