@@ -21,6 +21,9 @@ const twMerge = extendTailwindMerge({
 });
 
 /** Combines Tailwind classes: clsx for conditions, tailwind-merge so the later class wins a conflict. */
+/** True when the text has Arabic letters (a name that may be written in either script picks its font by it). */
+export const hasArabicScript = (text: string): boolean => /\p{Script=Arabic}/u.test(text);
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }

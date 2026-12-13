@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { Container } from "@/app/components/shared/Container";
 import { COMPANY_INFO } from "@/lib/constants";
 import { useAppLocale } from "@/lib/locale";
-import { WORK_PROJECTS } from "@/lib/projects";
+import { LAUNCHED_PROJECT_COUNT } from "@/lib/projects";
 import { HOME_SERVICES, HOME_STATS, type HomeStatKey } from "../data/homeData";
 import { lineBreak } from "@/app/components/shared/richText";
 import { formatNumber } from "@/lib/format";
@@ -14,7 +14,7 @@ export function StatsStrip() {
   const values: Record<HomeStatKey, string> = {
     founded: String(COMPANY_INFO.foundedYear),
     services: formatNumber(HOME_SERVICES.length, locale),
-    projects: formatNumber(WORK_PROJECTS.length, locale),
+    projects: formatNumber(LAUNCHED_PROJECT_COUNT, locale),
     codeOwnership: t("codeOwnershipValue"),
   };
 

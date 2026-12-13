@@ -9,24 +9,25 @@ export interface HomeProjectCoverProps {
 }
 
 const TONE_CLASSES: Record<ProjectTone, string> = {
+  imdad: "from-imdad to-imdad-950",
+  aman: "from-aman to-aman-900",
   brand: "from-secondary to-secondary-dark",
-  navy: "from-primary to-primary-dark",
   bareeq: "from-bareeq to-bareeq-950",
   tursa: "from-tursa to-tursa-950",
   midnight: "from-primary-dark to-primary-deep",
 };
 
-export function HomeProjectCover({ project: { key, cover, images }, badge }: HomeProjectCoverProps) {
+export function HomeProjectCover({ project: { key, tone, images }, badge }: HomeProjectCoverProps) {
   return (
     <div
       className={cn(
         "relative isolate flex h-48 flex-col justify-between overflow-hidden bg-gradient-to-br p-6 sm:h-[14.375rem]",
-        TONE_CLASSES[cover.tone]
+        TONE_CLASSES[tone]
       )}
     >
       {images.photo && <ProjectCoverPhoto src={images.photo} />}
       <p className="self-start rounded-full bg-white/[0.16] px-2.5 py-1 text-xs font-medium text-white">{badge}</p>
-      <ProjectWordmark projectKey={key} tone={cover.tone} className="self-start text-3xl leading-none sm:text-4xl" />
+      <ProjectWordmark projectKey={key} tone={tone} className="self-start text-3xl leading-none sm:text-4xl" />
     </div>
   );
 }

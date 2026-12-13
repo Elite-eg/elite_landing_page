@@ -7,6 +7,8 @@ interface CaseStudySectionProps {
   eyebrow: string;
   title: string;
   children: ReactNode;
+  /** Full container width, under the heading and its column. */
+  wide?: ReactNode;
   tone?: "surface" | "alt";
   className?: string;
 }
@@ -16,12 +18,13 @@ const TONE_CLASSES: Record<NonNullable<CaseStudySectionProps["tone"]>, string> =
   alt: "bg-surface-alt",
 };
 
-export function CaseStudySection({ eyebrow, title, children, tone = "surface", className }: CaseStudySectionProps) {
+export function CaseStudySection({ eyebrow, title, children, wide, tone = "surface", className }: CaseStudySectionProps) {
   return (
     <section className={cn("py-20 sm:py-24", TONE_CLASSES[tone], className)}>
       <Container className="grid gap-8 lg:grid-cols-12 lg:gap-16">
         <SectionHeading eyebrow={eyebrow} title={title} align="start" size="compact" className="mb-0 lg:col-span-4" />
         <div className="lg:col-span-8">{children}</div>
+        {wide && <div className="lg:col-span-12">{wide}</div>}
       </Container>
     </section>
   );

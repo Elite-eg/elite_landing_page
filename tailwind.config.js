@@ -40,11 +40,25 @@ module.exports = {
           DEFAULT: token("bareeq-600"),
           950: token("bareeq-950"),
         },
-        /** TURSA project covers only (client identity: emerald and gold). */
+        /** TURSA project covers and its project page only (client identity: emerald and gold). */
         tursa: {
           DEFAULT: token("tursa-700"),
           950: token("tursa-950"),
           gold: token("tursa-gold"),
+        },
+        /** Aman Car project covers and its project page only (client identity: blue). */
+        aman: {
+          50: token("aman-50"),
+          200: token("aman-200"),
+          DEFAULT: token("aman-600"),
+          700: token("aman-700"),
+          900: token("aman-900"),
+        },
+        /** Al Jazira for Imdad project covers and its project page only (client identity: navy and gold). */
+        imdad: {
+          DEFAULT: token("imdad-800"),
+          950: token("imdad-950"),
+          gold: token("imdad-gold"),
         },
         primary: {
           DEFAULT: token("primary"),

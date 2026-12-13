@@ -1,17 +1,20 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/routes";
+import { cn } from "@/lib/utils";
 
-interface HeroBreadcrumbProps {
+export interface HeroBreadcrumbProps {
   current: string;
+  /** Text colour on the hero band. */
+  className?: string;
 }
 
-export function HeroBreadcrumb({ current }: HeroBreadcrumbProps) {
+export function HeroBreadcrumb({ current, className }: HeroBreadcrumbProps) {
   const t = useTranslations("caseStudies.breadcrumb");
 
   return (
     <nav aria-label={t("label")}>
-      <ol className="flex flex-wrap items-center gap-2 text-caption text-bareeq-200">
+      <ol className={cn("flex flex-wrap items-center gap-2 text-caption", className)}>
         <li>
           <Link
             href={ROUTES.projects.all}
