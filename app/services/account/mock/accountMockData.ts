@@ -16,9 +16,9 @@ export const MOCK_SYSTEMS_DOMAIN = "elitemsr.com";
 export const MOCK_COUNTRY: CountryCode = "EG";
 
 export const MOCK_PROFILE = {
-  name: { ar: "أحمد حسن", en: "Ahmed Hassan" },
+  name: { ar: "جون شحاتة", en: "John Shehata" },
   companyName: { ar: "النيل لتوزيع الأغذية", en: "Nile Foods Distribution" },
-  email: "ahmed@test.com",
+  email: "john@test.com",
   phone: "+20 1000000001",
   customerSince: "2025-11-04",
 } satisfies Record<string, LocalizedText | string>;

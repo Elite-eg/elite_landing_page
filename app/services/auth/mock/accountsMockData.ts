@@ -11,9 +11,10 @@ export interface MockAccount {
 }
 
 export const MOCK_ACCOUNTS: readonly MockAccount[] = [
-  { id: "demo-ahmed", email: "ahmed@test.com", phone: "+20 1000000001", password: "123456" },
-  { id: "demo-sara", email: "sara@test.com", phone: "+966 500000002", password: "123456" },
-  { id: "demo-omar", email: "omar@test.com", phone: "+20 1100000003", password: "123456" },
+  { id: "demo-john", email: "john@test.com", phone: "+20 1000000001", password: "12345678" },
+  { id: "demo-moataz", email: "moataz@test.com", phone: "+20 1100000002", password: "12345678" },
+  { id: "demo-saad", email: "saad@test.com", phone: "+966 500000003", password: "12345678" },
+  { id: "demo-ashraf", email: "ashraf@test.com", phone: "+20 1200000004", password: "12345678" },
 ];
 
 /** The one-time code every demo verification accepts. */
