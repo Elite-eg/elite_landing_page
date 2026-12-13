@@ -1,14 +1,10 @@
-import type { ReactNode } from "react";
-import { PhoneMockup } from "@/app/components/shared/PhoneMockup";
 import { ProjectCoverPhoto } from "@/app/components/shared/ProjectCoverPhoto";
 import { ProjectWordmark } from "@/app/components/shared/ProjectWordmark";
-import { Reveal } from "@/app/components/shared/Reveal";
 import { cn } from "@/lib/utils";
-import type { Project, ProjectKey, ProjectMockup, ProjectTone } from "@/lib/projects";
-import { DashboardMockup } from "./DashboardMockup";
+import type { ProjectKey, ProjectTone } from "@/lib/projects";
 
 export interface ProjectCoverProps {
-  cover: Project["cover"];
+  tone: ProjectTone;
   photo?: string;
   projectKey: ProjectKey;
   priority?: boolean;
@@ -16,54 +12,26 @@ export interface ProjectCoverProps {
 }
 
 const TONE_CLASSES: Record<ProjectTone, string> = {
+  aman: "from-aman from-15% to-aman-900 to-85%",
   bareeq: "from-bareeq from-15% to-bareeq-950 to-85%",
   tursa: "from-tursa from-15% to-tursa-950 to-85%",
-  navy: "from-primary from-15% to-primary-dark to-85%",
   midnight: "from-primary-dark to-primary-deep to-70%",
   brand: "from-secondary from-15% to-secondary-dark to-85%",
 };
 
-/** Max widths are the Figma's screens (153 / 170px phones, a 420px dashboard). */
-const MOCKUPS: Record<ProjectMockup, { layout: string; screens: (tone: ProjectTone) => ReactNode }> = {
-  /** The smaller screen on the start side, as on the Bareeq X case study. */
-  phones: {
-    layout: "items-end gap-2.5 pb-4 pt-8",
-    screens: () => (
-      <>
-        <PhoneMockup className="w-[30%] max-w-[9.5625rem]" />
-        <PhoneMockup className="w-[33.5%] max-w-[10.625rem]" />
-      </>
-    ),
-  },
-  dashboard: {
-    layout: "items-center px-6 pb-10 pt-6",
-    screens: (tone) => <DashboardMockup tone={tone} className="w-[83%] max-w-[26.25rem]" />,
-  },
-};
-
-export function ProjectCover({ cover: { tone, mockup }, photo, projectKey, priority, className }: ProjectCoverProps) {
-  const { layout, screens } = MOCKUPS[mockup];
-
+/** The project's colour, photo and wordmark; beside the copy on large screens, stretched to the card's height. */
+export function ProjectCover({ tone, photo, projectKey, priority, className }: ProjectCoverProps) {
   return (
     <div
       aria-hidden="true"
       className={cn(
-        "relative isolate flex min-h-72 flex-col overflow-hidden bg-gradient-to-br sm:min-h-96 lg:min-h-[32.5rem]",
+        "relative isolate flex min-h-56 flex-col justify-end overflow-hidden bg-gradient-to-br p-6 sm:min-h-72 sm:p-8 lg:p-10",
         TONE_CLASSES[tone],
         className
       )}
     >
       {photo && <ProjectCoverPhoto src={photo} priority={priority} />}
-
-      <ProjectWordmark
-        projectKey={projectKey}
-        tone={tone}
-        className="px-6 pt-6 text-2xl sm:px-8 sm:pt-10 sm:text-3xl"
-      />
-
-      <Reveal delay={0.3} className={cn("flex flex-1 justify-center", layout)}>
-        {screens(tone)}
-      </Reveal>
+      <ProjectWordmark projectKey={projectKey} tone={tone} className="text-3xl leading-none sm:text-4xl" />
     </div>
   );
 }

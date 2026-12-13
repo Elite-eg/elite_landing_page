@@ -17,7 +17,7 @@ export interface ProjectCardProps {
 }
 
 /** Figma "Case". */
-export function ProjectCard({ project: { key, href, cover, images, links }, priority }: ProjectCardProps) {
+export function ProjectCard({ project: { key, href, tone, images, links }, priority }: ProjectCardProps) {
   const t = useTranslations(`projects.list.${key}`);
   const brand = COMPANY_INFO.brandName[useAppLocale()];
   const titleId = `project-${key}-title`;
@@ -31,7 +31,7 @@ export function ProjectCard({ project: { key, href, cover, images, links }, prio
       )}
     >
       <ProjectCover
-        cover={cover}
+        tone={tone}
         photo={images.photo}
         projectKey={key}
         priority={priority}

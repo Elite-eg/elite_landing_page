@@ -7,7 +7,12 @@ import { RevealGroup } from "@/app/components/shared/RevealGroup";
 import { SectionHeadingWithAside } from "@/app/components/shared/SectionHeadingWithAside";
 import { ROUTES } from "@/lib/routes";
 import { HOME_PROJECTS, PROJECTS } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 import { HomeProjectCard } from "./HomeProjectCard";
+
+/** Two wide cards, then rows of three on large screens; on tablets a last odd card takes the whole row. */
+const cardSpan = (index: number, count: number) =>
+  cn(index < 2 ? "lg:col-span-3" : "lg:col-span-2", index === count - 1 && count % 2 === 1 && "md:col-span-2");
 
 export function ProjectsSection() {
   const t = useTranslations("home.projects");
@@ -31,9 +36,9 @@ export function ProjectsSection() {
           }
         />
 
-        <RevealGroup className="grid gap-5 md:grid-cols-2">
-          {HOME_PROJECTS.map(({ key, linkTo }) => (
-            <Reveal key={key} inGroup className="h-full">
+        <RevealGroup className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+          {HOME_PROJECTS.map(({ key, linkTo }, index) => (
+            <Reveal key={key} inGroup className={cn("h-full", cardSpan(index, HOME_PROJECTS.length))}>
               <HomeProjectCard project={PROJECTS[key]} linkTo={linkTo} />
             </Reveal>
           ))}

@@ -328,6 +328,17 @@
           ],
           "link": "Project details"
         },
+        "arfa": {
+          "badge": "Company website · Jeddah",
+          "description": "The website of an engineering company with eight service departments: its services and projects, a quote request by department, a smart engineering assistant and WhatsApp.",
+          "credit": "Built by {brand} for ARFA",
+          "tags": [
+            "UX/UI",
+            "Web development",
+            "Smart assistant",
+            "Quote requests"
+          ]
+        },
         "bareeq": {
           "badge": "Mobile app · Saudi Arabia",
           "description": "A smart system for mobile steam car washing: a customer app, a driver app, a management dashboard and a website.",
@@ -2308,7 +2319,26 @@
       "solution": "The solution",
       "result": "The result"
     },
-    "bareeqX": {
+    "hero": {
+      "tagsLabel": "About the project"
+    },
+    "solution": {
+      "techTitle": "Technologies"
+    },
+    "result": {
+      "linksLabel": "Project links",
+      "open": "Open {site} in a new tab",
+      "preview": {
+        "title": "Try the live website",
+        "frameTitle": "Live preview of the {name} website"
+      }
+    },
+    "cta": {
+      "subtitle": "Describe it to us in a short form, or book a free diagnostic session.",
+      "book": "Book your free session",
+      "whatsapp": "Chat on WhatsApp"
+    },
+    "bareeq": {
       "meta": {
         "title": "Bareeq X case study",
         "description": "How the {brand} team built a complete mobile steam car wash system in Saudi Arabia, from the customer and field agent apps to the admin dashboard and website, and launched it in 3 months."
@@ -2316,7 +2346,6 @@
       "hero": {
         "name": "Bareeq X",
         "tagline": "How we built a complete mobile steam car wash system in Saudi Arabia and launched it in 3 months.",
-        "tagsLabel": "About the project",
         "tags": {
           "mobile": "Mobile app",
           "web": "Web platform",
@@ -2340,7 +2369,7 @@
       },
       "challenge": {
         "title": "A field service needs a whole system, not just an app.",
-        "text": "A mobile wash service means bookings, locations, field agents and payments all moving at the same moment. Our partner, <partner>Maharat Al-Code IT</partner>, needed a complete tech system and a partner who would stay with them in operation after launch."
+        "text": "A mobile wash service means bookings, locations, field agents and payments all moving at the same moment. Our partner, <highlight>Maharat Al-Code IT</highlight>, needed a complete tech system and a partner who would stay with them in operation after launch."
       },
       "solution": {
         "title": "Four interfaces working as one system.",
@@ -2362,7 +2391,6 @@
             "text": "Order dispatch and analytics"
           }
         },
-        "techTitle": "Technologies",
         "tech": {
           "flutter": "Flutter / Dart",
           "nextjs": "Next.js",
@@ -2392,19 +2420,260 @@
             "title": "Ongoing operation and development",
             "text": "{brand} is the main tech partner in operation"
           }
-        },
-        "preview": {
-          "title": "Try the live website",
-          "frameTitle": "Live preview of the Bareeq X website",
-          "open": "Open {site} in a new tab"
-        },
-        "linksLabel": "Project links"
+        }
       },
       "cta": {
-        "title": "Have an idea like Bareeq X?",
-        "subtitle": "Describe it to us in a short form, or book a free diagnostic session.",
-        "book": "Book your free session",
-        "whatsapp": "Chat on WhatsApp"
+        "title": "Have an idea like Bareeq X?"
+      }
+    },
+    "amanCar": {
+      "meta": {
+        "title": "Aman Car case study",
+        "description": "How the {brand} team built a cloud system for Aman Car's service centers in Makkah and Jeddah: work orders from inspection to delivery, payments, customers and their cars, and roles with page-level permissions."
+      },
+      "hero": {
+        "name": "Aman Car",
+        "tagline": "How we built one cloud system that runs Aman Car's service centers, from the first inspection to the invoice.",
+        "tags": {
+          "cloud": "Cloud system",
+          "web": "Web dashboard",
+          "branches": "Makkah & Jeddah",
+          "live": "In operation"
+        },
+        "facts": {
+          "statuses": {
+            "value": "7",
+            "label": "Statuses track every work order"
+          },
+          "permissions": {
+            "value": "47",
+            "label": "Permissions, granted page by page"
+          },
+          "branches": {
+            "value": "2",
+            "label": "Branches: Makkah and Jeddah"
+          }
+        }
+      },
+      "challenge": {
+        "title": "Every car passes through many hands.",
+        "text": "At a service center, a car moves from reception to the technician, then to the cashier and back to its owner, across two branches. <highlight>Aman Car Maintenance</highlight> needed one system where every step is recorded, no work starts before a payment is made, and each employee sees only what their job needs."
+      },
+      "solution": {
+        "title": "Six modules in one dashboard.",
+        "interfaces": {
+          "dashboard": {
+            "title": "Dashboard",
+            "text": "Orders, cars, revenue and open debt, with the cars ready or running late"
+          },
+          "workOrders": {
+            "title": "Work orders",
+            "text": "From inspection and services to delivery, with technicians assigned"
+          },
+          "accounting": {
+            "title": "Accounting",
+            "text": "Full or partial payments in cash, by bank transfer or on the card network"
+          },
+          "customers": {
+            "title": "Customers & cars",
+            "text": "Search by name, phone or plate, with each car's notes and mileage"
+          },
+          "services": {
+            "title": "Services & pricing",
+            "text": "Main and extra services priced in riyals, in Arabic and English"
+          },
+          "roles": {
+            "title": "Roles & permissions",
+            "text": "Custom roles and branches, with access set page by page"
+          }
+        },
+        "flow": {
+          "title": "Every work order follows one path",
+          "steps": {
+            "draft": "Draft",
+            "pendingPayment": "Pending payment",
+            "partiallyPaid": "Partially paid",
+            "readyToWork": "Ready to work",
+            "inProgress": "In progress",
+            "readyForDelivery": "Ready for delivery",
+            "closed": "Closed"
+          }
+        },
+        "tech": {
+          "nextjs": "Next.js",
+          "typescript": "TypeScript",
+          "tailwind": "Tailwind CSS",
+          "redux": "Redux Toolkit",
+          "i18n": "Arabic & English",
+          "forms": "React Hook Form · Zod",
+          "charts": "Recharts",
+          "api": "REST API"
+        }
+      },
+      "result": {
+        "title": "One system for reception, workshop and cashier.",
+        "timeline": {
+          "kickoff": {
+            "date": "April 2026",
+            "title": "Development started",
+            "text": "UX/UI design, then the work order, services and customer modules"
+          },
+          "live": {
+            "date": "May 2026",
+            "title": "Connected to live data",
+            "text": "Dashboard, work orders, customers and accounting on the live system"
+          },
+          "roles": {
+            "date": "June 2026",
+            "title": "Roles and permissions",
+            "text": "Custom roles, branches and access set page by page"
+          },
+          "next": {
+            "date": "Next",
+            "title": "A platform for many centers",
+            "text": "Built to grow into a SaaS platform for more service centers"
+          }
+        }
+      },
+      "cta": {
+        "title": "Need a system like Aman Car?"
+      }
+    },
+    "arfa": {
+      "meta": {
+        "title": "ARFA case study",
+        "description": "How the {brand} team built the website of ARFA, an engineering and construction company in Jeddah: its departments and projects, an online request for quotation with drawings attached, and an AI engineering assistant."
+      },
+      "hero": {
+        "name": "ARFA",
+        "tagline": "How we built a company website that presents eight engineering departments and turns visitors into quote requests.",
+        "tags": {
+          "website": "Company website",
+          "assistant": "AI assistant",
+          "city": "Jeddah",
+          "live": "Live now"
+        },
+        "facts": {
+          "departments": {
+            "value": "8",
+            "label": "Service departments on one site"
+          },
+          "projectTypes": {
+            "value": "5",
+            "label": "Project types in the quote request"
+          },
+          "attachments": {
+            "value": "3",
+            "label": "File types a request can carry: PDF, CAD and BOQ"
+          }
+        }
+      },
+      "challenge": {
+        "title": "Engineering clients decide on detail, not slogans.",
+        "text": "<highlight>ARFA Construction & Specialized Systems</highlight> works on structural, electromechanical, smart building, solar energy and fire protection projects. It needed a website that explains each department clearly, shows its projects and team, and lets a client send a complete request for quotation, drawings included."
+      },
+      "solution": {
+        "title": "A website built around the request for quotation.",
+        "interfaces": {
+          "website": {
+            "title": "Company website",
+            "text": "Departments, featured projects, the team and client testimonials"
+          },
+          "quote": {
+            "title": "Request for quotation",
+            "text": "Project type, location, area, budget and start date, with files attached"
+          },
+          "assistant": {
+            "title": "AI engineering assistant",
+            "text": "Instant answers on quotes, the Saudi Building Code and MEP"
+          },
+          "whatsapp": {
+            "title": "Direct contact",
+            "text": "A WhatsApp button and the phone number always within reach"
+          }
+        },
+        "tech": {
+          "odoo": "Odoo Website",
+          "responsive": "Responsive design",
+          "rfq": "Quote forms with attachments",
+          "assistant": "AI assistant",
+          "whatsapp": "WhatsApp"
+        }
+      },
+      "result": {
+        "title": "From visit to request for quotation, on one page."
+      },
+      "cta": {
+        "title": "Need a website like ARFA's?"
+      }
+    },
+    "tursa": {
+      "meta": {
+        "title": "TURSA case study",
+        "description": "How the {brand} team built the website of TURSA, an import, export and global sourcing company in Makkah: seven services, a global markets map and a two-step quote request, in Arabic, English and Turkish."
+      },
+      "hero": {
+        "name": "TURSA",
+        "tagline": "How we built a website in three languages that takes a sourcing company from Makkah to the world's markets.",
+        "tags": {
+          "website": "Company website",
+          "languages": "3 languages",
+          "city": "Makkah",
+          "live": "Live now"
+        },
+        "facts": {
+          "languages": {
+            "value": "3",
+            "label": "Languages: Arabic, English and Turkish"
+          },
+          "services": {
+            "value": "7",
+            "label": "Services, each with its own details"
+          },
+          "hubs": {
+            "value": "8",
+            "label": "Trade hubs on the markets map"
+          }
+        }
+      },
+      "challenge": {
+        "title": "A trading company's partners speak more than one language.",
+        "text": "<highlight>TURSA Trading</highlight> imports, exports and sources products for its clients across six regions of the world. It needed a website that speaks to its partners in Arabic, English and Turkish, explains how it works, and turns interest into a detailed quote request."
+      },
+      "solution": {
+        "title": "One website, three languages, one clear path to a quote.",
+        "interfaces": {
+          "website": {
+            "title": "Company website",
+            "text": "Services, engagement models, industries and the sourcing process"
+          },
+          "quote": {
+            "title": "Two-step quote request",
+            "text": "Service, product, origin, destination and quantity, then contact details"
+          },
+          "markets": {
+            "title": "Global markets map",
+            "text": "Trade hubs around the world and transit times to the GCC"
+          },
+          "languages": {
+            "title": "Three languages",
+            "text": "Arabic from right to left, English and Turkish"
+          }
+        },
+        "tech": {
+          "nextjs": "Next.js",
+          "tailwind": "Tailwind CSS",
+          "i18n": "Arabic · English · Turkish",
+          "rtl": "RTL layout",
+          "forms": "Multi-step forms",
+          "whatsapp": "WhatsApp"
+        }
+      },
+      "result": {
+        "title": "From Makkah to the world, in the visitor's own language."
+      },
+      "cta": {
+        "title": "Need a website like TURSA's?"
       }
     }
   },
@@ -2539,7 +2808,28 @@
       },
       "albiruni": {
         "wordmark": "Albiruni",
-        "name": "Albiruni system"
+        "name": "Albiruni system",
+        "tagline": "A business management platform: a mobile app for the field and a web dashboard for management",
+        "description": "Our own platform, built by {brand}: one mobile app for employees, sales reps and managers, and a web dashboard for management, with the same data, the same permissions and real-time sync between them.",
+        "tags": [
+          "Mobile app",
+          "Web dashboard",
+          "SaaS"
+        ],
+        "features": [
+          "A home screen that follows each person's permissions: attendance, tasks, visits, requests and approvals",
+          "Location-based attendance and one task inbox for every app",
+          "Management dashboards, tables with filters and Excel / PDF export, and live reports",
+          "Permissions per role, branch and site, e-invoicing, and a full interface in Arabic and English"
+        ],
+        "tech": [
+          "Mobile app",
+          "Web dashboard",
+          "Real-time sync",
+          "E-invoicing",
+          "API integration"
+        ],
+        "meta": "Our own product · Built entirely by {brand} · Launching soon"
       }
     }
   },

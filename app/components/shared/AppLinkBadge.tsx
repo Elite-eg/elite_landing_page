@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { FiGlobe } from "react-icons/fi";
-import type { AppLink, AppLinkKind } from "@/lib/projects";
+import { siteHost, type AppLink, type AppLinkKind } from "@/lib/projects";
 import { StoreBadge, type StoreBadgeTone } from "./StoreBadge";
 
 const STORE_LOGOS: Record<Exclude<AppLinkKind, "website">, string> = {
@@ -19,7 +19,7 @@ export interface AppLinkBadgeProps {
 /** `StoreBadge` filled in from an `AppLink` (lib/projects.ts) by its kind; copy in `appLinks`. */
 export function AppLinkBadge({ link: { kind, href, logo }, siteName, tone }: AppLinkBadgeProps) {
   const t = useTranslations("appLinks");
-  const domain = new URL(href).hostname.replace(/^www\./, "");
+  const domain = siteHost(href);
   const { caption, label, logoSrc } =
     kind === "website"
       ? { caption: domain, label: t("website.label", { name: siteName ?? domain }), logoSrc: logo }

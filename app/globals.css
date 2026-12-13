@@ -11,6 +11,7 @@
  *   - Albiruni teal (#0E4D57) is used only for the Albiruni product (temporary name),
  *     matching the mobile app.
  *   - Bareeq teal (#0E7490) is the client identity of the Bareeq X case study only.
+ *   - Aman blue (#2563EB) and TURSA emerald (#0F4A38) are client identities for their project covers and pages.
  *
  * Fonts: Alexandria for headings, Readex Pro for body text, Poppins for the fixed
  * "Elite Tech" wordmark (loaded with next/font in app/[locale]/layout.tsx).
@@ -44,10 +45,17 @@
     --bareeq-600: 14 116 144;  /* #0E7490 · hero, icon tiles, timeline */
     --bareeq-950: 6 51 58;     /* #06333A · hero gradient end */
 
-    /* TURSA (client identity from tursabest.sa: emerald and gold, its project covers only) */
+    /* TURSA (client identity from tursabest.sa: emerald and gold, its project covers and /projects/tursa only) */
     --tursa-700: 15 74 56;     /* #0F4A38 · cover gradient start */
-    --tursa-950: 4 28 21;      /* #041C15 · cover gradient end, dashboard sidebar */
+    --tursa-950: 4 28 21;      /* #041C15 · cover gradient end, hero band */
     --tursa-gold: 228 203 140; /* #E4CB8C · wordmark on emerald */
+
+    /* Aman Car (client identity from amancar.cloud: blue, its project covers and /projects/aman-car only) */
+    --aman-50: 239 246 255;    /* #EFF6FF · hero tagline, highlight marks */
+    --aman-200: 191 219 254;   /* #BFDBFE · muted text on blue */
+    --aman-600: 37 99 235;     /* #2563EB · cover gradient start, icon tiles, timeline */
+    --aman-700: 29 78 216;     /* #1D4ED8 · hover, hero overlay */
+    --aman-900: 30 58 138;     /* #1E3A8A · cover gradient end, hero band */
 
     /* ── Semantic aliases (names used across the codebase) ───────── */
     --primary: var(--navy-700);

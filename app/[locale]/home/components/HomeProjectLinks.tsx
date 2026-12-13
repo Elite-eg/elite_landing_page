@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { FiArrowUpRight } from "react-icons/fi";
-import type { AppLink, Project } from "@/lib/projects";
+import { siteHost, type AppLink, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 export interface HomeProjectLinksProps {
@@ -28,7 +28,7 @@ export function HomeProjectLinks({ project, linkTo }: HomeProjectLinksProps) {
   }
 
   const label = ({ kind, href }: AppLink) =>
-    kind === "website" ? new URL(href).hostname.replace(/^www\./, "") : tStores(`${kind}.label`);
+    kind === "website" ? siteHost(href) : tStores(`${kind}.label`);
 
   return (
     <ul className="flex flex-wrap gap-x-3.5 gap-y-2">

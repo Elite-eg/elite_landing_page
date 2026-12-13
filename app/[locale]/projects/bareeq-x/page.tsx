@@ -1,21 +1,8 @@
-import { ROUTES } from "@/lib/routes";
-import { pageMetadata } from "@/lib/metadata";
-import { BareeqCta } from "./components/BareeqCta";
-import { BareeqHero } from "./components/BareeqHero";
-import { ChallengeSection } from "./components/ChallengeSection";
-import { ResultSection } from "./components/ResultSection";
-import { SolutionSection } from "./components/SolutionSection";
+import { CaseStudyPage } from "@/app/components/shared/case-study/CaseStudyPage";
+import { caseStudyMetadata } from "@/app/components/shared/case-study/caseStudyMetadata";
 
-export const generateMetadata = pageMetadata({ namespace: "caseStudies.bareeqX.meta", path: ROUTES.projects.bareeq, type: "article" });
+export const generateMetadata = caseStudyMetadata("bareeq");
 
 export default function BareeqXPage() {
-  return (
-    <>
-      <BareeqHero />
-      <ChallengeSection />
-      <SolutionSection />
-      <ResultSection />
-      <BareeqCta />
-    </>
-  );
+  return <CaseStudyPage projectKey="bareeq" />;
 }
