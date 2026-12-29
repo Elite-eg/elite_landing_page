@@ -9,7 +9,12 @@ export type ApiErrorCode =
   | "OTP_ATTEMPTS_EXCEEDED"
   | "OTP_RESEND_TOO_SOON"
   | "TOO_MANY_CODES"
-  | "TOKEN_EXPIRED";
+  | "TOKEN_EXPIRED"
+  | "ACCOUNT_EXISTS"
+  | "SUBDOMAIN_NOT_AVAILABLE"
+  | "TRIAL_ALREADY_USED"
+  | "TENANT_NOT_FOUND"
+  | "TENANT_NOT_AVAILABLE";
 
 export interface ApiErrorMeta {
   error_code?: ApiErrorCode;

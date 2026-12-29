@@ -1,15 +1,15 @@
-import type { AuthSession, SentCode, SignInCredentials } from "@/lib/auth";
+import type { AccountSignup, AuthSession, SentCode, SignInCredentials } from "@/lib/auth";
 import { toLatinDigits } from "@/lib/phone";
 import type { ApiResponse } from "@/lib/types";
 import ApiService from "../ApiService";
 import type { AxiosQueryArgs } from "../axiosBaseQuery";
-import { baseApi } from "../baseApi";
+import { baseApi, dataOf } from "../baseApi";
 import { API_ENDPOINTS } from "../endpoints";
 import { logout } from "./sessionGuard";
 
 /**
- * Sign-in, password reset and sign-out (customer portal API). Signing in and resetting both send a code first; the
- * session comes with the confirmed code.
+ * Sign-up, sign-in, password reset and sign-out (customer portal API). The first three send a code first; the session
+ * comes with the confirmed code.
  */
 
 interface SentCodeDto {
@@ -34,13 +34,13 @@ export interface ResetPasswordRequest extends ConfirmCodeRequest {
   password: string;
 }
 
-const toSentCode = ({ data }: ApiResponse<SentCodeDto>): SentCode => {
-  const { verification_id, channel, sent_to, resend_after_seconds } = data as SentCodeDto;
+const toSentCode = (response: ApiResponse<SentCodeDto>): SentCode => {
+  const { verification_id, channel, sent_to, resend_after_seconds } = dataOf(response);
   return { id: verification_id, channel, sentTo: sent_to, resendAt: Date.now() + resend_after_seconds * 1000 };
 };
 
-const toSession = ({ data }: ApiResponse<SessionDto>): AuthSession => {
-  const { access_token, expires_at } = data as SessionDto;
+const toSession = (response: ApiResponse<SessionDto>): AuthSession => {
+  const { access_token, expires_at } = dataOf(response);
   return { token: access_token, expiresAt: expires_at };
 };
 
@@ -52,6 +52,22 @@ const post = (url: string, data: object): AxiosQueryArgs => ({ url, method: "POS
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
+    /**
+     * Sends a code: `verifyOtp` creates the account. The API's `plan_id` and `billing_period` are left out on purpose
+     * (owner decision 2026-12-29).
+     */
+    register: build.mutation<SentCode, AccountSignup>({
+      query: ({ companyName, phone, subdomain, ...details }) =>
+        post(API_ENDPOINTS.auth.register, {
+          ...details,
+          company_name: companyName,
+          phone: phone.replace(/\s/g, ""),
+          // Without one, the server picks the address.
+          ...(subdomain && { subdomain }),
+        }),
+      transformResponse: toSentCode,
+    }),
+
     /** Checks the password, then sends a code: `verifyOtp` finishes the sign-in. */
     login: build.mutation<SentCode, SignInCredentials>({
       query: ({ identifier, password }) =>
@@ -59,7 +75,7 @@ export const authApi = baseApi.injectEndpoints({
       transformResponse: toSentCode,
     }),
 
-    /** Finishes a sign-in. The password reset calls it only to check the code. */
+    /** Finishes a sign-up or a sign-in. The password reset calls it only to check the code. */
     verifyOtp: build.mutation<AuthSession, ConfirmCodeRequest>({
       query: ({ verificationId, code }) =>
         post(API_ENDPOINTS.auth.verifyOtp, { verification_id: verificationId, otp: code }),
@@ -95,6 +111,7 @@ export const authApi = baseApi.injectEndpoints({
 });
 
 export const {
+  useRegisterMutation,
   useLoginMutation,
   useVerifyOtpMutation,
   useResendOtpMutation,

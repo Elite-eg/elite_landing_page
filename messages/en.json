@@ -715,6 +715,8 @@
     "passwordMismatch": "The two passwords don't match.",
     "fieldRejected": "This wasn't accepted. Check it and try again.",
     "sectorRequired": "Choose your sector.",
+    "subdomainUnavailable": "This address isn't available. Choose another one.",
+    "pluginsRequired": "Choose at least one module.",
     "legalNameRequired": "Enter the company's legal name.",
     "taxIdRequired": "Enter the company's tax ID.",
     "addressRequired": "Enter the company address.",
@@ -3754,12 +3756,8 @@
     "tooManyAttemptsToast": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
     "verify": {
       "codeLabel": "Verification code",
-      "sentTo": "We sent a {length}-digit code {channel, select, sms {by SMS} other {on WhatsApp}} to {phone}.",
       "resendIn": "Resend the code in {time}",
       "resend": "Resend the code",
-      "changeNumber": "Change the number",
-      "switchChannel": "Didn't get the code? We can <switch>send it {channel, select, sms {on WhatsApp} other {by SMS}}</switch> instead.",
-      "resentToast": "We sent a new code {channel, select, sms {by SMS} other {on WhatsApp}}.",
       "submitting": "Checking the code…"
     },
     "sentCode": {
@@ -3826,13 +3824,17 @@
   "trial": {
     "meta": {
       "title": "Start your free trial",
-      "description": "Try Albiruni free for {days, plural, one {# day} other {# days}} with every Business plan feature and sample data for your sector. No bank card needed."
+      "description": "Try Albiruni free for {days, plural, one {# day} other {# days}} with every Business plan feature. No bank card needed."
     },
+    "loading": "Loading your free trial…",
+    "loadError": "We couldn't load your account. Check your connection and try again.",
+    "retry": "Try again",
     "steps": {
       "label": "Free trial steps",
       "account": "Create account",
-      "verify": "Confirm mobile",
-      "setup": "Set up account",
+      "verify": "Confirm email",
+      "plugins": "Choose modules",
+      "setup": "Set up system",
       "done": "done"
     },
     "form": {
@@ -3843,51 +3845,90 @@
       "name": "Your name",
       "namePlaceholder": "Full name",
       "phone": "Mobile number",
-      "phoneHint": "We'll send you a confirmation code on WhatsApp or by SMS.",
       "email": "Work email",
       "emailPlaceholder": "name@company.com",
+      "emailHint": "We'll send your confirmation code to this email.",
+      "password": "Password",
+      "passwordHint": "At least {min} characters. You'll sign in with it later.",
+      "subdomain": {
+        "label": "System address (optional)",
+        "placeholder": "nile-trading",
+        "hints": {
+          "empty": "Your team opens the system at this address. Leave it empty and we'll choose one for you.",
+          "checking": "Checking this address…",
+          "unknown": "We couldn't check this address now. We'll check it when you create the account."
+        },
+        "available": "{address} is available",
+        "reasons": {
+          "invalid": "Use 3 to 30 English letters, numbers and single hyphens, without a hyphen at the start or end.",
+          "reserved": "This address is reserved. Choose another one.",
+          "taken": "This address is already taken. Choose another one."
+        },
+        "suggestion": "Available instead: <use>{address}</use>"
+      },
       "country": "Country",
       "sector": "Sector",
+      "sectorsLoadError": "We couldn't load the sectors. Check your connection and try again.",
       "submit": "Create my account and start the trial",
       "submitting": "Creating your account…",
       "privacyNote": "By creating an account, you agree to the <terms>terms and conditions</terms> and the <privacy>privacy policy</privacy>.",
-      "errorToast": "We couldn't create your account right now. Try again later, or message us on WhatsApp.",
       "haveAccount": "Have an account? Sign in"
     },
     "benefits": {
       "title": "What you get",
       "items": {
         "fullPlan": "{days, plural, one {# day} other {# days}} with every Business plan feature",
-        "sampleData": "Sample data ready for your sector",
+        "plugins": "Choose the modules your company needs",
         "apps": "The sales rep app and the manager dashboard",
         "expert": "An operations expert who answers your questions"
       },
       "note": "After the trial, choose your plan, or the account stops on its own with no charge."
     },
     "verify": {
-      "title": "Confirm your mobile number",
-      "submit": "Confirm"
+      "submit": "Confirm",
+      "change": "Change your details"
+    },
+    "plugins": {
+      "title": "Choose what your system includes",
+      "subtitle": "Pick at least one module. Any module another one needs is added for you.",
+      "groupLabel": "Modules",
+      "includedWith": "Included with {names}",
+      "loading": "Loading the modules…",
+      "loadError": "We couldn't load the modules. Check your connection and try again.",
+      "submit": "Start my free trial",
+      "submitting": "Starting your trial…",
+      "trialUsedToast": "This account has already used its free trial. Opening your dashboard."
     },
     "setup": {
-      "title": "Setting up your trial account…",
-      "readyTitle": "Your trial account is ready",
-      "text": "It takes less than a minute. We're adding sample data for the {sector} sector, so you can try the system on a real case.",
-      "readyText": "Everything is set up with sample data. Open your dashboard and start trying it.",
-      "progressLabel": "Account setup progress",
+      "running": {
+        "title": "Setting up your system…",
+        "text": "This usually takes under a minute. You'll see each step as it finishes."
+      },
+      "ready": {
+        "title": "Your system is ready",
+        "text": "It opens in a new tab, and this page goes to your account.",
+        "blocked": "Your browser didn't let the new tab open on its own. Press the button below to open your system."
+      },
+      "failed": {
+        "title": "We couldn't set up your system",
+        "text": "This attempt doesn't count against your free trial. Try again."
+      },
+      "progressLabel": "System setup progress",
       "tasks": {
-        "company": "Creating the {company} account",
-        "team": "Adding {reps, plural, one {# sample sales rep} other {# sample sales reps}} and a manager",
-        "catalog": "Loading {items, plural, one {# item} other {# items}} and {customers, plural, one {# customer} other {# customers}}",
-        "routes": "Setting up routes and collections",
-        "dashboard": "Setting up the KPI dashboard"
+        "creating_system": "Creating your system",
+        "installing_plugins": "Installing the modules you chose",
+        "finalizing": "Final touches"
       },
       "taskStates": {
         "done": "done",
         "running": "in progress",
         "waiting": "waiting"
       },
-      "note": "You can delete the sample data in one click when you start with your own.",
-      "dashboard": "Go to your dashboard"
+      "open": "Open your system",
+      "opening": "Opening your system…",
+      "dashboard": "Go to your account",
+      "retry": "Try again",
+      "unavailableToast": "This system can't be opened right now. Try again in a moment."
     }
   },
   "profile": {

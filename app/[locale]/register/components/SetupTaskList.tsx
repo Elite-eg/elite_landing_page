@@ -1,25 +1,23 @@
 import { useTranslations } from "next-intl";
+import type { SetupStep } from "@/lib/tenants";
 import { cn } from "@/lib/utils";
-import { SAMPLE_SETUP_DATA, SETUP_TASKS } from "../data/trialData";
-import { SetupTaskItem, type SetupTaskState } from "./SetupTaskItem";
+import { SetupTaskItem } from "./SetupTaskItem";
 
 interface SetupTaskListProps {
-  /** Tasks finished so far; the next one is running. */
-  doneCount: number;
-  /** Named in the first task. */
-  companyName: string;
+  steps: readonly SetupStep[];
+  /** Everything is done, whatever the last answer said of each step. */
+  isReady: boolean;
   className?: string;
 }
 
-export function SetupTaskList({ doneCount, companyName, className }: SetupTaskListProps) {
+export function SetupTaskList({ steps, isReady, className }: SetupTaskListProps) {
   const t = useTranslations("trial.setup.tasks");
 
   return (
     <ul className={cn("flex flex-col gap-3", className)}>
-      {SETUP_TASKS.map((key, index) => {
-        const state: SetupTaskState = index < doneCount ? "done" : index === doneCount ? "running" : "waiting";
-        return <SetupTaskItem key={key} state={state} label={t(key, { company: companyName, ...SAMPLE_SETUP_DATA })} />;
-      })}
+      {steps.map(({ key, state }) => (
+        <SetupTaskItem key={key} state={isReady ? "done" : state} label={t(key)} />
+      ))}
     </ul>
   );
 }

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PASSWORD_LENGTH } from "@/lib/auth";
+import { newPasswordSchema } from "@/lib/validation";
 
 // Error messages are keys in the "validation" namespace.
 
@@ -11,7 +11,7 @@ export type RequestCodeValues = z.infer<typeof requestCodeSchema>;
 
 export const resetPasswordSchema = z
   .object({
-    password: z.string().min(PASSWORD_LENGTH.min, "passwordLength").max(PASSWORD_LENGTH.max, "passwordLength"),
+    password: newPasswordSchema,
     confirmPassword: z.string(),
   })
   .refine(({ password, confirmPassword }) => password === confirmPassword, {

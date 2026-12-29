@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { PASSWORD_LENGTH } from "./auth";
 import { COUNTRY_CODES, type CountryCode } from "./countries";
 import { isMobileNumber } from "./phone";
 
@@ -10,6 +11,12 @@ export const PATTERNS = {
   cardExpiry: /^(0[1-9]|1[0-2])\/\d{2}$/,
   cardCvc: /^\d{3,4}$/,
 } as const;
+
+/** A password being chosen. `useErrorText(PASSWORD_LENGTH)` fills in its message. */
+export const newPasswordSchema = z
+  .string()
+  .min(PASSWORD_LENGTH.min, "passwordLength")
+  .max(PASSWORD_LENGTH.max, "passwordLength");
 
 /** A dropdown / chip value: "" (placeholder) until one of `options` is chosen. */
 export const choiceOf = (options: readonly string[], message: string) =>

@@ -38,7 +38,7 @@ export function PasswordSignInForm({ defaultIdentifier, next, onCodeSent }: Pass
     handleSubmit,
     formState: { errors, isSubmitting },
   } = form;
-  const showError = useRequestErrors(form, {
+  const { showError } = useRequestErrors(form, {
     INVALID_CREDENTIALS: { field: "password", message: "credentialsInvalid" },
   });
 

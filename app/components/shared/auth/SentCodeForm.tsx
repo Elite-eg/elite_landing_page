@@ -58,7 +58,7 @@ export function SentCodeForm({
     setFocus,
     formState: { errors, isSubmitting },
   } = form;
-  const showError = useRequestErrors(form, {
+  const { showError } = useRequestErrors(form, {
     OTP_INVALID: { field: "code", message: "codeInvalid" },
     OTP_EXPIRED: { field: "code", message: "codeExpired" },
     OTP_ATTEMPTS_EXCEEDED: { field: "code", message: "codeAttemptsExceeded" },

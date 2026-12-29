@@ -29,7 +29,7 @@ export function RequestCodeForm({ defaultEmail, onCodeSent }: RequestCodeFormPro
     handleSubmit,
     formState: { errors, isSubmitting },
   } = form;
-  const showError = useRequestErrors(form, { ACCOUNT_NOT_FOUND: { field: "email", message: "accountNotFound" } });
+  const { showError } = useRequestErrors(form, { ACCOUNT_NOT_FOUND: { field: "email", message: "accountNotFound" } });
 
   const onSubmit = async ({ email }: RequestCodeValues) => {
     try {

@@ -4,16 +4,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { FiCheck } from "react-icons/fi";
 import { checkPop } from "@/lib/animations";
+import type { SetupStepState } from "@/lib/tenants";
 import { cn } from "@/lib/utils";
-
-export type SetupTaskState = "done" | "running" | "waiting";
 
 interface SetupTaskItemProps {
   label: string;
-  state: SetupTaskState;
+  state: SetupStepState;
 }
 
-const MARKER_CLASSES: Record<SetupTaskState, string> = {
+const MARKER_CLASSES: Record<SetupStepState, string> = {
   done: "bg-success text-surface",
   running: "border-[3px] border-secondary bg-surface",
   waiting: "border border-edge bg-surface",

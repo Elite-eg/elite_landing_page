@@ -7,6 +7,7 @@ const PORTAL = "/api/v1/portal";
  */
 export const API_ENDPOINTS = {
   auth: {
+    register: `${PORTAL}/auth/register`,
     login: `${PORTAL}/auth/login`,
     verifyOtp: `${PORTAL}/auth/verify-otp`,
     resendOtp: `${PORTAL}/auth/resend-otp`,
@@ -14,11 +15,15 @@ export const API_ENDPOINTS = {
     resetPassword: `${PORTAL}/auth/reset-password`,
     logout: `${PORTAL}/auth/logout`,
   },
-  /** Free-trial sign-up. TODO(api): the portal API's register, confirmed with `verifyOtp`. */
-  trial: {
-    start: "/auth/trial",
-    resendCode: "/auth/code/resend",
-    verifyCode: "/auth/code/verify",
+  sectors: `${PORTAL}/sectors`,
+  subdomainCheck: `${PORTAL}/subdomains/check`,
+  plugins: `${PORTAL}/plugins`,
+  /** The signed-in customer's systems (need the session). */
+  tenants: {
+    /** GET: the systems. POST: starts the free trial. */
+    list: `${PORTAL}/tenants`,
+    status: (id: string) => `${PORTAL}/tenants/${encodeURIComponent(id)}/status`,
+    open: (id: string) => `${PORTAL}/tenants/${encodeURIComponent(id)}/open`,
   },
   addons: {
     /** Store list: search, filters and page as query params. */

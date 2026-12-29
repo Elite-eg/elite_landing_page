@@ -49,7 +49,7 @@ export function ResetPasswordForm({
     formState: { errors, isSubmitting },
   } = form;
   const refuseCode = (refusal: string) => () => onCodeRefused(refusal, getValues("password"));
-  const showError = useRequestErrors(form, {
+  const { showError } = useRequestErrors(form, {
     OTP_INVALID: refuseCode("codeInvalid"),
     OTP_EXPIRED: refuseCode("codeExpired"),
     OTP_ATTEMPTS_EXCEEDED: refuseCode("codeAttemptsExceeded"),
