@@ -1,15 +1,24 @@
+/** The customer portal API, on the main domain only. */
+const PORTAL = "/api/v1/portal";
+
 /**
  * Every backend endpoint, relative to the API base URL (`NEXT_PUBLIC_API_URL`, see ApiService).
- * TBD: the paths are placeholders until the backend contract is confirmed; change them here only.
+ * TBD: the paths outside `PORTAL` are placeholders until their backend contract is confirmed; change them here only.
  */
 export const API_ENDPOINTS = {
   auth: {
-    signIn: "/auth/sign-in",
-    signInCode: "/auth/sign-in/code",
-    startTrial: "/auth/trial",
+    login: `${PORTAL}/auth/login`,
+    verifyOtp: `${PORTAL}/auth/verify-otp`,
+    resendOtp: `${PORTAL}/auth/resend-otp`,
+    forgotPassword: `${PORTAL}/auth/forgot-password`,
+    resetPassword: `${PORTAL}/auth/reset-password`,
+    logout: `${PORTAL}/auth/logout`,
+  },
+  /** Free-trial sign-up. TODO(api): the portal API's register, confirmed with `verifyOtp`. */
+  trial: {
+    start: "/auth/trial",
     resendCode: "/auth/code/resend",
     verifyCode: "/auth/code/verify",
-    signOut: "/auth/sign-out",
   },
   addons: {
     /** Store list: search, filters and page as query params. */

@@ -4,8 +4,8 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import { useTranslations } from "next-intl";
-import { startTrial } from "@/app/services/auth/authService";
-import { log } from "@/app/services/logger";
+import { postRequest } from "@/app/services/ApiService";
+import { API_ENDPOINTS } from "@/app/services/endpoints";
 import { ChoiceChips } from "@/app/components/shared/form-handlers/ChoiceChips";
 import { formNoteLink } from "@/app/components/shared/form-handlers/formNoteLink";
 import { FormLayout } from "@/app/components/shared/form-handlers/FormLayout";
@@ -14,10 +14,10 @@ import { SelectField } from "@/app/components/shared/form-handlers/SelectField";
 import { useErrorText } from "@/app/components/shared/form-handlers/useErrorText";
 import { useFollowVisitorCountry } from "@/app/components/shared/form-handlers/useFollowVisitorCountry";
 import { usePhoneField } from "@/app/components/shared/form-handlers/usePhoneField";
-import type { CodeVerification, TrialSignup } from "@/lib/auth";
 import { ROUTES } from "@/lib/routes";
 import { countryOptions } from "@/lib/countries";
 import { SECTOR_KEYS, parseSector } from "@/lib/sectors";
+import type { CodeVerification, TrialSignup } from "@/lib/trial";
 import { TRIAL_DAYS } from "../data/trialData";
 import { trialSignupSchema, type TrialSignupValues } from "../data/trialSignupSchema";
 import { useAppLocale } from "@/lib/locale";
@@ -36,7 +36,6 @@ export interface TrialSignupFormProps {
  */
 export function TrialSignupForm({ defaultValues, followVisitorCountry, onCodeSent }: TrialSignupFormProps) {
   const t = useTranslations("trial.form");
-  const tAuth = useTranslations("auth");
   const errorText = useErrorText();
   const tSectors = useTranslations("nav.sectorsItems");
   const locale = useAppLocale();
@@ -45,7 +44,6 @@ export function TrialSignupForm({ defaultValues, followVisitorCountry, onCodeSen
     register,
     control,
     handleSubmit,
-    setError,
     watch,
     formState: { errors, isSubmitting },
   } = form;
@@ -60,17 +58,8 @@ export function TrialSignupForm({ defaultValues, followVisitorCountry, onCodeSen
       sector: parseSector(sector),
       phone: phone.international(number),
     };
-    try {
-      const result = await startTrial(signup);
-      if (result.ok) {
-        onCodeSent(values, result.verification);
-        return;
-      }
-      setError("email", { message: result.error });
-    } catch (error) {
-      log.error("Free trial sign-up failed", error);
-      toast.error(tAuth("errorToast"));
-    }
+    if (await postRequest(API_ENDPOINTS.trial.start, signup)) onCodeSent(values, { phone: signup.phone, channel: "whatsapp" });
+    else toast.error(t("errorToast"));
   };
 
   const field = { disabled: isSubmitting } as const;

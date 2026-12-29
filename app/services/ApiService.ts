@@ -1,7 +1,8 @@
 import axios, { type AxiosResponse } from "axios";
 import { routing } from "@/i18n/routing";
 import type { ApiResponse } from "@/lib/types";
-import { readSessionToken } from "./auth/authSession";
+import { sessionAuthorization } from "./auth/authSession";
+import { guardSession } from "./auth/sessionGuard";
 import { log } from "./logger";
 
 const isDev = process.env.NODE_ENV !== "production";
@@ -9,17 +10,19 @@ const isDev = process.env.NODE_ENV !== "production";
 /**
  * The only HTTP client. Endpoints live in `./endpoints.ts`; RTK Query goes through it via `./axiosBaseQuery.ts`.
  * Never throws on an HTTP status (callers check `responseStatus(response)`); only network failures reject.
+ * An expired session is handled here for every request (`guardSession`).
  * Without `NEXT_PUBLIC_API_URL` requests go to the site's own origin.
  */
 const ApiService = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
+  headers: { Accept: "application/json" },
   validateStatus: () => true,
 });
 
 ApiService.interceptors.request.use((config) => {
   if (typeof window !== "undefined") {
-    const token = readSessionToken();
-    if (token) config.headers.Authorization = `Bearer ${token}`;
+    const authorization = sessionAuthorization();
+    if (authorization) config.headers.Authorization = authorization;
     config.headers["lang"] = document.documentElement.lang || routing.defaultLocale;
   }
 
@@ -39,12 +42,14 @@ ApiService.interceptors.response.use(
   }
 );
 
+guardSession(ApiService);
+
 /**
  * The result code of a reply: the backend's `statusCode` from the ApiResponse body, or the HTTP status when the body
- * has none (e.g. a proxy's error page).
+ * has none (validation errors, a proxy's error page).
  */
-export function responseStatus({ data, status }: AxiosResponse): number {
-  const statusCode = (data as Partial<ApiResponse> | null)?.statusCode;
+export function responseStatus({ data, status }: AxiosResponse<ApiResponse | null>): number {
+  const statusCode = data?.statusCode;
   return typeof statusCode === "number" ? statusCode : status;
 }
 

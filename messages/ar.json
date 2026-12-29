@@ -704,11 +704,16 @@
     "identifierInvalid": "أدخل بريداً إلكترونياً صحيحاً، مثل name@company.com، أو رقم جوال.",
     "passwordRequired": "أدخل كلمة المرور.",
     "credentialsInvalid": "البريد أو الرقم أو كلمة المرور غير صحيحة. تحقّق منها وحاول مرة أخرى.",
-    "accountNotFound": "لا يوجد حساب بهذا الرقم. تحقّق منه، أو ابدأ تجربة مجانية.",
+    "accountNotFound": "لا يوجد حساب بهذا البريد. تحقّق منه، أو ابدأ تجربة مجانية.",
     "accountExists": "يوجد حساب بهذا البريد أو رقم الجوال. سجّل الدخول بدلاً من ذلك.",
     "codeRequired": "أدخل الرمز الذي أرسلناه إليك.",
     "codeIncomplete": "أدخل كل أرقام الرمز.",
     "codeInvalid": "الرمز غير صحيح. تحقّق منه وحاول مرة أخرى، أو اطلب رمزاً جديداً.",
+    "codeExpired": "انتهت صلاحية الرمز. اطلب رمزاً جديداً.",
+    "codeAttemptsExceeded": "محاولات خاطئة كثيرة. اطلب رمزاً جديداً.",
+    "passwordLength": "استخدم من {min} إلى {max} حرفاً.",
+    "passwordMismatch": "كلمتا المرور غير متطابقتين.",
+    "fieldRejected": "لم يتم قبول هذه القيمة. تحقّق منها وحاول مرة أخرى.",
     "sectorRequired": "اختر قطاعك.",
     "legalNameRequired": "أدخل الاسم القانوني للشركة.",
     "taxIdRequired": "أدخل الرقم الضريبي للشركة.",
@@ -3745,6 +3750,8 @@
   },
   "auth": {
     "errorToast": "تعذّر الوصول إلى الخادم. تأكد من اتصالك وحاول مرة أخرى.",
+    "unexpectedErrorToast": "حدث خطأ من جهتنا. حاول مرة أخرى بعد قليل.",
+    "tooManyAttemptsToast": "محاولات كثيرة. حاول مرة أخرى بعد {minutes, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}.",
     "verify": {
       "codeLabel": "رمز التأكيد",
       "sentTo": "أرسلنا رمزاً من {length, plural, zero {# أرقام} one {رقم واحد} two {رقمين} few {# أرقام} many {# رقماً} other {# رقم}} {channel, select, sms {برسالة SMS} other {على واتساب}} إلى ⁦{phone}⁩",
@@ -3754,6 +3761,12 @@
       "switchChannel": "لم يصلك الرمز؟ يمكننا <switch>إرساله {channel, select, sms {على واتساب} other {برسالة SMS}}</switch> بدلاً من {channel, select, sms {SMS} other {واتساب}}.",
       "resentToast": "أرسلنا رمزاً جديداً {channel, select, sms {برسالة SMS} other {على واتساب}}.",
       "submitting": "جارٍ التحقق من الرمز…"
+    },
+    "sentCode": {
+      "title": "أدخل الرمز",
+      "sentTo": "أرسلنا رمزاً من {length, plural, zero {# أرقام} one {رقم واحد} two {رقمين} few {# أرقام} many {# رقماً} other {# رقم}} {channel, select, sms {برسالة SMS} whatsapp {على واتساب} other {بالبريد الإلكتروني}} إلى ⁦{sentTo}⁩",
+      "resentToast": "أرسلنا رمزاً جديداً {channel, select, sms {برسالة SMS} whatsapp {على واتساب} other {بالبريد الإلكتروني}}.",
+      "endedToast": "لم يعد هذا الرمز صالحاً. ابدأ من جديد لتحصل على رمز آخر."
     },
     "signOut": "تسجيل الخروج",
     "signedOutToast": "تم تسجيل خروجك."
@@ -3770,26 +3783,45 @@
       "identifierPlaceholder": "name@company.com",
       "password": "كلمة المرور",
       "forgotPassword": "نسيت كلمة المرور؟",
-      "forgotPasswordMessage": "مرحباً، نسيت كلمة مرور حسابي في البيروني. هل يمكنكم مساعدتي في الدخول؟",
       "submit": "دخول",
       "submitting": "جارٍ الدخول…"
     },
-    "code": {
-      "title": "الدخول برمز على الجوال",
-      "subtitle": "أدخل رقم جوال حسابك وسنرسل إليه رمزاً من {length, plural, zero {# أرقام} one {رقم واحد} two {رقمين} few {# أرقام} many {# رقماً} other {# رقم}} على واتساب.",
-      "phone": "رقم الجوال",
+    "verify": {
+      "submit": "دخول",
+      "changeDetails": "غيّر بيانات الدخول"
+    },
+    "noAccount": "ليس لديك حساب؟ ابدأ تجربة مجانية",
+    "signedInToast": "تم تسجيل دخولك."
+  },
+  "forgotPassword": {
+    "meta": {
+      "title": "إعادة تعيين كلمة المرور",
+      "description": "عيّن كلمة مرور جديدة لحساب شركتك في البيروني."
+    },
+    "request": {
+      "title": "نسيت كلمة المرور؟",
+      "subtitle": "أدخل البريد الإلكتروني لحسابك وسنرسل إليك رمزاً لتعيين كلمة مرور جديدة.",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "name@company.com",
       "submit": "أرسل لي الرمز",
       "submitting": "جارٍ إرسال الرمز…"
     },
-    "verify": {
-      "title": "أدخل الرمز",
-      "submit": "دخول"
+    "code": {
+      "submit": "متابعة",
+      "changeEmail": "غيّر البريد"
     },
-    "or": "أو",
-    "useCode": "الدخول برمز على الجوال",
-    "usePassword": "الدخول بكلمة المرور",
-    "noAccount": "ليس لديك حساب؟ ابدأ تجربة مجانية",
-    "signedInToast": "تم تسجيل دخولك."
+    "reset": {
+      "title": "عيّن كلمة مرور جديدة",
+      "subtitle": "اكتبها مرتين لتتأكد منها.",
+      "password": "كلمة المرور الجديدة",
+      "passwordHint": "{min} أحرف أو أكثر",
+      "confirmPassword": "أعد كتابة كلمة المرور الجديدة",
+      "submit": "احفظ كلمة المرور الجديدة",
+      "submitting": "جارٍ حفظ كلمة المرور…",
+      "otherDevicesNote": "حفظها يسجّل خروجك من أجهزتك الأخرى."
+    },
+    "backToSignIn": "العودة إلى تسجيل الدخول",
+    "doneToast": "تم حفظ كلمة المرور الجديدة وتسجيل دخولك."
   },
   "trial": {
     "meta": {
@@ -3819,6 +3851,7 @@
       "submit": "أنشئ حسابي وابدأ التجربة",
       "submitting": "جارٍ إنشاء حسابك…",
       "privacyNote": "بإنشاء الحساب، توافق على <terms>الشروط والأحكام</terms> و<privacy>سياسة الخصوصية</privacy>.",
+      "errorToast": "لم نتمكن من إنشاء حسابك الآن. حاول مرة أخرى لاحقاً، أو راسلنا على الواتساب.",
       "haveAccount": "لديك حساب؟ سجّل الدخول"
     },
     "benefits": {

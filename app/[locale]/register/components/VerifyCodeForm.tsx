@@ -1,20 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import { useTranslations } from "next-intl";
-import { resendCode, verifyCode } from "@/app/services/auth/authService";
-import { log } from "@/app/services/logger";
-import { CODE_LENGTH, CODE_RESEND_SECONDS, type CodeChannel, type CodeVerification } from "@/lib/auth";
+import { postRequest } from "@/app/services/ApiService";
+import { API_ENDPOINTS } from "@/app/services/endpoints";
+import { OtpInput } from "@/app/components/shared/auth/OtpInput";
+import { ResendCodeRow } from "@/app/components/shared/auth/ResendCodeRow";
+import { verifyCodeSchema, type VerifyCodeValues } from "@/app/components/shared/auth/verifyCodeSchema";
+import { FormLayout } from "@/app/components/shared/form-handlers/FormLayout";
+import { CODE_LENGTH } from "@/lib/auth";
 import { maskedInternationalPhone } from "@/lib/phone";
-import { FormLayout } from "../form-handlers/FormLayout";
+import { CODE_RESEND_SECONDS, type CodeChannel, type CodeVerification } from "@/lib/trial";
 import { ChannelSwitchNote } from "./ChannelSwitchNote";
-import { OtpInput } from "./OtpInput";
-import { ResendCodeRow } from "./ResendCodeRow";
-import { useCountdown } from "./useCountdown";
-import { verifyCodeSchema, type VerifyCodeValues } from "./verifyCodeSchema";
 
 export interface VerifyCodeFormProps {
   /** The code just sent (number and channel). */
@@ -23,17 +23,18 @@ export interface VerifyCodeFormProps {
   title: string;
   /** Already-translated submit label ("Confirm", "Sign in"). */
   submitLabel: string;
-  /** The code was right: the customer is now signed in. */
+  /** The code was right. */
   onVerified: () => void;
   /** Back to where the number was typed (its value kept). */
   onChangeNumber: () => void;
 }
 
+const resendTime = () => Date.now() + CODE_RESEND_SECONDS * 1000;
+
 const OTHER_CHANNEL: Record<CodeChannel, CodeChannel> = { whatsapp: "sms", sms: "whatsapp" };
 
 /**
- * The one-time code card (Figma "Confirm your mobile") for free-trial sign-up and sign-in with a code. Put it in a
- * `FormCard`; swaps in and out with fadeInUp.
+ * T-02 · Confirm your mobile. Put it in a `FormCard`; swaps in and out with fadeInUp.
  */
 export function VerifyCodeForm({ verification: sent, title, submitLabel, onVerified, onChangeNumber }: VerifyCodeFormProps) {
   const t = useTranslations("auth.verify");
@@ -41,47 +42,31 @@ export function VerifyCodeForm({ verification: sent, title, submitLabel, onVerif
   const tValidation = useTranslations("validation");
   const [verification, setVerification] = useState(sent);
   const [isResending, setIsResending] = useState(false);
-  const countdown = useCountdown(CODE_RESEND_SECONDS);
+  const [resendAt, setResendAt] = useState(resendTime);
   const {
     control,
     handleSubmit,
-    setError,
-    setFocus,
     formState: { errors, isSubmitting },
   } = useForm<VerifyCodeValues>({ resolver: zodResolver(verifyCodeSchema), defaultValues: { code: "" } });
   const isBusy = isSubmitting || isResending;
 
-  // A wrong code arrives while the boxes are disabled (sending): focus them once they're usable again.
-  useEffect(() => {
-    if (!isBusy && errors.code) setFocus("code");
-  }, [isBusy, errors.code, setFocus]);
-
   const onSubmit = async ({ code }: VerifyCodeValues) => {
-    try {
-      const result = await verifyCode(verification, code);
-      if (result.ok) {
-        onVerified();
-        return;
-      }
-      setError("code", { message: result.error });
-    } catch (error) {
-      log.error("Code check failed", error);
-      toast.error(tAuth("errorToast"));
-    }
+    if (await postRequest(API_ENDPOINTS.trial.verifyCode, { phone: verification.phone, code })) onVerified();
+    else toast.error(tAuth("unexpectedErrorToast"));
   };
 
   const resend = async (channel: CodeChannel) => {
+    const next = { ...verification, channel };
     setIsResending(true);
-    try {
-      setVerification(await resendCode(verification, channel));
-      countdown.restart();
-      toast.success(t("resentToast", { channel }));
-    } catch (error) {
-      log.error("Code resend failed", error);
-      toast.error(tAuth("errorToast"));
-    } finally {
-      setIsResending(false);
+    const isSent = await postRequest(API_ENDPOINTS.trial.resendCode, next);
+    setIsResending(false);
+    if (!isSent) {
+      toast.error(tAuth("unexpectedErrorToast"));
+      return;
     }
+    setVerification(next);
+    setResendAt(resendTime());
+    toast.success(t("resentToast", { channel }));
   };
 
   return (
@@ -113,9 +98,10 @@ export function VerifyCodeForm({ verification: sent, title, submitLabel, onVerif
           )}
         />
         <ResendCodeRow
-          secondsLeft={countdown.secondsLeft}
+          resendAt={resendAt}
           onResend={() => resend(verification.channel)}
-          onChangeNumber={onChangeNumber}
+          changeLabel={t("changeNumber")}
+          onChangeDetails={onChangeNumber}
           disabled={isBusy}
           className="sm:col-span-2"
         />

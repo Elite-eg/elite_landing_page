@@ -2,9 +2,9 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import type { CodeChannel } from "@/lib/auth";
+import { AUTH_LINK_CLASSES } from "@/app/components/shared/auth/authStyles";
 import { fadeInUp } from "@/lib/animations";
-import { AUTH_LINK_CLASSES } from "./authStyles";
+import type { CodeChannel } from "@/lib/trial";
 
 export interface ChannelSwitchNoteProps {
   /** Where the code went last; the note offers the other channel. */

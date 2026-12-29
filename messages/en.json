@@ -704,11 +704,16 @@
     "identifierInvalid": "Enter a valid email, like name@company.com, or a mobile number.",
     "passwordRequired": "Enter your password.",
     "credentialsInvalid": "The email, number or password is wrong. Check them and try again.",
-    "accountNotFound": "No account uses this number. Check it, or start a free trial.",
+    "accountNotFound": "No account uses this email. Check it, or start a free trial.",
     "accountExists": "An account already uses this email or mobile number. Sign in instead.",
     "codeRequired": "Enter the code we sent you.",
     "codeIncomplete": "Enter every digit of the code.",
     "codeInvalid": "The code is wrong. Check it and try again, or ask for a new one.",
+    "codeExpired": "The code has expired. Ask for a new one.",
+    "codeAttemptsExceeded": "Too many wrong tries. Ask for a new code.",
+    "passwordLength": "Use {min} to {max} characters.",
+    "passwordMismatch": "The two passwords don't match.",
+    "fieldRejected": "This wasn't accepted. Check it and try again.",
     "sectorRequired": "Choose your sector.",
     "legalNameRequired": "Enter the company's legal name.",
     "taxIdRequired": "Enter the company's tax ID.",
@@ -3745,6 +3750,8 @@
   },
   "auth": {
     "errorToast": "We couldn't reach the server. Check your connection and try again.",
+    "unexpectedErrorToast": "Something went wrong on our side. Try again in a moment.",
+    "tooManyAttemptsToast": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
     "verify": {
       "codeLabel": "Verification code",
       "sentTo": "We sent a {length}-digit code {channel, select, sms {by SMS} other {on WhatsApp}} to {phone}.",
@@ -3754,6 +3761,12 @@
       "switchChannel": "Didn't get the code? We can <switch>send it {channel, select, sms {on WhatsApp} other {by SMS}}</switch> instead.",
       "resentToast": "We sent a new code {channel, select, sms {by SMS} other {on WhatsApp}}.",
       "submitting": "Checking the code…"
+    },
+    "sentCode": {
+      "title": "Enter the code",
+      "sentTo": "We sent a {length}-digit code {channel, select, sms {by SMS} whatsapp {on WhatsApp} other {by email}} to {sentTo}.",
+      "resentToast": "We sent a new code {channel, select, sms {by SMS} whatsapp {on WhatsApp} other {by email}}.",
+      "endedToast": "This code is no longer valid. Start again to get a new one."
     },
     "signOut": "Sign out",
     "signedOutToast": "You're signed out."
@@ -3770,26 +3783,45 @@
       "identifierPlaceholder": "name@company.com",
       "password": "Password",
       "forgotPassword": "Forgot your password?",
-      "forgotPasswordMessage": "Hello, I forgot the password of my Albiruni account. Can you help me sign in?",
       "submit": "Sign in",
       "submitting": "Signing in…"
     },
-    "code": {
-      "title": "Sign in with a code",
-      "subtitle": "Enter your account's mobile number and we'll send a {length}-digit code to it on WhatsApp.",
-      "phone": "Mobile number",
+    "verify": {
+      "submit": "Sign in",
+      "changeDetails": "Change your sign-in details"
+    },
+    "noAccount": "Don't have an account? Start a free trial",
+    "signedInToast": "You're signed in."
+  },
+  "forgotPassword": {
+    "meta": {
+      "title": "Reset your password",
+      "description": "Set a new password for your company's Albiruni account."
+    },
+    "request": {
+      "title": "Forgot your password?",
+      "subtitle": "Enter your account's email and we'll send you a code to set a new password.",
+      "email": "Email",
+      "emailPlaceholder": "name@company.com",
       "submit": "Send me the code",
       "submitting": "Sending the code…"
     },
-    "verify": {
-      "title": "Enter the code",
-      "submit": "Sign in"
+    "code": {
+      "submit": "Continue",
+      "changeEmail": "Change the email"
     },
-    "or": "or",
-    "useCode": "Sign in with a code on your phone",
-    "usePassword": "Sign in with your password",
-    "noAccount": "Don't have an account? Start a free trial",
-    "signedInToast": "You're signed in."
+    "reset": {
+      "title": "Set a new password",
+      "subtitle": "Type it twice, so you're sure of it.",
+      "password": "New password",
+      "passwordHint": "{min} characters or more",
+      "confirmPassword": "Repeat the new password",
+      "submit": "Save the new password",
+      "submitting": "Saving the new password…",
+      "otherDevicesNote": "Saving it signs you out on your other devices."
+    },
+    "backToSignIn": "Back to sign in",
+    "doneToast": "Your new password is saved and you're signed in."
   },
   "trial": {
     "meta": {
@@ -3819,6 +3851,7 @@
       "submit": "Create my account and start the trial",
       "submitting": "Creating your account…",
       "privacyNote": "By creating an account, you agree to the <terms>terms and conditions</terms> and the <privacy>privacy policy</privacy>.",
+      "errorToast": "We couldn't create your account right now. Try again later, or message us on WhatsApp.",
       "haveAccount": "Have an account? Sign in"
     },
     "benefits": {

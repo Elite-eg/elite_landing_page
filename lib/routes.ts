@@ -50,6 +50,7 @@ const ROUTE_TREE = {
   agents: route("/agents"),
   community: route("/community"),
   login: route("/login"),
+  forgotPassword: route("/forgot-password"),
   /** Free trial sign-up. Open to everyone; free-trial links lead here only when signed out (`trialHref`). */
   register: route("/register"),
   /** Shown to a signed-out visitor who opened a protected route (middleware), with `?next=` (`forbiddenHref`). */
@@ -170,6 +171,9 @@ const withNext = (path: string, next?: string) =>
 
 /** The sign-in page, opening `next` (a path without its locale) once signed in. */
 export const loginHref = (next?: string): string => withNext(ROUTES.login, next);
+
+/** The password reset page, which signs the customer in too: `next` as for `loginHref`. */
+export const forgotPasswordHref = (next?: string): string => withNext(ROUTES.forgotPassword, next);
 
 /** The forbidden page, remembering the protected path the visitor asked for. */
 export const forbiddenHref = (next: string): string => withNext(ROUTES.forbidden, next);

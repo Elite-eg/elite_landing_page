@@ -131,7 +131,7 @@ elite-tech/
 ├── app/
 │   ├── globals.css                 # Design tokens as CSS custom properties
 │   ├── services/                   # ApiService.ts (+ postRequest), axiosBaseQuery.ts (RTK Query), endpoints.ts, logger.ts,
-│   │                               # auth/ and addons/ (one service per domain, mock/ until the API exists)
+│   │                               # auth/, addons/… (one service per domain, mock/ until the API exists)
 │   ├── store/index.ts              # Redux store
 │   └── [locale]/
 │       ├── layout.tsx              # Root layout: fonts, dir, metadata, SEO, Providers
@@ -219,8 +219,9 @@ Page and section names above are proposals based on the current nav. Confirm bef
 - Redux store via `configureStore`. Only keep truly global state there (UI preferences, auth if added). Local UI state stays in components.
 - All HTTP goes through the singleton `ApiService.ts` (Axios). No ad-hoc `fetch` or new Axios instances in components.
 - Interceptors inject the auth token and `lang` header. Any `localStorage` access MUST be guarded with `typeof window !== "undefined"` (SSR safety).
-- `axiosBaseQuery.ts` is the RTK Query base query (on `ApiService`). Every backend reply is an `ApiResponse` (`lib/types.ts`): its `statusCode` decides success (under 400); the backend's 408 means the session expired (the session cookie is cleared and the localized sign-in page opens).
-- Errors from the API are read with `ExtractValidationErrors.ts` (the backend's message and `errors`, or `isNetworkError`) and shown in the form, never swallowed; without a backend message the form shows its own translated text.
+- `axiosBaseQuery.ts` is the RTK Query base query (on `ApiService`); endpoints are added to `baseApi.ts`. Every backend reply is an `ApiResponse` (`lib/types.ts`): its `statusCode` (the HTTP status when missing) decides success (under 400).
+- An expired session (401, or the body's 408) is handled once for every request by `guardSession` in `ApiService.ts`: it calls the logout endpoint, clears the session cookie and localStorage, and opens the localized sign-in page. Never handle a 401 in a component.
+- Errors from the API are read with `ExtractValidationErrors.ts` (`errorCode`, `fieldErrors`, `retryAfterSeconds`, or `isNetworkError`) and shown in the form, never swallowed. The text is translated and chosen from `errorCode`, never the backend's `message`.
 - Every endpoint lives in `app/services/endpoints.ts` (`API_ENDPOINTS`). The API base URL comes from the `NEXT_PUBLIC_API_URL` env var (see `.env.example`). Never hardcode URLs.
 - Forms submit with `postRequest(endpoint, body)` (true on 2xx; refusals and network errors are logged) and show the error toast otherwise, never swallowing it. Data reads go through their domain service (`services/addons`, `services/auth`), which returns the shapes the pages use.
 
