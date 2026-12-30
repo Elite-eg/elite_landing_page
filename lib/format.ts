@@ -1,4 +1,6 @@
 import { APP_TIME_ZONE } from "./constants";
+import { countryByCode, isCountryCode } from "./countries";
+import type { AppLocale } from "./locale";
 
 /*
  * Numbers, money, dates and durations. Digits stay Latin and dates use the company time zone in both languages, so
@@ -34,9 +36,20 @@ export function formatMoney(amount: number, currency: string, locale: string): s
   return formatNumber(amount, locale, { style: "currency", currency, maximumFractionDigits: 0 });
 }
 
+/** With the currency's decimals, for invoices: 625.86 must not read 626. */
+export function formatExactMoney(amount: number, currency: string, locale: string): string {
+  return formatNumber(amount, locale, { style: "currency", currency });
+}
+
 /** "EGP" → "جنيه مصري" / "Egyptian Pound", so countries need no extra text. */
 export function currencyName(currency: string, locale: string): string {
   return new Intl.DisplayNames([intlLocale(locale)], { type: "currency" }).of(currency) ?? currency;
+}
+
+/** A two-letter country code as text; the API may send a country the site doesn't serve. */
+export function countryName(countryCode: string, locale: AppLocale): string {
+  if (isCountryCode(countryCode)) return countryByCode(countryCode).name[locale];
+  return new Intl.DisplayNames([intlLocale(locale)], { type: "region" }).of(countryCode) ?? countryCode;
 }
 
 /** An ISO date at noon UTC: the same calendar day in every time zone. */
@@ -72,10 +85,12 @@ export function formatDateTime(isoDateTime: string, locale: string, part: keyof 
   );
 }
 
-/** Today in the company time zone as "YYYY-MM-DD", comparable with ISO dates as plain strings. */
-export function todayIsoDate(): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: APP_TIME_ZONE }).format(new Date());
+/** An instant's day in the company time zone as "YYYY-MM-DD", comparable with ISO dates as plain strings. */
+export function toIsoDate(date: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: APP_TIME_ZONE }).format(date);
 }
+
+export const todayIsoDate = (): string => toIsoDate(new Date());
 
 /** 412 → "6:52". */
 export function formatDuration(seconds: number): string {

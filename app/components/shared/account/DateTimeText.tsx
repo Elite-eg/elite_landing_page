@@ -10,8 +10,8 @@ export interface DateTimeTextProps {
 }
 
 /**
- * An instant in Cairo time as a `<time>`. Render it from server components only: Node and the browser may word dates
- * slightly differently, which would break hydration.
+ * An instant in Cairo time as a `<time>`. Render it on one side only (a server component, or data loaded in the
+ * browser): Node and the browser may word dates slightly differently, which would break hydration.
  */
 export function DateTimeText({ value, part = "both", className }: DateTimeTextProps) {
   const locale = useAppLocale();

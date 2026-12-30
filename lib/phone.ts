@@ -133,6 +133,12 @@ export function caretAfterDigits(formatted: string, count: number): number {
   return formatted.length;
 }
 
+/** A number from the API, to read ("+201122999933" → "+20 11 2299 9933"); left as it is for a country the site doesn't serve. */
+export function formatInternationalPhone(phone: string): string {
+  const parts = splitInternationalNumber(phone);
+  return parts ? `${countryByCode(parts.code).dialCode} ${formatNationalNumber(parts.code, parts.national, { cut: false })}` : phone;
+}
+
 /** Number to send: dial code + national number ("11 2299 9933" → "+20 1122999933"). */
 export const internationalPhone = (code: CountryCode, nationalNumber: string) =>
   `${countryByCode(code).dialCode} ${digitsOf(nationalNumber)}`;

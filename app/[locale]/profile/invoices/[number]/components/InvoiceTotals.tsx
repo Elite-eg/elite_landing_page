@@ -1,33 +1,33 @@
 import { useTranslations } from "next-intl";
 import { AddonDetailList } from "@/app/components/shared/addons/AddonDetailList";
-import type { Invoice } from "@/lib/account";
-import { formatMoney } from "@/lib/format";
+import { formatExactMoney } from "@/lib/format";
+import type { Invoice } from "@/lib/invoices";
 import { useAppLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 
 export interface InvoiceTotalsProps {
-  invoice: Pick<Invoice, "status" | "totals" | "balanceDue">;
+  invoice: Pick<Invoice, "status" | "totals" | "currency">;
 }
 
 /** Subtotal, VAT and total, then what is settled: still due (warm), paid (green) or refunded. */
-export function InvoiceTotals({ invoice: { status, totals, balanceDue } }: InvoiceTotalsProps) {
+export function InvoiceTotals({ invoice: { status, totals, currency } }: InvoiceTotalsProps) {
   const t = useTranslations("profile.invoice.totals");
   const locale = useAppLocale();
-  const money = (amount: number) => formatMoney(amount, totals.currency, locale);
+  const money = (amount: number) => formatExactMoney(amount, currency, locale);
 
   const settlement =
-    balanceDue > 0
-      ? { label: t("balance"), value: money(balanceDue), box: "bg-warning/10" }
+    totals.balance > 0
+      ? { label: t("balance"), value: money(totals.balance), box: "bg-warning/10" }
       : status === "refunded"
         ? { label: t("refunded"), value: money(totals.total), box: "bg-surface-muted" }
-        : { label: t("paid"), value: money(totals.total), box: "bg-success/10" };
+        : { label: t("paid"), value: money(totals.paid), box: "bg-success/10" };
 
   return (
     <div className="ms-auto flex w-full max-w-sm flex-col gap-4 pt-6">
       <AddonDetailList
         items={[
-          { label: t("subtotal"), value: money(totals.price) },
-          { label: t("vat", { rate: Math.round(totals.vatRate * 100) }), value: money(totals.vat) },
+          { label: t("subtotal"), value: money(totals.subtotal) },
+          { label: t("vat", { rate: totals.vatRate }), value: money(totals.vat) },
           { label: t("total"), value: money(totals.total), emphasis: true },
         ]}
       />

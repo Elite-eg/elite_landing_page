@@ -1,48 +1,20 @@
+"use client";
+
 import { useTranslations } from "next-intl";
-import { FiCalendar, FiCreditCard, FiGlobe } from "react-icons/fi";
 import { Eyebrow } from "@/app/components/shared/Eyebrow";
 import { Reveal } from "@/app/components/shared/Reveal";
 import { RevealGroup } from "@/app/components/shared/RevealGroup";
-import { canOpenSubDomain, type AccountProfile, type InvoicesSummary, type SubDomain } from "@/lib/account";
-import { formatLongDate, formatMoney, formatNumber } from "@/lib/format";
+import { formatDateTime } from "@/lib/format";
 import { useAppLocale } from "@/lib/locale";
-import { WelcomeStat } from "./WelcomeStat";
-
-export interface WelcomeCardProps {
-  profile: AccountProfile;
-  subDomains: readonly SubDomain[];
-  summary: InvoicesSummary | null;
-}
+import { useAccount } from "../hooks/useAccount";
+import { WelcomeInvoiceStats } from "./WelcomeInvoiceStats";
+import { WelcomeSystemsStat } from "./WelcomeSystemsStat";
 
 /** The overview's bold moment: who is signed in, and the three figures that matter today. */
-export function WelcomeCard({ profile, subDomains, summary }: WelcomeCardProps) {
+export function WelcomeCard() {
   const t = useTranslations("profile.overview");
   const locale = useAppLocale();
-  const running = subDomains.filter(canOpenSubDomain).length;
-  const nextDue = summary?.nextDue;
-
-  const stats = [
-    {
-      key: "systems",
-      icon: FiGlobe,
-      label: t("stats.systems"),
-      value: t("stats.systemsValue", { running: formatNumber(running, locale), total: formatNumber(subDomains.length, locale) }),
-    },
-    {
-      key: "balance",
-      icon: FiCreditCard,
-      label: t("stats.balance"),
-      value: summary?.balanceDue ? formatMoney(summary.balanceDue, summary.currency, locale) : t("stats.nothingDue"),
-      note: summary ? t("stats.balanceNote", { count: summary.unpaidCount }) : undefined,
-    },
-    {
-      key: "nextPayment",
-      icon: FiCalendar,
-      label: t("stats.nextPayment"),
-      value: nextDue ? formatLongDate(nextDue.dueOn, locale) : t("stats.noPayment"),
-      note: nextDue ? t("stats.nextPaymentNote", { number: nextDue.number }) : undefined,
-    },
-  ];
+  const { data: profile, isError } = useAccount();
 
   return (
     <section className="relative isolate overflow-hidden rounded-3xl bg-primary-dark p-6 shadow-lift sm:p-10">
@@ -51,17 +23,26 @@ export function WelcomeCard({ profile, subDomains, summary }: WelcomeCardProps) 
       <div aria-hidden className="absolute -bottom-36 -start-24 -z-10 size-80 rounded-full bg-accent/40 blur-3xl" />
 
       <Eyebrow tone="dark">{t("eyebrow")}</Eyebrow>
-      <h1 className="mt-4 text-balance text-h2 text-white">{t("title", { name: profile.name })}</h1>
-      <p className="mt-2 text-content-dark">
-        {t("subtitle", { company: profile.companyName, date: formatLongDate(profile.customerSince, locale) })}
-      </p>
+      <h1 className="mt-4 text-balance text-h2 text-white">
+        {profile ? t("title", { name: profile.name }) : t("titleWithoutName")}
+      </h1>
+      {profile ? (
+        <p className="mt-2 text-content-dark">
+          {t("subtitle", { company: profile.companyName, date: formatDateTime(profile.createdAt, locale, "date") })}
+        </p>
+      ) : (
+        !isError && (
+          <p aria-hidden className="mt-2 flex h-[1lh] items-center">
+            <span className="h-4 w-72 max-w-full rounded-md bg-white/15 motion-safe:animate-pulse" />
+          </p>
+        )
+      )}
 
       <RevealGroup className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {stats.map(({ key, ...stat }) => (
-          <Reveal key={key} inGroup className="h-full">
-            <WelcomeStat {...stat} />
-          </Reveal>
-        ))}
+        <Reveal inGroup className="h-full">
+          <WelcomeSystemsStat />
+        </Reveal>
+        <WelcomeInvoiceStats />
       </RevealGroup>
     </section>
   );

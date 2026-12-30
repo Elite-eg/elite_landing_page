@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export interface AccountPageHeaderProps {
-  title: string;
+  title: ReactNode;
   subtitle?: ReactNode;
   /** Above the title, e.g. a back link. */
   lead?: ReactNode;

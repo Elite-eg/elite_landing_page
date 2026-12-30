@@ -1,14 +1,14 @@
 import { useTranslations } from "next-intl";
 import { FaWhatsapp } from "react-icons/fa6";
-import { FiArrowLeft } from "react-icons/fi";
 import { AccountPageHeader } from "@/app/components/shared/account/AccountPageHeader";
 import { InvoiceStatusBadge } from "@/app/components/shared/account/InvoiceStatusBadge";
 import { Button } from "@/app/components/shared/Button";
-import type { Invoice } from "@/lib/account";
 import { whatsappUrl } from "@/lib/constants";
-import { formatDateTime, formatMoney } from "@/lib/format";
+import { formatDateTime, formatExactMoney } from "@/lib/format";
+import type { Invoice } from "@/lib/invoices";
 import { useAppLocale } from "@/lib/locale";
-import { ROUTES } from "@/lib/routes";
+import { InvoiceHeading } from "./InvoiceHeading";
+import { InvoicesBackLink } from "./InvoicesBackLink";
 import { PrintInvoiceButton } from "./PrintInvoiceButton";
 
 export interface InvoicePageHeaderProps {
@@ -22,35 +22,21 @@ export interface InvoicePageHeaderProps {
 export function InvoicePageHeader({ invoice }: InvoicePageHeaderProps) {
   const t = useTranslations("profile.invoice");
   const locale = useAppLocale();
-  const { number, status, issuedAt, balanceDue, totals } = invoice;
+  const { number, status, issuedAt, currency, totals } = invoice;
   const canPay = status === "pending" || status === "overdue";
-
-  const backLink = (
-    <Button
-      href={ROUTES.account.invoices}
-      variant="ghost"
-      size="sm"
-      icon={<FiArrowLeft />}
-      iconPosition="start"
-      flipIconInRtl
-      className="-ms-4 self-start"
-    >
-      {t("back")}
-    </Button>
-  );
 
   return (
     <div className="print:hidden">
       <AccountPageHeader
-        lead={backLink}
-        title={t("title", { number })}
+        lead={<InvoicesBackLink />}
+        title={<InvoiceHeading number={number} />}
         titleAside={<InvoiceStatusBadge status={status} />}
         subtitle={t("issuedOn", { date: formatDateTime(issuedAt, locale) })}
       >
         {canPay && (
           // TODO(api): the invoice's payment link (gateway); until then a WhatsApp message naming the invoice.
           <Button
-            href={whatsappUrl(t("payMessage", { number, amount: formatMoney(balanceDue, totals.currency, locale) }))}
+            href={whatsappUrl(t("payMessage", { number, amount: formatExactMoney(totals.balance, currency, locale) }))}
             external
             variant="secondary"
             icon={<FaWhatsapp />}

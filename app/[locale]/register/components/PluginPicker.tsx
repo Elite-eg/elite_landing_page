@@ -4,11 +4,11 @@ import { useId } from "react";
 import { useTranslations } from "next-intl";
 import { CheckboxField } from "@/app/components/shared/form-handlers/CheckboxField";
 import { FieldFeedback, fieldDescribedBy } from "@/app/components/shared/form-handlers/FieldFeedback";
+import { LoadErrorNote } from "@/app/components/shared/LoadErrorNote";
 import { formatList } from "@/lib/format";
 import { useAppLocale } from "@/lib/locale";
 import { includedPlugins, type Plugin } from "@/lib/tenants";
 import { cn } from "@/lib/utils";
-import { LoadErrorNote } from "./LoadErrorNote";
 
 interface PluginPickerProps {
   /** Undefined while loading. */

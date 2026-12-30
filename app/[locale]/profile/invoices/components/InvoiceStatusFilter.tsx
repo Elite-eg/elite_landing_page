@@ -2,8 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { FilterPills } from "@/app/components/shared/FilterPills";
-import type { InvoiceFilter } from "@/lib/account";
 import { formatNumber } from "@/lib/format";
+import type { InvoiceFilter } from "@/lib/invoices";
 import { useAppLocale } from "@/lib/locale";
 
 export interface InvoiceStatusFilterProps {

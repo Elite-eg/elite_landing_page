@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Reveal } from "@/app/components/shared/Reveal";
 import { SideCard } from "@/app/components/shared/SideCard";
-import type { Invoice } from "@/lib/account";
+import type { Invoice } from "@/lib/invoices";
 import { InvoiceHelpCard } from "./InvoiceHelpCard";
 import { InvoicePaymentCard } from "./InvoicePaymentCard";
 import { InvoiceTimeline } from "./InvoiceTimeline";

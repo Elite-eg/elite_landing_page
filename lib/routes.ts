@@ -57,9 +57,9 @@ const ROUTE_TREE = {
   forbidden: route("/forbidden"),
   account: {
     profile: route("/profile", { isProtected: true }),
-    /** `?status=<InvoiceStatus>` opens the list filtered. */
+    /** `?status=<InvoiceStatus>&page=` opens the list filtered (`invoicesHref` in lib/invoices.ts). */
     invoices: route("/profile/invoices", { isProtected: true }),
-    /** One invoice: `invoicePath(number)` in lib/account.ts. */
+    /** One invoice: `invoicePath(number)` in lib/invoices.ts. */
     invoice: route("/profile/invoices/[number]", { isProtected: true }),
     /** The customer's Albiruni systems, each on its own sub-domain. */
     subDomains: route("/profile/sub-domains", { isProtected: true }),

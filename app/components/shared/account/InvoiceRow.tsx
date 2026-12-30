@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
 import { FiChevronRight, FiFileText } from "react-icons/fi";
 import { StretchedLink } from "@/app/components/shared/StretchedLink";
-import { invoicePath, type Invoice } from "@/lib/account";
-import { formatMoney } from "@/lib/format";
+import { formatExactMoney } from "@/lib/format";
+import { invoicePath, type Invoice } from "@/lib/invoices";
 import { useAppLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 import { DateTimeText } from "./DateTimeText";
@@ -21,9 +21,8 @@ export interface InvoiceRowProps {
 export function InvoiceRow({ invoice }: InvoiceRowProps) {
   const t = useTranslations("profile.invoices.columns");
   const tInvoice = useTranslations("profile.invoice");
-  const tPlans = useTranslations("albiruniPricing.plans");
   const locale = useAppLocale();
-  const { number, issuedAt, totals, status, subDomain, plan } = invoice;
+  const { number, issuedAt, totals, currency, status, system, planName } = invoice;
 
   return (
     <div
@@ -42,12 +41,12 @@ export function InvoiceRow({ invoice }: InvoiceRowProps) {
         <div className="flex min-w-0 flex-col">
           <StretchedLink
             href={invoicePath(number)}
-            className="self-start font-semibold text-body after:rounded-none focus-visible:after:ring-inset"
+            className="self-start text-caption font-semibold text-body after:rounded-none sm:text-base focus-visible:after:ring-inset"
           >
             <span dir="ltr">{number}</span>
           </StretchedLink>
           <span className="truncate text-xs text-content">
-            {tInvoice("rowDescription", { system: subDomain.name, plan: tPlans(`${plan}.name`) })}
+            {system ? tInvoice("rowDescription", { system: system.name, plan: planName[locale] }) : planName[locale]}
           </span>
         </div>
       </div>
@@ -58,9 +57,9 @@ export function InvoiceRow({ invoice }: InvoiceRowProps) {
         <DateTimeText value={issuedAt} part="time" className="text-xs text-ink-400" />
       </p>
 
-      <p className="col-start-2 row-start-1 text-end font-semibold text-body lg:col-start-3 lg:text-start">
+      <p className="col-start-2 row-start-1 text-end text-caption font-semibold text-body sm:text-base lg:col-start-3 lg:text-start">
         <span className="sr-only">{t("amount")}: </span>
-        {formatMoney(totals.total, totals.currency, locale)}
+        {formatExactMoney(totals.total, currency, locale)}
       </p>
 
       <div className="col-span-2 row-start-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 ps-[3.375rem] lg:col-span-1 lg:col-start-4 lg:row-start-1 lg:flex-col lg:items-start lg:ps-0">

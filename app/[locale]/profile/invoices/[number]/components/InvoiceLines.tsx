@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
-import type { InvoiceLine } from "@/lib/account";
-import { formatMoney, formatNumber } from "@/lib/format";
+import { formatExactMoney, formatNumber } from "@/lib/format";
+import type { InvoiceLine } from "@/lib/invoices";
 import { useAppLocale } from "@/lib/locale";
 
 export interface InvoiceLinesProps {
@@ -12,7 +12,7 @@ export interface InvoiceLinesProps {
 export function InvoiceLines({ lines, currency }: InvoiceLinesProps) {
   const t = useTranslations("profile.invoice.lines");
   const locale = useAppLocale();
-  const money = (amount: number) => formatMoney(amount, currency, locale);
+  const money = (amount: number) => formatExactMoney(amount, currency, locale);
 
   return (
     <table className="w-full text-caption">
@@ -34,10 +34,10 @@ export function InvoiceLines({ lines, currency }: InvoiceLinesProps) {
         </tr>
       </thead>
       <tbody>
-        {lines.map((line) => (
-          <tr key={line.description} className="border-b border-edge/60 align-top">
+        {lines.map((line, index) => (
+          <tr key={index} className="border-b border-edge/60 align-top">
             <td className="py-4 pe-4 text-body">
-              <span className="font-medium">{line.description}</span>
+              <span className="font-medium">{line.description[locale]}</span>
               <span className="mt-0.5 block text-xs text-content sm:hidden">
                 {t("quantityValue", { quantity: formatNumber(line.quantity, locale), price: money(line.unitPrice) })}
               </span>

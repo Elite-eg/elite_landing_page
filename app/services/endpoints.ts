@@ -15,6 +15,8 @@ export const API_ENDPOINTS = {
     resetPassword: `${PORTAL}/auth/reset-password`,
     logout: `${PORTAL}/auth/logout`,
   },
+  /** The signed-in customer's profile. */
+  me: `${PORTAL}/me`,
   sectors: `${PORTAL}/sectors`,
   subdomainCheck: `${PORTAL}/subdomains/check`,
   plugins: `${PORTAL}/plugins`,
@@ -25,6 +27,11 @@ export const API_ENDPOINTS = {
     status: (id: string) => `${PORTAL}/tenants/${encodeURIComponent(id)}/status`,
     open: (id: string) => `${PORTAL}/tenants/${encodeURIComponent(id)}/open`,
   },
+  /** The signed-in customer's invoices (need the session). */
+  invoices: {
+    list: `${PORTAL}/invoices`,
+    details: (invoiceNumber: string) => `${PORTAL}/invoices/${encodeURIComponent(invoiceNumber)}`,
+  },
   addons: {
     /** Store list: search, filters and page as query params. */
     list: "/addons",
@@ -33,13 +40,6 @@ export const API_ENDPOINTS = {
     purchases: "/addons/purchases",
     purchase: (orderNumber: string) => `/addons/purchases/${encodeURIComponent(orderNumber)}`,
     download: (orderNumber: string) => `/addons/purchases/${encodeURIComponent(orderNumber)}/download`,
-  },
-  /** The signed-in customer's account pages (need the session). */
-  account: {
-    profile: "/account",
-    subDomains: "/account/sub-domains",
-    invoices: "/account/invoices",
-    invoice: (invoiceNumber: string) => `/account/invoices/${encodeURIComponent(invoiceNumber)}`,
   },
   /** Albiruni subscription checkout (needs the session). */
   subscriptions: {

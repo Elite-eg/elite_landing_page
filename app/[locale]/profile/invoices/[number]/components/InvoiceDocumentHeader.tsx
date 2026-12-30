@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
 import { InvoiceStatusBadge } from "@/app/components/shared/account/InvoiceStatusBadge";
 import { Logo } from "@/app/components/shared/Logo";
-import type { Invoice } from "@/lib/account";
 import { COMPANY_INFO } from "@/lib/constants";
+import type { Invoice } from "@/lib/invoices";
 import { useAppLocale } from "@/lib/locale";
 
 export interface InvoiceDocumentHeaderProps {
