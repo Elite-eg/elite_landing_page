@@ -9,8 +9,8 @@ export interface ResendCodeRowProps {
   /** When a new code can be asked for (epoch ms): the resend button replaces the countdown. */
   resendAt: number;
   onResend: () => void;
-  /** Already-translated label of the way back to the details ("Change the number"). */
-  changeLabel: string;
+  /** Already-translated label of the way back to the details ("Change the email"). No link without it. */
+  changeLabel?: string;
   onChangeDetails: () => void;
   disabled?: boolean;
   className?: string;
@@ -37,9 +37,11 @@ export function ResendCodeRow({
           {t("resend")}
         </button>
       )}
-      <button type="button" onClick={onChangeDetails} disabled={disabled} className={AUTH_LINK_CLASSES}>
-        {changeLabel}
-      </button>
+      {changeLabel && (
+        <button type="button" onClick={onChangeDetails} disabled={disabled} className={AUTH_LINK_CLASSES}>
+          {changeLabel}
+        </button>
+      )}
     </div>
   );
 }

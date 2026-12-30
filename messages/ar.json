@@ -3849,10 +3849,11 @@
       "emailPlaceholder": "name@company.com",
       "emailHint": "سنرسل رمز التأكيد إلى هذا البريد.",
       "password": "كلمة المرور",
+      "passwordPlaceholder": "اختر كلمة مرور قوية",
       "passwordHint": "{min} أحرف على الأقل. ستسجّل الدخول بها لاحقاً.",
       "subdomain": {
         "label": "عنوان النظام (اختياري)",
-        "placeholder": "nile-trading",
+        "placeholder": "⁧مثال: ⁦al-nour⁩⁩",
         "hints": {
           "empty": "يفتح فريقك النظام من هذا العنوان. اتركه فارغاً لنختار لك عنواناً.",
           "checking": "جارٍ التحقق من العنوان…",
@@ -3885,8 +3886,7 @@
       "note": "بعد التجربة اختر باقتك، أو يتوقف الحساب تلقائياً دون أي رسوم."
     },
     "verify": {
-      "submit": "تأكيد",
-      "change": "عدّل بياناتك"
+      "submit": "تأكيد"
     },
     "plugins": {
       "title": "اختر ما يشمله نظامك",
@@ -3922,7 +3922,8 @@
       "taskStates": {
         "done": "تم",
         "running": "قيد التنفيذ",
-        "waiting": "في الانتظار"
+        "waiting": "في الانتظار",
+        "failed": "تعذّرت"
       },
       "open": "افتح نظامك",
       "opening": "جارٍ فتح نظامك…",

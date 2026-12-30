@@ -3849,10 +3849,11 @@
       "emailPlaceholder": "name@company.com",
       "emailHint": "We'll send your confirmation code to this email.",
       "password": "Password",
+      "passwordPlaceholder": "Choose a strong password",
       "passwordHint": "At least {min} characters. You'll sign in with it later.",
       "subdomain": {
         "label": "System address (optional)",
-        "placeholder": "nile-trading",
+        "placeholder": "e.g. al-nour",
         "hints": {
           "empty": "Your team opens the system at this address. Leave it empty and we'll choose one for you.",
           "checking": "Checking this address…",
@@ -3885,8 +3886,7 @@
       "note": "After the trial, choose your plan, or the account stops on its own with no charge."
     },
     "verify": {
-      "submit": "Confirm",
-      "change": "Change your details"
+      "submit": "Confirm"
     },
     "plugins": {
       "title": "Choose what your system includes",
@@ -3922,7 +3922,8 @@
       "taskStates": {
         "done": "done",
         "running": "in progress",
-        "waiting": "waiting"
+        "waiting": "waiting",
+        "failed": "failed"
       },
       "open": "Open your system",
       "opening": "Opening your system…",

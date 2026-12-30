@@ -107,7 +107,7 @@ export function TrialSignupForm({ defaultValues, followVisitorCountry, refusal, 
       <InputField label={t("name")} placeholder={t("namePlaceholder")} autoComplete="name" error={errorText(errors.name?.message)} {...field} {...register("name")} />
       <InputField as="phone" label={t("phone")} className="sm:col-span-2" {...phone.fieldProps} {...field} />
       <InputField type="email" dir="ltr" inputClassName="rtl:text-end" label={t("email")} placeholder={t("emailPlaceholder")} autoComplete="email" error={errorText(errors.email?.message)} hint={t("emailHint")} className="sm:col-span-2" {...field} {...register("email")} />
-      <InputField type="password" dir="ltr" inputClassName="rtl:text-end" label={t("password")} autoComplete="new-password" error={errorText(errors.password?.message)} hint={t("passwordHint", { min: PASSWORD_LENGTH.min })} className="sm:col-span-2" {...field} {...register("password")} />
+      <InputField type="password" dir="ltr" inputClassName="rtl:text-end" label={t("password")} placeholder={t("passwordPlaceholder")} autoComplete="new-password" error={errorText(errors.password?.message)} hint={t("passwordHint", { min: PASSWORD_LENGTH.min })} className="sm:col-span-2" {...field} {...register("password")} />
       <SubdomainField
         registration={register("subdomain")}
         check={subdomain}

@@ -109,7 +109,6 @@ export function TrialFlow() {
             <SentCodeForm
               sent={sent}
               submitLabel={t("verify.submit")}
-              changeLabel={t("verify.change")}
               onSubmit={(code) => confirmCode(sent.id, code)}
               onResent={setSent}
               onStartOver={() => goTo("account")}

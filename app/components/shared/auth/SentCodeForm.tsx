@@ -18,8 +18,8 @@ export interface SentCodeFormProps {
   sent: SentCode;
   /** Already-translated submit label ("Sign in", "Continue"). */
   submitLabel: string;
-  /** Already-translated label of the way back ("Change the email"). */
-  changeLabel: string;
+  /** Already-translated label of the way back ("Change the email"). No link without it. */
+  changeLabel?: string;
   /** Typed before (back from a later step). */
   defaultCode?: string;
   /** Why `defaultCode` was refused later: a key in the "validation" namespace. */

@@ -1,22 +1,20 @@
 import { useTranslations } from "next-intl";
-import type { SetupStep } from "@/lib/tenants";
 import { cn } from "@/lib/utils";
+import type { SetupTask } from "../hooks/useTenantSetup";
 import { SetupTaskItem } from "./SetupTaskItem";
 
 interface SetupTaskListProps {
-  steps: readonly SetupStep[];
-  /** Everything is done, whatever the last answer said of each step. */
-  isReady: boolean;
+  tasks: readonly SetupTask[];
   className?: string;
 }
 
-export function SetupTaskList({ steps, isReady, className }: SetupTaskListProps) {
+export function SetupTaskList({ tasks, className }: SetupTaskListProps) {
   const t = useTranslations("trial.setup.tasks");
 
   return (
-    <ul className={cn("flex flex-col gap-3", className)}>
-      {steps.map(({ key, state }) => (
-        <SetupTaskItem key={key} state={isReady ? "done" : state} label={t(key)} />
+    <ul className={cn("flex flex-col gap-1", className)}>
+      {tasks.map(({ key, state }, index) => (
+        <SetupTaskItem key={key} state={state} label={t(key)} hasNext={index < tasks.length - 1} />
       ))}
     </ul>
   );
