@@ -223,7 +223,7 @@ Page and section names above are proposals based on the current nav. Confirm bef
 - An expired session (401, or the body's 408) is handled once for every request by `guardSession` in `ApiService.ts`: it calls the logout endpoint, clears the session cookie and localStorage, and opens the localized sign-in page. Never handle a 401 in a component.
 - Errors from the API are read with `ExtractValidationErrors.ts` (`errorCode`, `fieldErrors`, `retryAfterSeconds`, or `isNetworkError`) and shown in the form, never swallowed. The text is translated and chosen from `errorCode`, never the backend's `message`.
 - Every endpoint lives in `app/services/endpoints.ts` (`API_ENDPOINTS`). The API base URL comes from the `NEXT_PUBLIC_API_URL` env var (see `.env.example`). Never hardcode URLs.
-- Forms submit with `postRequest(endpoint, body)` (true on 2xx; refusals and network errors are logged) and show the error toast otherwise, never swallowing it. Data reads go through their domain service (`services/addons`, `services/auth`, `services/tenants`), which returns the shapes the pages use.
+- Forms submit with `postRequest(endpoint, body)` (true on 2xx; refusals and network errors are logged) and show the error toast otherwise, never swallowing it. Data reads go through their domain service (`services/addons`, `services/auth`, `services/account`, `services/tenants`, `services/invoices`), which returns the shapes the pages use.
 
 ### 5.7 Forms
 - React Hook Form + Zod schema + `@hookform/resolvers/zod`. The schema is the single source of validation.

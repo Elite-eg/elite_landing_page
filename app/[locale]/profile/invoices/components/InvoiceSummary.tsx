@@ -2,8 +2,8 @@ import { useTranslations } from "next-intl";
 import { FiCalendar, FiCheckCircle, FiCreditCard } from "react-icons/fi";
 import { Reveal } from "@/app/components/shared/Reveal";
 import { RevealGroup } from "@/app/components/shared/RevealGroup";
-import type { InvoicesSummary } from "@/lib/account";
-import { formatLongDate, formatMoney } from "@/lib/format";
+import { formatDateTime, formatExactMoney } from "@/lib/format";
+import type { InvoicesSummary } from "@/lib/invoices";
 import { useAppLocale } from "@/lib/locale";
 import { InvoiceSummaryTile, type InvoiceSummaryTileProps } from "./InvoiceSummaryTile";
 
@@ -11,20 +11,20 @@ export interface InvoiceSummaryProps {
   summary: InvoicesSummary;
 }
 
-/** Balance due, the next due date and what was paid this year. */
+/** Balance due, the next due date and what was paid this year, over all the invoices (not the filtered ones). */
 export function InvoiceSummary({ summary }: InvoiceSummaryProps) {
   const t = useTranslations("profile.invoices.summary");
   const locale = useAppLocale();
-  const { currency, balanceDue, unpaidCount, nextDue, year, paidThisYear, paidThisYearCount } = summary;
-  const money = (amount: number) => formatMoney(amount, currency, locale);
+  const { currency, balance, unpaidCount, nextDue, paidThisYear } = summary;
+  const money = (amount: number) => formatExactMoney(amount, currency, locale);
 
   const tiles: (InvoiceSummaryTileProps & { key: string })[] = [
     {
       key: "balance",
       icon: FiCreditCard,
-      tone: balanceDue > 0 ? "warning" : "success",
+      tone: balance > 0 ? "warning" : "success",
       label: t("balance"),
-      value: money(balanceDue),
+      value: money(balance),
       note: t("balanceNote", { count: unpaidCount }),
     },
     {
@@ -32,16 +32,16 @@ export function InvoiceSummary({ summary }: InvoiceSummaryProps) {
       icon: FiCalendar,
       tone: "primary",
       label: t("nextDue"),
-      value: nextDue ? formatLongDate(nextDue.dueOn, locale) : t("noNextDue"),
-      note: nextDue ? t("nextDueNote", { number: nextDue.number, amount: money(nextDue.balanceDue) }) : undefined,
+      value: nextDue ? formatDateTime(nextDue.dueAt, locale, "date") : t("noNextDue"),
+      note: nextDue ? t("nextDueNote", { number: nextDue.number, amount: money(nextDue.amount) }) : undefined,
     },
     {
       key: "paid",
       icon: FiCheckCircle,
       tone: "success",
-      label: t("paid", { year: String(year) }),
-      value: money(paidThisYear),
-      note: t("paidNote", { count: paidThisYearCount }),
+      label: t("paid", { year: String(paidThisYear.year) }),
+      value: money(paidThisYear.amount),
+      note: t("paidNote", { count: paidThisYear.count }),
     },
   ];
 

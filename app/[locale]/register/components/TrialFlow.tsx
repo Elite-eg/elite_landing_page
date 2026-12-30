@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { CgSpinner } from "react-icons/cg";
 import { SentCodeForm } from "@/app/components/shared/auth/SentCodeForm";
 import { FormCard } from "@/app/components/shared/form-handlers/FormCard";
+import { LoadErrorNote } from "@/app/components/shared/LoadErrorNote";
 import { Stepper } from "@/app/components/shared/Stepper";
 import { useVerifyOtpMutation } from "@/app/services/auth/authApi";
 import { saveSession } from "@/app/services/auth/authSession";
@@ -18,7 +19,6 @@ import { TRIAL_STEPS, type TrialStep } from "../data/trialData";
 import { SIGNUP_REFUSALS, emptyTrialSignupValues, type SignupRefusal, type TrialSignupValues } from "../data/trialSignupSchema";
 import { useTrialResume, type TrialPosition } from "../hooks/useTrialResume";
 import { AccountStep } from "./AccountStep";
-import { LoadErrorNote } from "./LoadErrorNote";
 import { PluginsStep } from "./PluginsStep";
 import { SetupStep } from "./SetupStep";
 

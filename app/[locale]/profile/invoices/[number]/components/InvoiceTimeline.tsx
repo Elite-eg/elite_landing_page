@@ -2,8 +2,8 @@ import { useTranslations } from "next-intl";
 import type { IconType } from "react-icons";
 import { FiAlertTriangle, FiBell, FiCheck, FiClock, FiFileText, FiRotateCcw, FiUpload } from "react-icons/fi";
 import { DateTimeText } from "@/app/components/shared/account/DateTimeText";
-import type { Invoice, InvoiceEventType } from "@/lib/account";
-import { formatLongDate } from "@/lib/format";
+import { formatDateTime } from "@/lib/format";
+import type { Invoice, InvoiceEventType } from "@/lib/invoices";
 import { useAppLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 import { InvoiceTimelineList } from "./InvoiceTimelineList";
@@ -19,15 +19,15 @@ const EVENT_STYLES: Record<InvoiceEventType, { icon: IconType; tone: TimelineTon
 };
 
 export interface InvoiceTimelineProps {
-  invoice: Pick<Invoice, "status" | "history" | "dueOn">;
+  invoice: Pick<Invoice, "status" | "history" | "dueAt">;
 }
 
 /** Every status change with its date and time, oldest first, then what the invoice waits for (pending, in review). */
-export function InvoiceTimeline({ invoice: { status, history, dueOn } }: InvoiceTimelineProps) {
+export function InvoiceTimeline({ invoice: { status, history, dueAt } }: InvoiceTimelineProps) {
   const t = useTranslations("profile.invoice.history");
   const locale = useAppLocale();
   const upcoming =
-    status === "pending" ? t("upcoming.pending", { date: formatLongDate(dueOn, locale) }) : status === "review" ? t("upcoming.review") : null;
+    status === "pending" ? t("upcoming.pending", { date: formatDateTime(dueAt, locale, "date") }) : status === "review" ? t("upcoming.review") : null;
   const currentIndex = history.length - 1;
 
   return (

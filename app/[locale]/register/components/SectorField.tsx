@@ -3,9 +3,9 @@
 import { useTranslations } from "next-intl";
 import { ChoiceChips } from "@/app/components/shared/form-handlers/ChoiceChips";
 import { FIELD_LABEL_CLASSES } from "@/app/components/shared/form-handlers/fieldStyles";
+import { LoadErrorNote } from "@/app/components/shared/LoadErrorNote";
 import { useGetSectorsQuery } from "@/app/services/sectors/sectorsApi";
 import { useAppLocale } from "@/lib/locale";
-import { LoadErrorNote } from "./LoadErrorNote";
 
 interface SectorFieldProps {
   /** The sector's English name: the API takes names, in either language. */

@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useOpenSystem } from "@/app/components/shared/account/useOpenSystem";
 import { Button } from "@/app/components/shared/Button";
 import { FormCard } from "@/app/components/shared/form-handlers/FormCard";
+import { useRouter } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/routes";
-import { useOpenSystem } from "../hooks/useOpenSystem";
 import { useTenantSetup } from "../hooks/useTenantSetup";
 import { SetupStage } from "./SetupStage";
 import { SetupTaskList } from "./SetupTaskList";
@@ -20,16 +21,24 @@ interface SetupStepProps {
 export function SetupStep({ tenantId, onRetry }: SetupStepProps) {
   const t = useTranslations("trial.setup");
   const { phase, tasks } = useTenantSetup(tenantId);
-  const { open, isOpening, isBlocked } = useOpenSystem(tenantId);
+  const router = useRouter();
+  const { open, isOpening } = useOpenSystem(tenantId);
+  const [isBlocked, setIsBlocked] = useState(false);
   const isReady = phase === "ready";
+
+  const openSystem = async () => {
+    const result = await open();
+    setIsBlocked(result === "blocked");
+    if (result === "opened") router.replace(ROUTES.account.profile);
+  };
 
   // Tried once without a click; the button is there for the browsers that block it.
   const hasTriedToOpen = useRef(false);
   useEffect(() => {
     if (!isReady || hasTriedToOpen.current) return;
     hasTriedToOpen.current = true;
-    void open();
-  }, [isReady, open]);
+    void openSystem();
+  });
 
   return (
     <FormCard className="mx-auto max-w-[35rem] overflow-hidden p-0 sm:p-0">
@@ -56,7 +65,7 @@ export function SetupStep({ tenantId, onRetry }: SetupStepProps) {
               fullWidth
               disabled={!isReady}
               isLoading={isOpening}
-              onClick={open}
+              onClick={openSystem}
             >
               {isOpening ? t("opening") : t("open")}
             </Button>

@@ -1,60 +1,69 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { InvoiceListCard } from "@/app/components/shared/account/InvoiceListCard";
-import { INVOICE_STATUSES, INVOICE_STATUS_QUERY_KEY, type InvoiceFilter, type InvoiceStatus } from "@/lib/account";
+import { Pagination } from "@/app/components/shared/pagination/Pagination";
+import {
+  INVOICES_PAGE_SIZE,
+  INVOICE_STATUSES,
+  invoicesHref,
+  pageOfInvoices,
+  parseInvoicesQuery,
+  type Invoice,
+  type InvoiceFilter,
+  type InvoicesQuery,
+} from "@/lib/invoices";
 import { InvoiceListBody } from "./InvoiceListBody";
 import { InvoiceStatusFilter } from "./InvoiceStatusFilter";
 
-export interface InvoiceBrowserItem {
-  number: string;
-  status: InvoiceStatus;
-  /** The invoice's `InvoiceRow`, rendered on the server (its dates are formatted there). */
-  row: ReactNode;
-}
+const INVOICE_LIST_ID = "invoice-list";
 
 export interface InvoiceBrowserProps {
-  items: readonly InvoiceBrowserItem[];
-  /** From `?status=`. */
-  initialFilter: InvoiceFilter;
+  invoices: readonly Invoice[];
 }
 
-function countByFilter(items: readonly InvoiceBrowserItem[]): Record<InvoiceFilter, number> {
-  const counts = Object.fromEntries(["all", ...INVOICE_STATUSES].map((filter) => [filter, 0])) as Record<InvoiceFilter, number>;
-  for (const { status } of items) counts[status] += 1;
-  counts.all = items.length;
-  return counts;
+/** Changes the URL's query in place, without asking the server for the page again. */
+function replaceQuery(query: InvoicesQuery) {
+  const { search } = new URL(invoicesHref(query), window.location.origin);
+  window.history.replaceState(null, "", `${window.location.pathname}${search}`);
 }
 
-/** Filters the invoices in place; the chosen status is kept in the URL (`?status=`) without reloading the page. */
-export function InvoiceBrowser({ items, initialFilter }: InvoiceBrowserProps) {
+/** The invoices by status and page. Both live in the URL (`?status=&page=`), so a reload or a way back keeps them. */
+export function InvoiceBrowser({ invoices: all }: InvoiceBrowserProps) {
   const t = useTranslations("profile.invoices");
-  const counts = countByFilter(items);
-  const options: InvoiceFilter[] = ["all", ...INVOICE_STATUSES.filter((status) => counts[status] > 0)];
-  const [filter, setFilter] = useState<InvoiceFilter>(options.includes(initialFilter) ? initialFilter : "all");
-  const shown = filter === "all" ? items : items.filter((item) => item.status === filter);
-
-  const changeFilter = (next: InvoiceFilter) => {
-    setFilter(next);
-    const url = new URL(window.location.href);
-    if (next === "all") url.searchParams.delete(INVOICE_STATUS_QUERY_KEY);
-    else url.searchParams.set(INVOICE_STATUS_QUERY_KEY, next);
-    window.history.replaceState(null, "", url);
-  };
+  const { status, page, pageCount, total, counts, invoices } = pageOfInvoices(all, parseInvoicesQuery(useSearchParams()));
+  const options: InvoiceFilter[] = ["all", ...INVOICE_STATUSES.filter((option) => counts[option] > 0)];
 
   return (
-    <InvoiceListCard
-      toolbar={
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <InvoiceStatusFilter options={options} counts={counts} value={filter} onChange={changeFilter} />
-          <p aria-live="polite" className="shrink-0 text-caption text-content">
-            {t("count", { count: shown.length })}
-          </p>
-        </div>
-      }
-    >
-      <InvoiceListBody filterKey={filter} rows={shown.map(({ number, row }) => ({ key: number, row }))} />
-    </InvoiceListCard>
+    <div id={INVOICE_LIST_ID} className="flex flex-col gap-6">
+      <InvoiceListCard
+        toolbar={
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <InvoiceStatusFilter
+              options={options}
+              counts={counts}
+              value={status}
+              onChange={(next) => replaceQuery({ status: next, page: 1 })}
+            />
+            <p aria-live="polite" className="shrink-0 text-caption text-content">
+              {t("count", { count: total })}
+            </p>
+          </div>
+        }
+      >
+        <InvoiceListBody listKey={`${status}-${page}`} invoices={invoices} />
+      </InvoiceListCard>
+      <Pagination
+        page={page}
+        pageCount={pageCount}
+        getHref={(target) => invoicesHref({ status, page: target })}
+        onPageChange={(target) => replaceQuery({ status, page: target })}
+        scrollTargetId={INVOICE_LIST_ID}
+        total={total}
+        pageSize={INVOICES_PAGE_SIZE}
+        label={t("pages")}
+      />
+    </div>
   );
 }

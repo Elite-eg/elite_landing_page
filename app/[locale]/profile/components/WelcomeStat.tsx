@@ -3,7 +3,8 @@ import type { IconType } from "react-icons";
 export interface WelcomeStatProps {
   icon: IconType;
   label: string;
-  value: string;
+  /** Undefined while loading. */
+  value: string | undefined;
   note?: string;
 }
 
@@ -16,7 +17,11 @@ export function WelcomeStat({ icon: Icon, label, value, note }: WelcomeStatProps
       </span>
       <div className="flex min-w-0 flex-col">
         <span className="text-caption text-content-dark">{label}</span>
-        <span className="font-heading text-xl font-semibold text-white">{value}</span>
+        {value === undefined ? (
+          <span aria-hidden className="my-1 h-5 w-28 rounded-md bg-white/15 motion-safe:animate-pulse" />
+        ) : (
+          <span className="font-heading text-xl font-semibold text-white">{value}</span>
+        )}
         {note && <span className="text-xs text-navy-300">{note}</span>}
       </div>
     </div>

@@ -14,7 +14,8 @@ export type ApiErrorCode =
   | "SUBDOMAIN_NOT_AVAILABLE"
   | "TRIAL_ALREADY_USED"
   | "TENANT_NOT_FOUND"
-  | "TENANT_NOT_AVAILABLE";
+  | "TENANT_NOT_AVAILABLE"
+  | "INVOICE_NOT_FOUND";
 
 export interface ApiErrorMeta {
   error_code?: ApiErrorCode;

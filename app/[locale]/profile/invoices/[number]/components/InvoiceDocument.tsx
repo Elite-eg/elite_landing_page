@@ -1,5 +1,5 @@
 import { useId } from "react";
-import type { Invoice } from "@/lib/account";
+import type { Invoice } from "@/lib/invoices";
 import { InvoiceDocumentHeader } from "./InvoiceDocumentHeader";
 import { InvoiceLines } from "./InvoiceLines";
 import { InvoiceParties } from "./InvoiceParties";
@@ -23,7 +23,7 @@ export function InvoiceDocument({ invoice }: InvoiceDocumentProps) {
     >
       <InvoiceDocumentHeader invoice={invoice} titleId={titleId} />
       <InvoiceParties invoice={invoice} />
-      <InvoiceLines lines={invoice.lines} currency={invoice.totals.currency} />
+      <InvoiceLines lines={invoice.lines} currency={invoice.currency} />
       <InvoiceTotals invoice={invoice} />
     </article>
   );

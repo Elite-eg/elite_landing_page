@@ -6,7 +6,9 @@ const TONES: Record<SubDomainStatus, StatusTone> = {
   active: "success",
   trial: "primary",
   provisioning: "warning",
+  trial_expired: "neutral",
   suspended: "danger",
+  failed: "danger",
 };
 
 export interface SubDomainStatusBadgeProps {

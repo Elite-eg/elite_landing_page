@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { StatusBadge, type StatusTone } from "@/app/components/shared/StatusBadge";
-import type { InvoiceStatus } from "@/lib/account";
+import type { InvoiceStatus } from "@/lib/invoices";
 
 const TONES: Record<InvoiceStatus, StatusTone> = {
   pending: "warning",

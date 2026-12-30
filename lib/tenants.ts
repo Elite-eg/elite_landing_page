@@ -6,7 +6,20 @@ export type TenantStatus = "provisioning" | "trial" | "active" | "trial_expired"
 
 export interface Tenant {
   id: string;
+  name: string;
   status: TenantStatus;
+  /** Whether `openTenant` gives a link now. */
+  canOpen: boolean;
+  /** "nile-trading.osaki.app" and its link; null until the system is ready. */
+  domain: string | null;
+  url: string | null;
+  /** Plugin ids, the ones the server added included. */
+  plugins: string[];
+  /** Null until the system is ready. */
+  maxUsers: number | null;
+  /** ISO date-times. Null while it is set up, and for a system that isn't on a trial. */
+  trialEndsAt: string | null;
+  createdAt: string;
 }
 
 export interface Plugin {

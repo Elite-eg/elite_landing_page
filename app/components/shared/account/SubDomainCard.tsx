@@ -3,7 +3,7 @@ import { CARD_HOVER_CLASSES } from "@/app/components/shared/cardStyles";
 import type { SubDomain } from "@/lib/account";
 import { cn } from "@/lib/utils";
 import { SubDomainActions } from "./SubDomainActions";
-import { SubDomainActivity } from "./SubDomainActivity";
+import { SubDomainCreated } from "./SubDomainCreated";
 import { SubDomainHost } from "./SubDomainHost";
 import { SubDomainStats } from "./SubDomainStats";
 import { SubDomainStatusBadge } from "./SubDomainStatusBadge";
@@ -15,7 +15,7 @@ export interface SubDomainCardProps {
   titleAs?: "h2" | "h3";
 }
 
-/** One Albiruni system (teal: the Albiruni identity): address, status, plan and seats, and the way in. */
+/** One Albiruni system (teal: the Albiruni identity): address, status, plan and limits, and the way in. */
 export function SubDomainCard({ subDomain, titleAs: Title = "h2" }: SubDomainCardProps) {
   const titleId = `sub-domain-${subDomain.id}`;
 
@@ -43,7 +43,7 @@ export function SubDomainCard({ subDomain, titleAs: Title = "h2" }: SubDomainCar
       <SubDomainStatusNote subDomain={subDomain} />
 
       <footer className="mt-auto flex flex-col gap-3.5 border-t border-edge pt-4">
-        <SubDomainActivity subDomain={subDomain} />
+        <SubDomainCreated createdAt={subDomain.createdAt} />
         <SubDomainActions subDomain={subDomain} titleId={titleId} />
       </footer>
     </article>

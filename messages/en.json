@@ -753,6 +753,13 @@
     "pageOf": "Page {page} of {count}",
     "range": "Showing {from}–{to} of {total}"
   },
+  "loadErrorNote": {
+    "retry": "Try again"
+  },
+  "openSystem": {
+    "unavailableToast": "This system can't be opened right now. Try again in a moment.",
+    "blockedToast": "Your browser blocked the new tab. Allow pop-ups for this site and try again."
+  },
   "appLinks": {
     "website": {
       "label": "View {name}"
@@ -3928,8 +3935,7 @@
       "open": "Open your system",
       "opening": "Opening your system…",
       "dashboard": "Go to your account",
-      "retry": "Try again",
-      "unavailableToast": "This system can't be opened right now. Try again in a moment."
+      "retry": "Try again"
     }
   },
   "profile": {
@@ -3944,6 +3950,8 @@
       },
       "title": "Invoices",
       "subtitle": "Every invoice for your Albiruni systems, with its status and when it last changed.",
+      "loading": "Loading your invoices…",
+      "loadError": "We couldn't load your invoices. Check your connection and try again.",
       "summary": {
         "balance": "Balance due",
         "balanceNote": "{count, plural, =0 {All invoices are paid} one {# invoice to pay} other {# invoices to pay}}",
@@ -3958,6 +3966,7 @@
         "all": "All"
       },
       "count": "{count, plural, =0 {No invoices} one {# invoice} other {# invoices}}",
+      "pages": "Invoice pages",
       "columns": {
         "invoice": "Invoice",
         "issued": "Issued",
@@ -3976,9 +3985,12 @@
       },
       "title": "Your Albiruni systems",
       "subtitle": "Each system runs on its own sub-domain. Open one to start working, or copy its link for your team.",
+      "loading": "Loading your systems…",
+      "loadError": "We couldn't load your systems. Check your connection and try again.",
       "empty": {
         "title": "No systems yet",
-        "text": "Your Albiruni systems appear here once your free trial or subscription starts."
+        "text": "Your Albiruni systems appear here once your free trial or subscription starts.",
+        "action": "Start your free trial"
       },
       "help": {
         "title": "Need a system for another branch?",
@@ -3993,6 +4005,7 @@
     "overview": {
       "eyebrow": "My account",
       "title": "Welcome back, {name}",
+      "titleWithoutName": "Welcome back",
       "subtitle": "{company} · Customer since {date}",
       "stats": {
         "systems": "Systems running",
@@ -4002,11 +4015,13 @@
         "balanceNote": "{count, plural, =0 {All invoices are paid} one {# invoice to pay} other {# invoices to pay}}",
         "nextPayment": "Next payment",
         "nextPaymentNote": "Invoice {number}",
-        "noPayment": "None scheduled"
+        "noPayment": "None scheduled",
+        "unavailable": "Couldn't load"
       },
       "systems": {
         "title": "Your systems",
-        "viewAll": "All sub-domains ({count})"
+        "viewAll": "All sub-domains",
+        "viewAllCount": "All sub-domains ({count})"
       },
       "invoices": {
         "title": "Recent invoices",
@@ -4017,7 +4032,9 @@
         "email": "Email",
         "phone": "Mobile number",
         "country": "Country",
-        "customerSince": "Customer since"
+        "customerSince": "Customer since",
+        "loading": "Loading your account details…",
+        "loadError": "We couldn't load your account details. Check your connection and try again."
       }
     },
     "subDomain": {
@@ -4025,25 +4042,32 @@
         "active": "Active",
         "trial": "Free trial",
         "provisioning": "Setting up",
-        "suspended": "Suspended"
+        "trial_expired": "Trial ended",
+        "suspended": "Suspended",
+        "failed": "Setup failed"
       },
       "plan": "Plan",
       "billing": "{billing, select, yearly {Yearly} other {Monthly}}",
       "apps": "Apps",
       "users": "Users",
-      "usersValue": "{used} / {limit}",
-      "usersMeter": "Users: {used} of {limit}",
+      "usersValue": "Up to {limit}",
       "note": {
-        "active": "Renews on {date}",
+        "active": "Paid until {date}",
+        "activeEnded": "The paid period ended on {date}",
         "trial": "{days, plural, =0 {Your free trial ends today ({date})} one {# day left in your free trial, until {date}} other {# days left in your free trial, until {date}}}",
-        "provisioning": "We started setting it up on {date}. We'll message you once it's ready.",
-        "suspended": "Suspended on {date} because invoice {number} is overdue."
+        "provisioning": "We're setting it up now. It opens from here once it's ready.",
+        "trial_expired": "Your free trial has ended. Message us to subscribe and open it again.",
+        "suspended": "This system is suspended. Message us to get it running again.",
+        "failedRetry": "We couldn't set it up. This attempt doesn't count against your free trial.",
+        "failed": "We couldn't set it up. Message us and we'll sort it out."
       },
-      "lastActive": "Last activity on {date}",
       "created": "Created on {date}",
       "open": "Open system",
       "newTab": "(opens in a new tab)",
       "viewInvoice": "View invoice",
+      "retrySetup": "Try again",
+      "contact": "Contact us",
+      "contactMessage": "Hello, I need help with my Albiruni system \"{name}\".",
       "copy": "Copy the link to {name}",
       "copied": "Link copied",
       "copyError": "We couldn't copy the link. Select the address and copy it instead."
@@ -4057,10 +4081,17 @@
         "refunded": "Refunded"
       },
       "statusLine": "{status, select, paid {Paid on {date}} review {Receipt sent on {date}} refunded {Refunded on {date}} overdue {Was due on {date}} other {Due on {date}}}",
-      "rowDescription": "{system} · {plan} plan",
+      "rowDescription": "{system} · {plan}",
       "back": "All invoices",
       "title": "Invoice {number}",
-      "metaDescription": "Invoice for {system}: items, VAT, status history and payment.",
+      "heading": "Invoice <nowrap>{number}</nowrap>",
+      "metaDescription": "Invoice items, VAT, status history and payment.",
+      "loading": "Loading the invoice…",
+      "loadError": "We couldn't load this invoice. Check your connection and try again.",
+      "notFound": {
+        "title": "We couldn't find this invoice",
+        "text": "It may have been canceled, or belong to another account."
+      },
       "issuedOn": "Issued on {date}",
       "pay": "Pay on WhatsApp",
       "payMessage": "Hello, I'd like to pay invoice {number} ({amount}).",
@@ -4110,13 +4141,20 @@
       "payment": {
         "title": "Payment",
         "method": "Method",
+        "methods": {
+          "bank_transfer": "Bank transfer",
+          "cash": "Cash",
+          "card": "Bank card",
+          "wallet": "Mobile wallet",
+          "other": "Other"
+        },
         "reference": "Reference",
         "due": "Due date",
         "at": "{event, select, paid {Paid on} receiptSent {Receipt sent} refunded {Refunded on} other {Date}}",
         "note": {
-          "pending": "Pay by {date} to keep {system} running.",
+          "pending": "Pay by {date}. Your plan starts once we confirm the payment.",
           "review": "We're checking your transfer receipt and will message you once it's confirmed.",
-          "overdue": "{system} is suspended until this invoice is paid."
+          "overdue": "This invoice was due on {date}. You can still pay it."
         }
       },
       "help": {
@@ -4128,7 +4166,7 @@
     },
     "overdueNotice": {
       "title": "Invoice {number} is overdue",
-      "text": "{system} is suspended until it's paid. {amount} was due on {date}.",
+      "text": "{amount} was due on {date}. You can still pay it.",
       "action": "View the invoice"
     }
   },

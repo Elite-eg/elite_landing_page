@@ -3,20 +3,20 @@ import { useTranslations } from "next-intl";
 import { FiAlertTriangle, FiArrowRight } from "react-icons/fi";
 import { Button } from "@/app/components/shared/Button";
 import { Reveal } from "@/app/components/shared/Reveal";
-import { invoicePath, type Invoice } from "@/lib/account";
-import { formatLongDate, formatMoney } from "@/lib/format";
+import { formatDateTime, formatExactMoney } from "@/lib/format";
+import { invoicePath, type Invoice } from "@/lib/invoices";
 import { useAppLocale } from "@/lib/locale";
 
 export interface OverdueNoticeProps {
   invoice: Invoice;
 }
 
-/** The account's most urgent task: an overdue invoice has suspended a system. Carries the screen's orange action. */
+/** The account's most urgent task: an overdue invoice. Carries the screen's orange action. */
 export function OverdueNotice({ invoice }: OverdueNoticeProps) {
   const t = useTranslations("profile.overdueNotice");
   const locale = useAppLocale();
   const titleId = useId();
-  const { number, subDomain, balanceDue, totals, dueOn } = invoice;
+  const { number, totals, currency, dueAt } = invoice;
 
   return (
     <Reveal>
@@ -33,9 +33,8 @@ export function OverdueNotice({ invoice }: OverdueNoticeProps) {
           </h2>
           <p className="text-caption text-content">
             {t("text", {
-              system: subDomain.name,
-              amount: formatMoney(balanceDue, totals.currency, locale),
-              date: formatLongDate(dueOn, locale),
+              amount: formatExactMoney(totals.balance, currency, locale),
+              date: formatDateTime(dueAt, locale, "date"),
             })}
           </p>
         </div>
