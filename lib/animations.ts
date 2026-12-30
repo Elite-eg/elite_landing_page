@@ -195,7 +195,7 @@ export const menuItemReveal: Variants = {
   }),
 };
 
-/** A progress bar's fill moving to its new value (`animate={{ scaleX: share }}`). */
+/** A progress moving to its new value: a bar (`animate={{ scaleX }}`) or an arc (`animate={{ pathLength }}`). */
 export const progressTransition: Transition = { duration: 0.6, ease: EASE_SMOOTH };
 
 /** A check mark. Use with <AnimatePresence>: initial="hidden" animate="visible" exit="hidden". */

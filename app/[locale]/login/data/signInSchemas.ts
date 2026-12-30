@@ -1,7 +1,5 @@
 import { z } from "zod";
-import type { CountryCode } from "@/lib/countries";
 import { toLatinDigits } from "@/lib/phone";
-import { mobileNumberCheck, phoneFieldsSchema } from "@/lib/validation";
 
 // Error messages are keys in the "validation" namespace.
 
@@ -21,13 +19,3 @@ export const passwordSignInSchema = z.object({
 });
 
 export type PasswordSignInValues = z.infer<typeof passwordSignInSchema>;
-
-export const EMPTY_PASSWORD_SIGN_IN: PasswordSignInValues = { identifier: "", password: "" };
-
-/** The mobile number is checked against the automatic code (the visitor's country) until one is picked. */
-export const codeSignInSchema = (autoCode: CountryCode) =>
-  z.object({ ...phoneFieldsSchema("mobileRequired") }).superRefine(mobileNumberCheck(autoCode));
-
-export type CodeSignInValues = z.infer<ReturnType<typeof codeSignInSchema>>;
-
-export const EMPTY_CODE_SIGN_IN: CodeSignInValues = { phoneCountry: "", phone: "" };

@@ -43,7 +43,7 @@ export const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function Otp
       </label>
 
       <div dir="ltr" className="relative mx-auto w-fit">
-        <div aria-hidden="true" className="flex gap-2 sm:gap-3">
+        <div aria-hidden="true" className="flex gap-1.5 sm:gap-3">
           {Array.from({ length: CODE_LENGTH }, (_, index) => (
             <span
               key={index}

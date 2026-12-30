@@ -2,45 +2,51 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import toast from "react-hot-toast";
 import { useTranslations } from "next-intl";
-import { signIn } from "@/app/services/auth/authService";
-import { log } from "@/app/services/logger";
+import { useLoginMutation } from "@/app/services/auth/authApi";
 import { AUTH_LINK_CLASSES } from "@/app/components/shared/auth/authStyles";
+import { useRequestErrors } from "@/app/components/shared/auth/useRequestErrors";
 import { FormLayout } from "@/app/components/shared/form-handlers/FormLayout";
 import { InputField } from "@/app/components/shared/form-handlers/InputField";
 import { useErrorText } from "@/app/components/shared/form-handlers/useErrorText";
-import { whatsappUrl } from "@/lib/constants";
+import { Link } from "@/i18n/navigation";
+import type { SentCode } from "@/lib/auth";
+import { forgotPasswordHref } from "@/lib/routes";
 import { cn } from "@/lib/utils";
-import { EMPTY_PASSWORD_SIGN_IN, passwordSignInSchema, type PasswordSignInValues } from "../data/signInSchemas";
+import { passwordSignInSchema, type PasswordSignInValues } from "../data/signInSchemas";
 
 interface PasswordSignInFormProps {
-  onSignedIn: () => void;
+  /** Typed before (back from the code step). */
+  defaultIdentifier: string;
+  /** Kept through a password reset. */
+  next?: string;
+  /** The password is right: a code was sent. */
+  onCodeSent: (identifier: string, sent: SentCode) => void;
 }
 
-/** P-04 · Password sign-in. TBD: "Forgot your password?" opens WhatsApp until there is a reset flow. */
-export function PasswordSignInForm({ onSignedIn }: PasswordSignInFormProps) {
+/** P-04 · Password sign-in. */
+export function PasswordSignInForm({ defaultIdentifier, next, onCodeSent }: PasswordSignInFormProps) {
   const t = useTranslations("login.password");
-  const tAuth = useTranslations("auth");
   const errorText = useErrorText();
+  const [login] = useLoginMutation();
+  const form = useForm<PasswordSignInValues>({
+    resolver: zodResolver(passwordSignInSchema),
+    defaultValues: { identifier: defaultIdentifier, password: "" },
+  });
   const {
     register,
     handleSubmit,
-    setError,
     formState: { errors, isSubmitting },
-  } = useForm<PasswordSignInValues>({ resolver: zodResolver(passwordSignInSchema), defaultValues: EMPTY_PASSWORD_SIGN_IN });
+  } = form;
+  const { showError } = useRequestErrors(form, {
+    INVALID_CREDENTIALS: { field: "password", message: "credentialsInvalid" },
+  });
 
   const onSubmit = async (credentials: PasswordSignInValues) => {
     try {
-      const result = await signIn(credentials);
-      if (result.ok) {
-        onSignedIn();
-        return;
-      }
-      setError("password", { message: result.error });
+      onCodeSent(credentials.identifier, await login(credentials).unwrap());
     } catch (error) {
-      log.error("Sign-in failed", error);
-      toast.error(tAuth("errorToast"));
+      showError(error);
     }
   };
 
@@ -74,14 +80,9 @@ export function PasswordSignInForm({ onSignedIn }: PasswordSignInFormProps) {
         dir="ltr"
         inputClassName="rtl:text-end"
         labelAside={
-          <a
-            href={whatsappUrl(t("forgotPasswordMessage"))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn("text-caption", AUTH_LINK_CLASSES)}
-          >
+          <Link href={forgotPasswordHref(next)} className={cn("text-caption", AUTH_LINK_CLASSES)}>
             {t("forgotPassword")}
-          </a>
+          </Link>
         }
         error={errorText(errors.password?.message)}
         className="sm:col-span-2"

@@ -55,7 +55,7 @@ export function FormLayout({
       </Title>
       {subtitle && <p className="mt-1.5 text-caption text-content">{subtitle}</p>}
 
-      <div className="mt-[1.125rem] grid gap-[1.125rem] sm:grid-cols-2">{children}</div>
+      <div className="mt-[1.125rem] grid grid-cols-1 gap-[1.125rem] sm:grid-cols-2">{children}</div>
 
       {/* Full width, so a label longer than a phone's card wraps onto a second line instead of running out of the button. */}
       <SubmitButton

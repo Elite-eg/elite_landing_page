@@ -1,21 +1,9 @@
-/** Copy: `trial.steps.<key>`. */
-export const TRIAL_STEPS = ["account", "verify", "setup"] as const;
+/** In order. Copy: `trial.steps.<key>`. */
+export const TRIAL_STEPS = ["account", "verify", "plugins", "setup"] as const;
 export type TrialStep = (typeof TRIAL_STEPS)[number];
 
 /** Length of the free trial, with every Business plan feature (Figma T-01). */
 export const TRIAL_DAYS = 14;
 
 /** Copy: `trial.benefits.items.<key>`. */
-export const TRIAL_BENEFITS = ["fullPlan", "sampleData", "apps", "expert"] as const;
-
-/**
- * Copy: `trial.setup.tasks.<key>`.
- * TBD: whether the tasks differ per sector (the Figma shows distribution's routes and collections).
- */
-export const SETUP_TASKS = ["company", "team", "catalog", "routes", "dashboard"] as const;
-
-/** DRAFT SAMPLE / TBD: the sample data the setup adds to a trial account (Figma T-03). */
-export const SAMPLE_SETUP_DATA = { reps: 3, items: 40, customers: 25 } as const;
-
-/** DRAFT: how long each setup task shows as running, until the backend reports the real progress. */
-export const SETUP_TASK_MS = 1100;
+export const TRIAL_BENEFITS = ["fullPlan", "plugins", "apps", "expert"] as const;

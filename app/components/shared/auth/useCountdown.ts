@@ -1,34 +1,31 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 /** How often the remaining time is re-read (the display changes once a second). */
 const TICK_MS = 250;
 
+const secondsUntil = (time: number) => Math.max(0, Math.ceil((time - Date.now()) / 1000));
+
 /**
- * Seconds left until something is allowed again (resend a code), counting from mount; `restart` starts over.
- * Measured against the clock, so a throttled background tab still ends on time.
+ * Seconds left until `endsAt` (epoch ms), then 0. Measured against the clock, so a throttled background tab still ends
+ * on time.
  */
-export function useCountdown(seconds: number) {
-  const [round, setRound] = useState(0);
-  const [secondsLeft, setSecondsLeft] = useState(seconds);
+export function useCountdown(endsAt: number): number {
+  const [secondsLeft, setSecondsLeft] = useState(() => secondsUntil(endsAt));
 
   useEffect(() => {
-    const endsAt = Date.now() + seconds * 1000;
-    const timer = window.setInterval(() => {
-      const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+    const tick = () => {
+      const left = secondsUntil(endsAt);
       setSecondsLeft(left);
       if (left === 0) window.clearInterval(timer);
-    }, TICK_MS);
+    };
+    const timer = window.setInterval(tick, TICK_MS);
+    tick();
     return () => window.clearInterval(timer);
-  }, [seconds, round]);
+  }, [endsAt]);
 
-  const restart = useCallback(() => {
-    setSecondsLeft(seconds);
-    setRound((value) => value + 1);
-  }, [seconds]);
-
-  return { secondsLeft, restart };
+  return secondsLeft;
 }
 
 /** 42 → "0:42" (Latin digits in both languages). */

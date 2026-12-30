@@ -1,12 +1,12 @@
 "use client";
 
-import { Controller, useForm } from "react-hook-form";
+import { useEffect } from "react";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import toast from "react-hot-toast";
 import { useTranslations } from "next-intl";
-import { startTrial } from "@/app/services/auth/authService";
-import { log } from "@/app/services/logger";
-import { ChoiceChips } from "@/app/components/shared/form-handlers/ChoiceChips";
+import { useRegisterMutation } from "@/app/services/auth/authApi";
+import { useLazyCheckSubdomainQuery } from "@/app/services/tenants/tenantsApi";
+import { useRequestErrors } from "@/app/components/shared/auth/useRequestErrors";
 import { formNoteLink } from "@/app/components/shared/form-handlers/formNoteLink";
 import { FormLayout } from "@/app/components/shared/form-handlers/FormLayout";
 import { InputField } from "@/app/components/shared/form-handlers/InputField";
@@ -14,62 +14,76 @@ import { SelectField } from "@/app/components/shared/form-handlers/SelectField";
 import { useErrorText } from "@/app/components/shared/form-handlers/useErrorText";
 import { useFollowVisitorCountry } from "@/app/components/shared/form-handlers/useFollowVisitorCountry";
 import { usePhoneField } from "@/app/components/shared/form-handlers/usePhoneField";
-import type { CodeVerification, TrialSignup } from "@/lib/auth";
-import { ROUTES } from "@/lib/routes";
+import { PASSWORD_LENGTH, type SentCode } from "@/lib/auth";
 import { countryOptions } from "@/lib/countries";
-import { SECTOR_KEYS, parseSector } from "@/lib/sectors";
-import { TRIAL_DAYS } from "../data/trialData";
-import { trialSignupSchema, type TrialSignupValues } from "../data/trialSignupSchema";
+import { ExtractValidationErrors } from "@/lib/ExtractValidationErrors";
 import { useAppLocale } from "@/lib/locale";
+import { ROUTES } from "@/lib/routes";
+import { TRIAL_DAYS } from "../data/trialData";
+import { SIGNUP_REFUSALS, trialSignupSchema, type SignupRefusal, type TrialSignupValues } from "../data/trialSignupSchema";
+import { useSubdomainCheck } from "../hooks/useSubdomainCheck";
+import { SectorField } from "./SectorField";
+import { SubdomainField } from "./SubdomainField";
 
 export interface TrialSignupFormProps {
-  /** The empty form, or what was typed before (back from the code step to change the number). */
+  /** The empty form, or what was typed before (back from the code step). */
   defaultValues: TrialSignupValues;
   /** Follow the header's country switcher until a country is picked here (off when coming back). */
   followVisitorCountry: boolean;
-  onCodeSent: (values: TrialSignupValues, verification: CodeVerification) => void;
+  /** What the API refused once the code was entered. */
+  refusal?: SignupRefusal;
+  onCodeSent: (values: TrialSignupValues, sent: SentCode) => void;
 }
 
 /**
  * T-01 · Create account. The phone code follows the Country field. The Figma's consent checkbox is the terms and
  * privacy note under the button (site-wide form rule).
  */
-export function TrialSignupForm({ defaultValues, followVisitorCountry, onCodeSent }: TrialSignupFormProps) {
+export function TrialSignupForm({ defaultValues, followVisitorCountry, refusal, onCodeSent }: TrialSignupFormProps) {
   const t = useTranslations("trial.form");
-  const tAuth = useTranslations("auth");
-  const errorText = useErrorText();
-  const tSectors = useTranslations("nav.sectorsItems");
+  const errorText = useErrorText(PASSWORD_LENGTH);
   const locale = useAppLocale();
-  const form = useForm<TrialSignupValues>({ resolver: zodResolver(trialSignupSchema), defaultValues });
+  const form = useForm<TrialSignupValues>({
+    resolver: zodResolver(trialSignupSchema),
+    defaultValues,
+    // Back with a refusal: it goes away as soon as its field is corrected.
+    mode: refusal ? "onChange" : "onSubmit",
+  });
   const {
     register,
     control,
     handleSubmit,
     setError,
+    setFocus,
+    setValue,
     watch,
     formState: { errors, isSubmitting },
   } = form;
   const phone = usePhoneField({ form, codeName: "phoneCountry", numberName: "phone", fallback: watch("country") });
 
+  const subdomain = useSubdomainCheck(useWatch({ control, name: "subdomain" }));
+  const [registerAccount] = useRegisterMutation();
+  const [recheckSubdomain] = useLazyCheckSubdomainQuery();
+  const { showError, refuse } = useRequestErrors(form, SIGNUP_REFUSALS);
+
   useFollowVisitorCountry(form, "country", followVisitorCountry);
 
+  useEffect(() => {
+    if (!refusal) return;
+    setError(refusal.field, { message: refusal.message });
+    setFocus(refusal.field);
+  }, [refusal, setError, setFocus]);
+
   const onSubmit = async (values: TrialSignupValues) => {
-    const { phoneCountry, phone: number, sector, ...details } = values;
-    const signup: TrialSignup = {
-      ...details,
-      sector: parseSector(sector),
-      phone: phone.international(number),
-    };
+    if (subdomain.status === "unavailable") return refuse(SIGNUP_REFUSALS.SUBDOMAIN_NOT_AVAILABLE);
+
+    const { phoneCountry, phone: number, ...details } = values;
     try {
-      const result = await startTrial(signup);
-      if (result.ok) {
-        onCodeSent(values, result.verification);
-        return;
-      }
-      setError("email", { message: result.error });
+      onCodeSent(values, await registerAccount({ ...details, phone: phone.international(number) }).unwrap());
     } catch (error) {
-      log.error("Free trial sign-up failed", error);
-      toast.error(tAuth("errorToast"));
+      showError(error);
+      // Taken since it was checked: the field then offers another name.
+      if (ExtractValidationErrors(error).errorCode === "SUBDOMAIN_NOT_AVAILABLE") void recheckSubdomain(values.subdomain);
     }
   };
 
@@ -91,8 +105,17 @@ export function TrialSignupForm({ defaultValues, followVisitorCountry, onCodeSen
     >
       <InputField label={t("company")} placeholder={t("companyPlaceholder")} autoComplete="organization" error={errorText(errors.companyName?.message)} {...field} {...register("companyName")} />
       <InputField label={t("name")} placeholder={t("namePlaceholder")} autoComplete="name" error={errorText(errors.name?.message)} {...field} {...register("name")} />
-      <InputField as="phone" label={t("phone")} className="sm:col-span-2" {...phone.fieldProps} hint={t("phoneHint")} hintTone="neutral" {...field} />
-      <InputField type="email" dir="ltr" inputClassName="rtl:text-end" label={t("email")} placeholder={t("emailPlaceholder")} autoComplete="email" error={errorText(errors.email?.message)} className="sm:col-span-2" {...field} {...register("email")} />
+      <InputField as="phone" label={t("phone")} className="sm:col-span-2" {...phone.fieldProps} {...field} />
+      <InputField type="email" dir="ltr" inputClassName="rtl:text-end" label={t("email")} placeholder={t("emailPlaceholder")} autoComplete="email" error={errorText(errors.email?.message)} hint={t("emailHint")} className="sm:col-span-2" {...field} {...register("email")} />
+      <InputField type="password" dir="ltr" inputClassName="rtl:text-end" label={t("password")} placeholder={t("passwordPlaceholder")} autoComplete="new-password" error={errorText(errors.password?.message)} hint={t("passwordHint", { min: PASSWORD_LENGTH.min })} className="sm:col-span-2" {...field} {...register("password")} />
+      <SubdomainField
+        registration={register("subdomain")}
+        check={subdomain}
+        error={errorText(errors.subdomain?.message)}
+        onUseSuggestion={(free) => setValue("subdomain", free, { shouldDirty: true, shouldValidate: true })}
+        className="sm:col-span-2"
+        {...field}
+      />
       <Controller
         name="country"
         control={control}
@@ -110,9 +133,7 @@ export function TrialSignupForm({ defaultValues, followVisitorCountry, onCodeSen
         name="sector"
         control={control}
         render={({ field: sector }) => (
-          <ChoiceChips
-            label={t("sector")}
-            options={SECTOR_KEYS.map((key) => ({ value: key, label: tSectors(key) }))}
+          <SectorField
             value={sector.value}
             onChange={sector.onChange}
             error={errorText(errors.sector?.message)}

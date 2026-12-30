@@ -1,15 +1,29 @@
+/** The customer portal API, on the main domain only. */
+const PORTAL = "/api/v1/portal";
+
 /**
  * Every backend endpoint, relative to the API base URL (`NEXT_PUBLIC_API_URL`, see ApiService).
- * TBD: the paths are placeholders until the backend contract is confirmed; change them here only.
+ * TBD: the paths outside `PORTAL` are placeholders until their backend contract is confirmed; change them here only.
  */
 export const API_ENDPOINTS = {
   auth: {
-    signIn: "/auth/sign-in",
-    signInCode: "/auth/sign-in/code",
-    startTrial: "/auth/trial",
-    resendCode: "/auth/code/resend",
-    verifyCode: "/auth/code/verify",
-    signOut: "/auth/sign-out",
+    register: `${PORTAL}/auth/register`,
+    login: `${PORTAL}/auth/login`,
+    verifyOtp: `${PORTAL}/auth/verify-otp`,
+    resendOtp: `${PORTAL}/auth/resend-otp`,
+    forgotPassword: `${PORTAL}/auth/forgot-password`,
+    resetPassword: `${PORTAL}/auth/reset-password`,
+    logout: `${PORTAL}/auth/logout`,
+  },
+  sectors: `${PORTAL}/sectors`,
+  subdomainCheck: `${PORTAL}/subdomains/check`,
+  plugins: `${PORTAL}/plugins`,
+  /** The signed-in customer's systems (need the session). */
+  tenants: {
+    /** GET: the systems. POST: starts the free trial. */
+    list: `${PORTAL}/tenants`,
+    status: (id: string) => `${PORTAL}/tenants/${encodeURIComponent(id)}/status`,
+    open: (id: string) => `${PORTAL}/tenants/${encodeURIComponent(id)}/open`,
   },
   addons: {
     /** Store list: search, filters and page as query params. */

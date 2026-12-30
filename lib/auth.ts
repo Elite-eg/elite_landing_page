@@ -1,21 +1,42 @@
 import type { CountryCode } from "./countries";
-import type { SectorKey } from "./sectors";
 
-/** Customer account shapes used by the sign-in / free-trial pages and authService. TBD: the backend must match. */
+/** Customer sign-up, sign-in and password reset (authApi). */
 
 /** Digits of a one-time code. */
 export const CODE_LENGTH = 6;
 
-export const CODE_RESEND_SECONDS = 60;
+/** Characters of a new password. */
+export const PASSWORD_LENGTH = { min: 8, max: 72 } as const;
 
-export type CodeChannel = "whatsapp" | "sms";
-
-/** A code sent to a mobile number, waiting to be entered. */
-export interface CodeVerification {
+/** A code the backend sent for a sign-up, a sign-in or a password reset. */
+export interface SentCode {
   id: string;
+  /** Email for now; the backend may add the others. */
+  channel: "email" | "whatsapp" | "sms";
+  /** Already masked by the backend: "sa**@example.com". */
+  sentTo: string;
+  /** When a new code can be asked for (epoch ms). */
+  resendAt: number;
+}
+
+export interface AuthSession {
+  token: string;
+  /** ISO 8601. */
+  expiresAt: string;
+}
+
+export interface AccountSignup {
+  companyName: string;
+  name: string;
   /** International form, "+20 1022994567". */
   phone: string;
-  channel: CodeChannel;
+  email: string;
+  password: string;
+  country: CountryCode;
+  /** A sector's name, as the API gives it (`ApiSector`). */
+  sector: string;
+  /** First part of the system's address ("nile-trading"); "" lets the server pick one. */
+  subdomain: string;
 }
 
 export interface SignInCredentials {
@@ -23,20 +44,3 @@ export interface SignInCredentials {
   identifier: string;
   password: string;
 }
-
-export interface TrialSignup {
-  name: string;
-  companyName: string;
-  /** International form, "+20 1022994567". */
-  phone: string;
-  email: string;
-  country: CountryCode;
-  sector: SectorKey;
-}
-
-/** Why a request was refused: message keys in the `validation` namespace. */
-export type AuthError = "credentialsInvalid" | "accountNotFound" | "accountExists" | "codeInvalid";
-
-export type AuthResult<Error extends AuthError, Data extends object = object> =
-  | ({ ok: true } & Data)
-  | { ok: false; error: Error };
